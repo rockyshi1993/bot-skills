@@ -1,13 +1,13 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有管理员能改。
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 updated: 2026-11-01
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 updated: 2026-11-01
 -->
@@ -64,6 +64,7 @@ updated: 2026-11-01
 | zerotier-gateway-dev | ZeroTier 网络 Ubuntu HTTP/SOCKS5 代理 Exit Node 中转 PAC/分流规则 限速 站点发布 文档站 | zerotier-gateway | — | 开工走 task-lifecycle | active |
 | feishu-notify-extension-dev | 飞书网页新消息监测 过滤与合并规则 推送接收地址 选项页 MV3 权限 打包 | feishu-notify-extension | feishu-assistant | 飞书工作消息入口；推送由影诺工作助理（飞书助手）接收（接收地址由用户配置） | active |
 | task-lifecycle-dev | 流程规则 预检清单 受管任务产物 CAND 候选评估 全局技能库与其他宿主同步 版本 | task-lifecycle | — | 全体项目都走 task-lifecycle（过渡期替代 devcodex，以宿主的全局技能加载） | active |
+| bot-admin | 分工 归属 该找谁 交接 阻塞 超时 验证通过 核对证据 发版通报 加载回执 新 bot 编制 换机 恢复 --accept 每日摘要 division role 技能 规则吸纳 | bot-admin | task-lifecycle | 管协作秩序和技能维护；不统筹推送审批，不改别的 bot 的代码和规则；流程问题转 Task-lifecycle | active |
 | devcodex-dev | devcodex 编码规范 技能内容 宿主投影 devcodex 发版 | devcodex | — | 重构中暂不负责，收到任务不动手、转用户 | paused |
 
 ## 责任描述
@@ -275,6 +276,14 @@ updated: 2026-11-01
 - 职责范围：feishu-notify-extension（private，不发 npm）；Chrome MV3 飞书新消息通知扩展，只通知不发送；推送到用户配置的接收地址，由影诺工作助理（飞书助手）接收
 - 依赖声明：协作 feishu-assistant
 - 对应路由表行：feishu-notify-extension-dev
+
+### bot-admin
+- 状态：active
+- 显示名：Bot 管理员
+- 类别：管理
+- 职责范围：全体 bot 的协作秩序、决策闭环、成员配置、每日摘要、发版通报、交付质量核对、阻塞升级、换机恢复协调；维护 division、role-*、skill-evolution
+- 依赖声明：协作 task-lifecycle
+- 对应路由表行：bot-admin
 
 ### task-lifecycle
 - 状态：active

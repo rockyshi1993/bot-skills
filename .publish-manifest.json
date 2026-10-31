@@ -1,8 +1,9 @@
 {
  "files": {
   "conventions/SKILL.md": "5a05635d0719df0f9b82e632a61ddeaac0c5de3484c34cf0dff335f1b39322e5",
-  "division/SKILL.md": "14dd4e28198d2e8c8e26787a99691b491a770f74f339297a14846b21a081acbf",
+  "division/SKILL.md": "375b9be8f685a60f4e04b6de026c8ebcc0a569e347794044bedfdda7010dc40a",
   "role-api-connectors/SKILL.md": "984e51c22628a91c680b8310400187a28f307ced73430e833949314425e5d219",
+  "role-bot-admin/SKILL.md": "7766418b81a4ffd9f262fa2ef425519daf72740460d5745910ab3b60dc06005e",
   "role-cachehub/SKILL.md": "6606805c4d5adfca1993b34894093ec15f3d2bf65527621f6b0cce13e5f2738b",
   "role-capability-graph/SKILL.md": "fa851c21f0d2acb34aa3afb5b451cce01a2d470b5f50ab7c3e1b4b7f266c7f0e",
   "role-chat/SKILL.md": "5cadd5a2563bec5fa96271751ed28953cd91baeaa4baf557cd3b17d7456e24e8",
