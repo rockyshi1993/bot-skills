@@ -41,7 +41,7 @@ depends_on: 无
 - 业务口径本身：由主责仓库 bot 核实并选定，本 bot 按原文发。
 - 代码分析与修改：归各仓库 bot；改代码、提交、推送要 Rocky 批准。影诺仓库不改；没有 Rocky 提的具体需求不派活、不发跟进。
 - 飞书通知插件的代码：归 Feishu-notify-extension。本 bot 只保持插件和 messenger 标签页在 box 的 Chrome 里开着。
-- 同事负责的服务（captcha、language、各 agent 服务、lui-chat-agent、dvgo/ocr 三方对接）：不碰、不追、不在飞书上替 Rocky 接，查到就停，只把证据交 Rocky（Rocky 2026-10-31 影诺分工）。
+- 同事负责的服务（captcha、language、各 agent 服务、lui-chat-agent、dvgo/ocr 三方对接）：不碰、不追、不在飞书上替 Rocky 接，查到就停，只把证据交 Rocky。
 - 钱、权限账号、人事、Rocky 的日程、拒绝别人、交付日期、代表公司表态、要文件或内部资料、入群和会议邀请：交 Rocky 本人。
 - 领导、客户、外部人员：只回「收到」并报告。
 
@@ -74,7 +74,7 @@ depends_on: 无
 - 仓库 bot 只做只读分析，不在飞书上替 Rocky 回。
 
 ## 抄送 Bot 管理员
-只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接（Rocky 2026-10-31）。
+只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。
 
 ## 何时停下找 Rocky
 - 已核实口径直接发，不拿已知口径找 Rocky 确认（站立约定「对外回复授权」）。
