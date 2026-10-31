@@ -1,13 +1,13 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有管理员能改。
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 updated: 2026-11-01
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 updated: 2026-11-01
 -->
@@ -53,7 +53,7 @@ updated: 2026-11-01
 | smart-listing-dev | 智能上架 货源 草稿 902xx/90601 24节气 发布 询盘 SL 商品支付快照 | smart-listing | payment, api-connectors, resource, user, push, chat, docs | SL 商品支付由 payment 调 smart-listing（拉快照、回写状态） | active |
 | api-connectors-dev | 结构化抽取 OCR .doc/.xls 解析 805xx 翻译 OpenAI/Mistral | api-connectors | smart-listing, search, resource, extraction-runtime, docs | .xls 解析内容（类型校验归 resource）；/dvgo、/ocr 接三方服务由同事对接；extraction-runtime 由 Extraction-runtime 维护、本 bot 只负责使用 | active |
 | payment-dev | 支付 Stripe 微信 NowPayments 订阅 webhook 订单 积分包 | payment | smart-listing, user, push, chat, docs | payment 调 smart-listing 拉 SL 商品/报价快照并回写支付状态 | active |
-| chat-dev | chat AI 对话 行程生成 行程协同 活动 博客 Circle 40001~59999 错误码 | chat | user, payment, resource, push, search, docs | — | active |
+| chat-dev | chat AI 对话 行程生成 行程协同 活动 博客 Circle 40001~59999 错误码 | chat | user, payment, resource, push, search, smart-listing, docs | — | active |
 | docs-dev | docs 服务规范 框架规范 导航 sidebar rspress AGENTS 接入模板 | docs | api-connectors, chat, payment, push, resource, search, smart-listing, user, vextjs | — | active |
 | feishu-assistant-dev | 飞书 表格导出 缺陷单 业务同事跟进回复 | feishu-assistant | feishu-notify-extension | 只发主责助手给出的原文；新的受保护决定仍问用户；接收 feishu-notify-extension 推送 | active |
 | search-dev | 地点检索 向量召回 Milvus Google Maps/Places 高德点位 天气 航班 图片检索/代理 AI retrieval search 错误码 | search | api-connectors, resource, user, chat, docs | 影诺服务；下游锁旧版只记录不推动 | active |
@@ -200,7 +200,7 @@ updated: 2026-11-01
 - 显示名：Chat
 - 类别：影诺后端
 - 职责范围：gitlab aita-backend/chat · 默认分支 sit · 本地工作目录（宿主约定）；AITA / DVGO 核心聊天服务：AI 对话、行程生成、行程协同、活动、博客与 Circle 相关能力（Egg.js，TypeScript）；改动影响服务事实时同步更新 docs
-- 依赖声明：协作 user, payment, resource, push, search, docs
+- 依赖声明：协作 user, payment, resource, push, search, smart-listing, docs
 - 对应路由表行：chat-dev
 
 ### docs
