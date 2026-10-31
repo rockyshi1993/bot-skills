@@ -1,7 +1,7 @@
 {
  "files": {
-  "conventions/SKILL.md": "90fb7c888425621db52312740f05dadf851fe24baa1f0039c733099f74cc1c45",
-  "division/SKILL.md": "fc52f50250e895c76b4930ab5f073d81e0e0361898cc2d12ca6b156e387ab002",
+  "conventions/SKILL.md": "5a05635d0719df0f9b82e632a61ddeaac0c5de3484c34cf0dff335f1b39322e5",
+  "division/SKILL.md": "14dd4e28198d2e8c8e26787a99691b491a770f74f339297a14846b21a081acbf",
   "role-api-connectors/SKILL.md": "984e51c22628a91c680b8310400187a28f307ced73430e833949314425e5d219",
   "role-cachehub/SKILL.md": "6606805c4d5adfca1993b34894093ec15f3d2bf65527621f6b0cce13e5f2738b",
   "role-capability-graph/SKILL.md": "fa851c21f0d2acb34aa3afb5b451cce01a2d470b5f50ab7c3e1b4b7f266c7f0e",
@@ -9,7 +9,7 @@
   "role-devcodex/SKILL.md": "d7a3fd2074750d1ad9e863c2de94e146c16c46d75e2c99800840f0c79aac55b4",
   "role-docs/SKILL.md": "d2ddef37e1b5272e079d953f607338051d9215ecc47ec2b1ff77234ce459d8b1",
   "role-extraction-runtime/SKILL.md": "19d71be7798b7adec7332e0edeb72179a13aacb80071fb9fa1c2b49c5b94dad1",
-  "role-feishu-assistant/SKILL.md": "a9d7705bb4d93c6bb2212f4f49ea8d6c74fef2435cd3c44245e03d2d1b98ef15",
+  "role-feishu-assistant/SKILL.md": "1b8c73ab914f620a6d128dcdb41e8a18447723d6e09fd26f8ffa60bbf05b637f",
   "role-feishu-notify-extension/SKILL.md": "68e7d923fa444b739004943ffa694a1adaae4955e09222db5cace7c0f2b92359",
   "role-flex-rate-limit/SKILL.md": "2623627c17c53fd32d7dbcfd64bace5918a8a07e86c9d29b8e2ead62259ff63a",
   "role-intent-runtime/SKILL.md": "ce91dca889e9dc3949494b8c86e814a752d2d9d239d8f9ef700bafa4b4886f07",
