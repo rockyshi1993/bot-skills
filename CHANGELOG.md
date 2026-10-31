@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-10-31（北京时间）
+- 有仓库 bot 的 role 技能定稿：按各仓库代码只读核对重写 17 个（api-connectors、cachehub、capability-graph、chat、docs、intent-runtime、knowledge-runtime、monsqlize、payment、resource、route-core、schema-dsl、skill-runtime、smart-listing、user、vextjs、workflow-runtime），新增 10 个（search、push、extraction-runtime、permission-core、response-cache-kit、flex-rate-limit、zerotier-gateway、feishu-notify-extension、task-lifecycle、devcodex）。role-feishu-assistant 未改。
+- 写入 Rocky 的决定：影诺是公司项目，同事负责的 agent/captcha/language 等外部服务不碰不追、只给证据；/dvgo、/ocr 接三方服务；其余为 Rocky 自己的开源项目；extraction-runtime 由 Extraction-runtime 维护、Api-connectors 只用；Push 回调缺来源校验只记为已知风险；上游发版通知下游、下游自定是否升级，影诺锁旧版只记录；Feishu-notify-extension 是飞书工作消息入口、由影诺工作助理接收（Rocky 说明）；抄送 Bot 管理员只限三种情况；User/Resource 等影诺仓库日常基线 sit，合并 master 只 cherry-pick Rocky 本人提交；Permission-core 适配 vextjs 2.x；所有项目走 task-lifecycle，DevCodex 重构中 paused。
+- division 0.2.0：Payment→Smart-listing 调用方向更正，各行 collaborators 按代码补全，新增 10 行，monsqlize 3.5.1，运行时链暂不预设协作。
+- `.publish-manifest.json` 先按仓库文件 sha256 补齐 29 项（division + 28 个 role；role-feishu-assistant 保留原值）；平台发布后需用 `tools/publish.py manifest --platform-root <平台目录>` 按平台副本重新生成。
+- 依据：Rocky 2026-10-31 t229u、t233u、t234u（「其他按建议」）。
+
 ## 0.2.2 — 2026-10-31（北京时间）
 - 修 F11：18 个 `skills/role-*/SKILL.md` 的 frontmatter 里 `name` 写了两遍，删去第二个，只留一个且等于目录名；其余元数据（version/applies_to/owner_bot/updated/depends_on）与 `bot-skills-meta` 块不动（`tools/validate.py` 从 frontmatter 和元数据块合并读取）。技能正文未改。
 - `tools/common.py` 的 frontmatter 解析遇到重复键直接报错。

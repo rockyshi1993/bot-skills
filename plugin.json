@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bot-skills",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Rocky 全体 bot 的共享分工表（division）与各 bot 职责（role）技能。",
   "author": {
     "name": "Rocky Shi",

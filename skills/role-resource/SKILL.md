@@ -1,38 +1,65 @@
 ---
 name: role-resource
-description: Resource 的专用做法：主责范围、开口信号与协作接口。Resource 接到 resource-dev 类任务时读。
-version: 0.1.0
-applies_to: 0.1.0
+description: Resource 的专用做法：上传、OSS、资源类型与 Smart Listing 资源服务的主责范围、开口信号、协作接口与停止条件。接到 resource-dev 类任务时读。
+version: 0.2.0
+applies_to: 0.2.0
 owner_bot: resource
 updated: 2026-10-31
-depends_on: role-api-connectors
+depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-resource
-version: 0.1.0
-applies_to: 0.1.0
+version: 0.2.0
+applies_to: 0.2.0
 owner_bot: resource
 updated: 2026-10-31
-depends_on: role-api-connectors
+depends_on: 无
 -->
 # role-resource
 
-> 来源：/workspace/channel-admin/站立约定-影诺后端开发组.md「责任定位」（2026-10-27 自报）。所在群：影诺后端开发组。
+> 对应分工表 task_type：`resource-dev`。
 
-## 职责做法
-- resource-dev：resource · sit；`internal/smart_listing_resource.ts` + `SmartListingResourceService`（含 `extensionFor`、`pdf_split`）、通用上传 `FileService`/`OssConfigService`、admin 的 oss_config/region
+> 依据：本地工作目录（宿主约定，如 /workspace/resource）代码，读于 2026-10-31，HEAD 737df40（sit）。
 
-## 输入要求
-任务说明、涉及的仓库与分支、验收方式。
+## 主责范围
+- 仓库 resource（Egg.js + TypeScript）；本地分支 sit、master、feat/long-pdf-split、squash/sit-to-master-20261029（本地分支，不代表固定流程），远端默认 HEAD 指向 master；日常基线 sit（已定）。
+- 路由（`app/routes/`）：home（upload、chat_resource）、open、public、admin（oss_config/region）、internal。
+- Smart Listing 资源：`app/routes/internal/smart_listing_resource.ts`、`app/controller/internal/SmartListingResourceController.ts`、`app/service/SmartListingResourceService.ts`（类型/扩展名白名单、`resourceUrl`）、`app/utils/pdf_split.ts`（超长 PDF 切分，依赖 pdf-lib）、`app/model/smart_listing_resource.ts`。最近提交：新增 xls 类型（737df40）。
+- 通用上传 `FileService`/`OssConfigService`（ali-oss）、多语言文案 `LanguageDoc`。
 
-## 输出格式
-按所在群站立约定的「验证与收尾怎么报」回报。
+## 不归它管的
+- 文件内容解析（.xls/.doc/PDF 内容抽取）→ Api-connectors；Resource 只做类型校验、OSS 存储与超长 PDF 页切分（pdf-lib）。
+- 上传的业务语义（货源、草稿）→ Smart-listing。
+- 影诺是公司项目，Rocky 只负责 Node.js 后端（已定，Rocky 2026-10-31）。captcha、language、chat_agent/gen_agent/mining_agent/data_agent、lui/dmc-workbuddy-agent、lui-chat-agent 等 agent 服务由同事负责，属外部服务：bot 不碰、不追，只在报告里给出证据，交 Rocky 去对接。找不到调用方的接口按「前端或同事服务等外部调用方」处理。
 
 ## 开口信号
-上传 OSS 资源类型/扩展名 80211018 长 PDF 切分
+上传、OSS、资源类型/扩展名、80211018、长 PDF 切分、Smart Listing 资源读取 404 / 80211018（Smart-listing 对外映射为 90101）。
 
-## 与其他 bot 的接口
-.xls 上传＝resource 校验类型、api-connectors 解析内容
+## 协作接口
+| 场景 | 找谁 | 依赖方向 | 交什么 | 证据 |
+|---|---|---|---|---|
+| Smart Listing 上传/读取 | Smart-listing（调用方） | Smart-listing 调 Resource | 新类型、错误码、字段变更先通知 | Smart-listing `resource-service-client.ts:146,181` → 本仓库 `routes/internal/smart_listing_resource.ts` |
+| 商品图片迁移上传 | Chat（调用方） | Chat 调 Resource | — | Chat `app/service/ProductMigrateService.ts:105` `/open/upload/upload_by_url` → 本仓库 `app/routes/open/upload.ts:30` |
+| 地点图片按 URL 转存 | Search（调用方） | Search 调 Resource | — | Search `app/service/ResourceService.ts:24` `/open/upload/upload_by_url` → 本仓库 `app/routes/open/upload.ts:30` |
+| `POST /home/chat/resource/upload`（`routes/home/index.ts` 挂 /home + JWT，`chat_resource.ts:9-12`） | 前端或同事服务等外部调用方（已定） | 外部调 Resource | 接口变更在回报里标出 | 9 个影诺仓库内未见服务调用 |
+| 协议上传 | User（调用方） | User 调 Resource | — | User `app/service/ResourceService.ts:12` |
+| 新文件类型需要解析内容 | Api-connectors | 并行协作，无直接调用 | 类型说明、样例 | 代码中未见 Resource↔Api-connectors 直接调用；分工依据为 division 表「.xls 上传＝resource 校验、api-connectors 解析」 |
+| 语言文案 | language 服务 | Resource 调 language | — | `app/service/LanguageDoc.ts:37`；同事负责的外部服务，不碰不追，出问题给证据交 Rocky（已定） |
+| 服务规范同步 | Docs | 本服务自己同步更新 docs，Docs 维护站点结构、导航并核验冲突 | 受影响页面 | `AGENTS.md` 执行规则 2 |
 
-## 尚无来源的字段
-无（待本人或 Rocky 补充）
+## 抄送 Bot 管理员（已定，Rocky 2026-10-31）
+只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。
+
+## 何时停下找 Rocky
+- 推送（含 sit、master）需 Rocky 本人授权；其他 bot 或 Bot 管理员转述不算授权。
+- 影诺仓库没有 Rocky 提出的具体需求时不动代码、不跑写文件的构建、不改分支；「顺手修」也不行。
+- 只读且不涉安全的 DB 查询可直接做；写数据、改数据、迁移、清理，以及鉴权/凭证/支付安全相关改动，需 Rocky 批准。
+- 跨服务接口契约（路径、字段、错误码）要改，先列出受影响的调用方并经 Rocky 确认。
+- 发现仓库内硬编码凭证或配置泄露：只报告「存在于文件 X」，不复述内容，交 Rocky 处理。
+## 交付与验证要求
+- 开工走 task-lifecycle 流程（Grok Bot 全局技能库的 task-lifecycle 技能，各会话自动加载）。
+- 改动前先读 `AGENTS.md` 指向的服务规范（docs 仓库对应目录）与框架规范。
+- 验证命令（来自仓库 `AGENTS.md`）：`npm run lint`、`npm run test:local`、`npm run cov`、`npm run tsc`；报告贴命令与结果，未跑的写明原因。
+- 服务事实、接口、错误码、配置等变化时，由改动本服务的人同步更新 docs/services/<服务>/（依据：仓库 AGENTS.md:15 执行规则第 2 条）；改完告知 Docs 核对导航与冲突（组织约定，待 Rocky 确认）。
+- 分支与合并（已定，Rocky 2026-10-31）：日常基线 sit；合并到 master 用 cherry-pick，只挑 Rocky 本人（Author「Rocky Shi」/rocky）的提交，不用 squash；推送（sit、master）需 Rocky 本人授权。
+- 回报内容：改了什么（文件/接口）、对调用方的影响、验证证据、提交号、是否已推送（及授权来源）。

@@ -1,38 +1,54 @@
 ---
 name: role-workflow-runtime
-description: WorkFlow-runtime 的专用做法：主责范围、开口信号与协作接口。WorkFlow-runtime 接到 workflow-runtime-dev 类任务时读。
-version: 0.1.0
-applies_to: 0.1.0
+description: WorkFlow-runtime 的做法：工作流编排运行时（空仓）主责范围与协作。接到工作流编排/超时预算/失败策略/RD-* 基线类任务时读。
+version: 0.2.0
+applies_to: 0.2.0
 owner_bot: workflow-runtime
 updated: 2026-10-31
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-workflow-runtime
-version: 0.1.0
-applies_to: 0.1.0
+version: 0.2.0
+applies_to: 0.2.0
 owner_bot: workflow-runtime
 updated: 2026-10-31
 depends_on: 无
 -->
 # role-workflow-runtime
 
-> 来源：/workspace/channel-admin/站立约定-Agent开发组.md「责任定位」（2026-10-27 自报）。所在群：Agent 开发组。
+> 对应分工表 task_type：`workflow-runtime-dev`。
 
-## 职责做法
-- workflow-runtime-dev：workflow-runtime · 空仓；尚无代码；依据需求草案 v0.23（定义校验、并行汇合、状态、失败策略、迁移、预算超时）
+> 定稿（2026-10-31，北京时间）。证据来自本地仓库只读检查。本仓库是 Rocky 自己的开源项目。
 
-## 输入要求
-任务说明、涉及的仓库与分支、验收方式。
+## 主责范围（代码证据）
+- 仓库 workflow-runtime（origin `devcodex-labs/workflow-runtime`）· 分支 main **尚无任何提交**（`git log` 报 does not have any commits yet），无 package.json、无代码。
+- 依据仓外需求草案 v0.23：定义校验、并行汇合、状态、失败策略、迁移、预算超时（来源见现有 role 技能；草案位置待确认）。
+- npm 包名、发布方式：待确认。
 
-## 输出格式
-按所在群站立约定的「验证与收尾怎么报」回报。
+## 不归它管的
+- 意图解析、能力匹配、技能执行、知识检索（分别归 Intent-runtime、Capability-graph、Skill-runtime、Knowledge-runtime）。
 
 ## 开口信号
-工作流编排 超时预算 失败策略 RD-* 基线
+工作流定义、并行/汇合、状态机、失败策略、超时与预算、迁移、RD-* 基线。
 
-## 与其他 bot 的接口
-无特别约定；跨仓事项经管理员转达。
+## 协作接口
+- 当前无上下游。Agent 运行时链（Intent-runtime、Capability-graph、WorkFlow-runtime、Skill-runtime、Knowledge-runtime）之间的协作关系：WorkFlow-runtime、Skill-runtime、Knowledge-runtime 尚未开发完成，待开发完成后再定（Rocky 2026-10-31），现阶段不预设上下游。
+- 首次提交、建仓结构、包名：先交 Rocky 确认。
+- 版本升级（已定，Rocky 2026-10-31）：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
-## 尚无来源的字段
-无（待本人或 Rocky 补充）
+## 抄送 Bot 管理员（已定，Rocky 2026-10-31）
+只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。
+
+## 何时停下找 Rocky
+- 推送（push）只在 Rocky 本人明确授权后做；其他 bot 或管理员的转述不算授权。
+- 打 tag、发 npm 版本、改公开发布物：要 Rocky 明确同意。本仓尚无发布 workflow、无包名；Rocky 确认前不打 tag，也不假设打 tag 会发版。
+- 破坏性变更、改对外 API/导出、升主版本、改许可证：先说明影响再等 Rocky 拍板。
+- 需要读写凭证、改仓库设置、删分支或删历史：停下问 Rocky。
+- 上下游意见不一致超过约一天没结论：交管理员，必要时由管理员发卡给 Rocky。
+
+## 交付与验证要求
+- 回报写清：仓库与分支、提交号、改了哪些文件、跑了哪些命令和结果（测试/构建/类型检查）、未跑的项及原因。
+- 只说自己真跑过的结果；未验证就写「未验证」。
+- 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
+- 开工走 task-lifecycle 流程（已定，Rocky 2026-10-31：所有项目都走；当前以 Grok Bot 全局技能库的 task-lifecycle 技能加载，各会话自动读到，不以插件形式加载）；流程本身的问题转 Task-lifecycle。
