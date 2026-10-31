@@ -22,4 +22,4 @@ SI-01 授权后由过程目录 staging/ 移入 /workspace/bot-skills（2026-10-3
 | ops/admin-runbook.md | WI-13 | 管理员操作清单 |
 | ops/commit-template.txt | WI-01/05 | 7c 提交说明格式（AD-13） |
 
-测试：`TMPDIR=$PWD/.scratch/tmp python3 -m unittest discover -s tests`（不写 /tmp）。真实 git 用例（tests/test_git_real.py）需 `BOTSKILLS_GIT_ALLOWED=1 BOTSKILLS_TAG_ALLOWED=1`，只在 .scratch/ 一次性仓库里打测试标签（SI-11 选 B）。占位样例在 tests/fixtures/。
+测试：`TMPDIR=$PWD/.scratch/tmp python3 -m unittest discover -s tests`（不写 /tmp）。真实 git 用例（tests/test_git_real.py）需 `BOTSKILLS_GIT_ALLOWED=1 BOTSKILLS_TAG_ALLOWED=1`，只在 .scratch/ 一次性仓库里打测试标签（SI-11 选 B）。占位样例在 tests/fixtures/（文件名 SKILL.fixture.md，测试时复制到 .scratch 并还原为 SKILL.md）。

@@ -40,3 +40,14 @@ class PluginLayout(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NoStraySkillFiles(unittest.TestCase):
+    def test_no_skill_md_outside_skills(self):
+        stray = []
+        for d, dirs, fs in os.walk(ROOT):
+            dirs[:] = [x for x in dirs if x not in (".git", ".scratch")]
+            rel = os.path.relpath(d, ROOT)
+            if "SKILL.md" in fs and not (rel == "skills" or rel.startswith("skills" + os.sep)):
+                stray.append(os.path.join(rel, "SKILL.md"))
+        self.assertEqual(stray, [], "skills/ 之外不得有 SKILL.md（宿主安装会把它当技能扫到）")

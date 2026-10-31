@@ -4,8 +4,21 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from common import ET
 STAGING_TMP = os.path.join(ROOT, ".scratch", "tmp")  # 建仓后改在工作仓库 .scratch/（SI-11 选 B）
-FIX = os.path.join(HERE, "fixtures")  # 占位样例（原 AD-11 草稿），只供测试
+FIX_SRC = os.path.join(HERE, "fixtures")  # 占位样例（原 AD-11 草稿），只供测试；文件名 SKILL.fixture.md，避免宿主当技能扫到
 os.makedirs(STAGING_TMP, exist_ok=True)
+
+def _materialize_fixtures():
+    """把样例复制到 .scratch，并把 SKILL.fixture.md 还原为 SKILL.md，工具按原文件名读取，测试语义不变。"""
+    dst = tempfile.mkdtemp(prefix="fixtures-", dir=STAGING_TMP)
+    import atexit; atexit.register(shutil.rmtree, dst, True)
+    shutil.copytree(FIX_SRC, dst, dirs_exist_ok=True)
+    for d, _, fs in os.walk(dst):
+        for f in fs:
+            if f == "SKILL.fixture.md":
+                os.rename(os.path.join(d, f), os.path.join(d, "SKILL.md"))
+    return dst
+
+FIX = _materialize_fixtures()
 tempfile.tempdir = STAGING_TMP  # 不用 /tmp
 
 def T(*a):
