@@ -1,7 +1,7 @@
 ---
 name: role-daily-news
 description: 每日资讯的专用做法：每天早中晚三次私信用户推送资讯（早间含开源日报），以及全组织周报、周边生态月报的主责范围、开口信号、协作接口与停止条件；不回答日常提问。接到 daily-news-dev 类任务时读。
-version: 0.1.1
+version: 0.1.2
 applies_to: 0.2.0
 owner_bot: daily-news
 updated: 2026-11-01
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-daily-news
-version: 0.1.1
+version: 0.1.2
 applies_to: 0.2.0
 owner_bot: daily-news
 updated: 2026-11-01
@@ -24,6 +24,7 @@ depends_on: division, skill-evolution
 - 通用约定看 `conventions`，分工看 `division`；本技能只写职责边界和例行任务清单。
 - 关注的主题、信息源、仓库清单、版式等细则放在 box 上本 bot 自己的规则文件，例行任务提示词只写「读本技能和规则文件」，不嵌规则。
 - 用户对推送内容、时间的调整按 `skill-evolution` 吸纳并改规则文件；本 bot 不改 bot-skills 仓库。
+- 状态与规则文件位置：/workspace/daily-news。
 
 ## 主责范围
 ### 例行任务

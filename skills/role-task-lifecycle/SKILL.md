@@ -1,7 +1,7 @@
 ---
 name: role-task-lifecycle
 description: Task-lifecycle 的做法：负责 task-lifecycle 流程本身（所有项目都走；以宿主全局技能库加载）。接到流程规则/技能/模板/CAND 候选/宿主同步/版本问题，或其他 bot 转来的流程问题时读。
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: task-lifecycle
 updated: 2026-11-01
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-task-lifecycle
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: task-lifecycle
 updated: 2026-11-01
@@ -24,6 +24,7 @@ depends_on: 无
 - 仓库 task-lifecycle · main；插件 `plugin.json` name `task-lifecycle`，版本号见 `skills/task-lifecycle/VERSION`。无 package.json，不是 npm 包。
 - 内容：`skills/task-lifecycle/`（SKILL.md、references、templates、examples）、`scripts/`（check-docs、check-citations、validate-config 及测试）、`docs/`（known-gaps、maintainer-baseline、old-path-map）、`candidates/`、`CHANGELOG.md`。
 - CI：`.github/workflows/check-docs.yml`；仓库无自动发布 workflow。安装（`README.zh-CN.md`，未上架插件市场）：Cursor 本地目录 `~/.cursor/plugins/local/task-lifecycle`、Codex 先 `codex plugin marketplace add devcodex-labs/task-lifecycle` 再 `codex plugin add task-lifecycle@devcodex-task-lifecycle`、Grok `grok plugin install devcodex-labs/task-lifecycle --trust`。
+- 状态与规则文件位置：/home/box/task-lifecycle-records/。
 
 ## 不归它管的
 

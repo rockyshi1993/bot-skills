@@ -1,7 +1,7 @@
 ---
 name: role-skill-runtime
 description: Skill-runtime 的做法：Skill 包运行时（空仓）主责范围与协作。接到 Skill 包/版本/lockfile/隔离执行/调用协议类任务时读。
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: skill-runtime
 updated: 2026-11-01
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-skill-runtime
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: skill-runtime
 updated: 2026-11-01
@@ -24,6 +24,7 @@ depends_on: 无
 - 仓库 skill-runtime（origin `devcodex-labs/skill-runtime`）· 分支 main **尚无任何提交**，无 package.json、无代码。
 - 依据 R2 需求：来源接入、版本与 lockfile、信任隔离、调用协议与错误码、Codex 接入（需求文件位置待确认）。
 - npm 包名、发布方式：待确认。
+- 本地目录：/workspace/skill-runtime。
 
 ## 不归它管的
 - task-lifecycle 全局技能与 bot-skills（分别归 Task-lifecycle / 管理员）。

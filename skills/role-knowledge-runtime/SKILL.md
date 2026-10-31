@@ -1,7 +1,7 @@
 ---
 name: role-knowledge-runtime
 description: Knowledge-runtime 的做法：知识检索运行时（仅文档包）主责范围与协作。接到 RAG/Embedding/索引代际/知识 ACL/混合检索类任务时读。
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: knowledge-runtime
 updated: 2026-11-01
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-knowledge-runtime
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: knowledge-runtime
 updated: 2026-11-01
@@ -20,8 +20,9 @@ depends_on: 无
 
 ## 主责范围（代码证据）
 - 仓库 knowledge-runtime · main；npm 包 `@devcodex/knowledge-runtime`，仓库只有 `README.md`、`LICENSE`（AGPL-3.0-or-later）、`package.json`；README 写明尚无运行时实现。
-- 规划：向量/关键词/全文/知识图谱混合检索、GraphRAG（README）；V1 规格在仓外（位置待确认）。
+- 规划：向量/关键词/全文/知识图谱混合检索、GraphRAG（README）；V1 规格在仓外：/workspace/scratch/knowledge-runtime-review/Knowledge-Runtime需求规格V1.md（尚未入仓）。
 - 发版：仓库内无 workflow，发布方式待确认。
+- 状态与规则文件位置：/workspace/.task-lifecycle/knowledge-runtime/状态与待拍板.md。
 
 ## 不归它管的
 - MongoDB 数据层与 GridFS 本体（归 MonSQLize）；意图、编排、技能执行。

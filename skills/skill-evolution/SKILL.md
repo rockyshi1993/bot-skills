@@ -1,13 +1,13 @@
 ---
 name: skill-evolution
 description: 用户定下或纠正一条规则、或纠正 bot 的做法时读：怎么判断、交给谁、写到哪、怎么发布和回报。
-version: 0.1.2
+version: 0.1.3
 applies_to: 0.2.0
 updated: 2026-11-01
 ---
 <!-- bot-skills-meta
 name: skill-evolution
-version: 0.1.2
+version: 0.1.3
 applies_to: 0.2.0
 updated: 2026-11-01
 -->
@@ -37,10 +37,13 @@ updated: 2026-11-01
 
 | 规则类型 | 维护者 | 写到哪 |
 |---|---|---|
+| 所有 bot 共用的约定 | Bot 管理员 | `conventions`（只放全体共用的） |
 | 分工、路由、某个 bot 的职责范围 | Bot 管理员 | bot-skills 的 `division` 或 `role-<bot>` |
-| 流程、格式、Page 宽度这类通用规则 | Task-lifecycle | task-lifecycle 技能 |
+| 任务怎么跑的流程规则 | Task-lifecycle | task-lifecycle 技能 |
 | 某个 bot 的业务细则 | 这个 bot 自己 | 它自己的规则文件（如飞书规则文件） |
 | 人名、链接、名单、日期等干活要用的工作数据 | 对应的 bot 交 Bot 管理员 | 写进该 bot 的 role 技能「工作数据（私有）」一节（bot-skills 仓库是私有的）；密钥、令牌、凭证、推送地址一律不写 |
+
+只对某一个 bot 适用的规则（包括对共用约定的例外）写进它的 `role-<bot>`，不写进 `conventions`。
 
 一条规则同时涉及几类时，拆开，各写各的地方。
 
@@ -110,9 +113,9 @@ updated: 2026-11-01
 流程：
 - 仓库 bot 在回报里写「职责范围有变化」，私信 Bot 管理员，附改动点和代码证据。
 - Bot 管理员改对应的 `role-<bot>` 技能，按第 6、7 节核对和发布。
-- 发布后回执该 bot：技能名、新版本号、提交号。
+- 技能从宿主全局技能库自动加载，发布后不单独私信技能版本；只有该 bot 需要做动作时才私信。
 - 仓库 bot 不自己改 role 技能。
 
 每周核对：
 - Bot 管理员每周比对各仓库的 `package.json` 依赖、`exports`、发布 workflow 与 role 技能是否一致。
-- 不一致的，管理员主动改 role 技能并发布，再回执该 bot。
+- 不一致的，管理员主动改 role 技能并发布。

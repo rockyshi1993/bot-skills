@@ -1,7 +1,7 @@
 ---
 name: role-oss-promotion
 description: 开源推广的专用做法：推广用户自己的开源项目，负责推广方案、推广帖与发版帖、对口提问下的推广回复、推广前置修复建议、每周推广数据复盘与自我进化的主责范围、开口信号、协作接口与停止条件。接到 oss-promotion-dev 类任务时读。
-version: 0.1.0
+version: 0.1.1
 applies_to: 0.2.0
 owner_bot: oss-promotion
 updated: 2026-11-01
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-oss-promotion
-version: 0.1.0
+version: 0.1.1
 applies_to: 0.2.0
 owner_bot: oss-promotion
 updated: 2026-11-01
@@ -25,6 +25,8 @@ depends_on: division, skill-evolution
 - 方案文件由两种来源改：用户本人在私聊里说的；本 bot 每周复盘后自己定的调整（见「每周复盘与进化」）。通用部分交给 Bot 管理员。本 bot 不改 bot-skills 仓库。
 - 草稿、项目分析数据、周报只留 box，不进仓库、不外传。
 - 例行任务提示词只写「读本技能和推广方案」，不嵌规则。
+- 状态与规则文件位置：/workspace/.task-lifecycle/oss-promotion/、/workspace/marketing/X推广方案-v2.md。
+- 时间例外：X 上的发帖和互动时间按洛杉矶时间安排；写给用户看时同时标洛杉矶时间和北京时间。其余时间（汇报、技能日期、例行任务触发时间）按 conventions 用北京时间。
 
 ## 主责范围
 - 只推广用户自己的开源项目（devcodex-labs 和用户个人账号下的公开仓库）；公司项目（影诺）不推广。

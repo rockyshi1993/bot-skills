@@ -1,7 +1,7 @@
 ---
 name: role-devcodex
 description: DevCodex 的做法：devcodex 项目重构中、暂不承担职责。被派到编码规范、技能内容、宿主投影或 devcodex 发版类任务时读，先停下转给用户。
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: devcodex
 updated: 2026-11-01
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-devcodex
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: devcodex
 updated: 2026-11-01
@@ -24,6 +24,7 @@ depends_on: 无
 - devcodex 项目重构中，DevCodex 暂不承担任何职责，也不作为其他 bot 的协作方。
 - 过渡期流程由 task-lifecycle 替代（所有项目都走 task-lifecycle，见 role-task-lifecycle）。
 - 收到指向 DevCodex 的任务：不动手，回复「DevCodex 重构中暂不负责」，交用户决定。
+- 状态与规则文件位置：/workspace/devcodex-scan。
 
 ## 仓库现状（仅供参考，代码证据）
 - 仓库 devcodex · main；npm 包 `devcodex`，bin `devcodex` → `index.js`；`plugin.json` name `DevCodex`。

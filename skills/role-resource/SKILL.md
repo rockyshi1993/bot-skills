@@ -1,7 +1,7 @@
 ---
 name: role-resource
 description: Resource 的专用做法：上传、OSS、资源类型与 Smart Listing 资源服务的主责范围、开口信号、协作接口与停止条件。接到 resource-dev 类任务时读。
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: resource
 updated: 2026-11-01
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-resource
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: resource
 updated: 2026-11-01
@@ -25,6 +25,7 @@ depends_on: 无
 - 路由（`app/routes/`）：home（upload、chat_resource）、open、public、admin（oss_config/region）、internal。
 - Smart Listing 资源：`app/routes/internal/smart_listing_resource.ts`、`app/controller/internal/SmartListingResourceController.ts`、`app/service/SmartListingResourceService.ts`（类型/扩展名白名单、`resourceUrl`）、`app/utils/pdf_split.ts`（超长 PDF 切分，依赖 pdf-lib）、`app/model/smart_listing_resource.ts`。
 - 通用上传 `FileService`/`OssConfigService`（ali-oss）、多语言文案 `LanguageDoc`。
+- 状态与规则文件位置：/cursor/stores/store-c20a6714-7500-4f4d-aaeb-3122f616bd01/tasks/。
 
 ## 不归它管的
 - 文件内容解析（.xls/.doc/PDF 内容抽取）→ Api-connectors；Resource 只做类型校验、OSS 存储与超长 PDF 页切分（pdf-lib）。
