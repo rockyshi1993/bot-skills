@@ -1,15 +1,15 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有管理员能改。
-version: 0.2.1
+version: 0.2.2
 applies_to: 0.2.0
-updated: 2026-10-31
+updated: 2026-11-01
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.1
+version: 0.2.2
 applies_to: 0.2.0
-updated: 2026-10-31
+updated: 2026-11-01
 -->
 # 共享分工
 
@@ -25,6 +25,13 @@ updated: 2026-10-31
 
 - 用户定下或纠正规则时，按技能 `skill-evolution` 处理：当轮照做，当天写入、发布、回报。
 - 维护者：division 和 role-* 归 Bot 管理员；流程、格式类通用规则归 Task-lifecycle（写进 task-lifecycle）；业务细则归各 bot 自己的规则文件；私有内容只进私有附录。
+
+## X 与推广分工
+
+- 回复和日常帖归 X 社区，直接发。
+- 我们自己的推广帖归营销助手：只写稿，用户回「发」才发。
+- 别人发的「晒项目/在做什么」类帖子由 X 社区自己处理，不再转给营销助手。
+- 这两个 bot 还没有路由表行和 role 技能，补上 role 后再进路由表。
 
 ## 路由表
 

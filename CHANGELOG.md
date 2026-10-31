@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 — 2026-11-01（北京时间）
+- 新增 `conventions` 技能（全体通用约定，每条消息都读，正文英文、description 保留中文触发词）：回复中文、北京时间、不用内部编号、文件可直接打开、文档宽版、代码注释/commit/README 语言、转述不算授权、宿主记忆最多 5 条指针。
+- division 0.2.2：新增「X 与推广分工」一节（X 社区与营销助手的 role 尚未建，暂不进路由表）。
+- role-feishu-assistant 0.2.1：回复不带前缀、用用户口吻；不替用户承诺、不派活。
+- 新增 `facts/`（用户本人事实的结构与 README，内容待用户填写；不安装、不发布）。
+- `.publish-manifest.json` 先按仓库文件 sha256 补上 conventions；平台发布后需按平台副本重新生成。
+- 依据：记忆替代方案 Page 的 7 个决定点用户全部选「按推荐」。
+
 ## 0.3.0 — 2026-10-31（北京时间）
 - 有仓库 bot 的 role 技能定稿：按各仓库代码只读核对重写 17 个（api-connectors、cachehub、capability-graph、chat、docs、intent-runtime、knowledge-runtime、monsqlize、payment、resource、route-core、schema-dsl、skill-runtime、smart-listing、user、vextjs、workflow-runtime），新增 10 个（search、push、extraction-runtime、permission-core、response-cache-kit、flex-rate-limit、zerotier-gateway、feishu-notify-extension、task-lifecycle、devcodex）。role-feishu-assistant 未改。
 - 写入 Rocky 的决定：影诺是公司项目，同事负责的 agent/captcha/language 等外部服务不碰不追、只给证据；/dvgo、/ocr 接三方服务；其余为 Rocky 自己的开源项目；extraction-runtime 由 Extraction-runtime 维护、Api-connectors 只用；Push 回调缺来源校验只记为已知风险；上游发版通知下游、下游自定是否升级，影诺锁旧版只记录；Feishu-notify-extension 是飞书工作消息入口、由影诺工作助理接收（Rocky 说明）；抄送 Bot 管理员只限三种情况；User/Resource 等影诺仓库日常基线 sit，合并 master 只 cherry-pick Rocky 本人提交；Permission-core 适配 vextjs 2.x；所有项目走 task-lifecycle，DevCodex 重构中 paused。
