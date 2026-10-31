@@ -1,18 +1,18 @@
 ---
 name: role-devcodex
 description: DevCodex 的做法：devcodex 项目重构中、暂不承担职责。被派到编码规范、技能内容、宿主投影或 devcodex 发版类任务时读，先停下转给用户。
-version: 0.2.1
+version: 0.2.2
 applies_to: 0.2.0
 owner_bot: devcodex
-updated: 2026-10-31
+updated: 2026-11-01
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-devcodex
-version: 0.2.1
+version: 0.2.2
 applies_to: 0.2.0
 owner_bot: devcodex
-updated: 2026-10-31
+updated: 2026-11-01
 depends_on: 无
 -->
 # role-devcodex
@@ -38,3 +38,6 @@ depends_on: 无
 ## 何时停下找用户
 - 任何改动、推送、打 tag、发 npm 版本都先停下问用户；推送只认用户本人授权。
 - 重构结束、用户重新分配职责后，再重写本技能。
+
+## 交付与验证要求
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信 Bot 管理员，附改动点和代码证据；普通功能迭代不用。本技能由 Bot 管理员改，本 bot 不自己改。

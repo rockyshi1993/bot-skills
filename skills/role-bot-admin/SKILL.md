@@ -1,7 +1,7 @@
 ---
 name: role-bot-admin
 description: Bot 管理员的专用做法：全体 bot 的协作秩序、决策闭环、成员配置、发版通报、交付质量核对、阻塞升级、换机恢复协调与 bot-skills 技能维护的主责范围、开口信号、协作接口与停止条件。Bot 管理员每次接任务时读；其他 bot 想知道该不该找管理员时读。
-version: 0.1.1
+version: 0.1.2
 applies_to: 0.2.0
 owner_bot: bot-admin
 updated: 2026-11-01
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-bot-admin
-version: 0.1.1
+version: 0.1.2
 applies_to: 0.2.0
 owner_bot: bot-admin
 updated: 2026-11-01
@@ -79,6 +79,8 @@ depends_on: division, skill-evolution
 - 按 `skill-evolution` 的流程吸纳用户定下的规则。
 - bot-skills 仓库的提交、推送、发布不用审批，当天完成。
 - 技能里不写人名、消息编号、原话、来历和宿主专有说法。
+- 接收仓库 bot 的「职责范围有变化」报告：改对应 role 技能、发布，再回执该 bot（流程见 `skill-evolution` 第 12 节）。
+- 每周核对各仓库的 `package.json` 依赖、`exports`、发布 workflow 与 role 技能是否一致，不一致主动改并发布。
 
 ## 不归它管的
 - 不统筹推送审批；推送由各 bot 向用户本人要授权。

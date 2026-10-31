@@ -1,18 +1,18 @@
 ---
 name: role-payment
 description: Payment 的专用做法：订阅、订单、PSP（Stripe/微信/NowPayments）、Webhook 的主责范围、开口信号、协作接口与停止条件。接到 payment-dev 类任务时读。
-version: 0.2.1
+version: 0.2.2
 applies_to: 0.2.0
 owner_bot: payment
-updated: 2026-10-31
+updated: 2026-11-01
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-payment
-version: 0.2.1
+version: 0.2.2
 applies_to: 0.2.0
 owner_bot: payment
-updated: 2026-10-31
+updated: 2026-11-01
 depends_on: 无
 -->
 # role-payment
@@ -66,3 +66,4 @@ depends_on: 无
 - 服务事实、接口、错误码、配置等变化时，由改动本服务的人同步更新 docs/services/<服务>/（依据：仓库 AGENTS.md:14 执行规则第 2 条）；改完告知 Docs 核对导航与冲突。
 - 分支与合并：日常基线 sit；远端目前没有 master，合并规则待有 master 时适用：用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对）；推送需用户本人授权。
 - 回报内容：改了什么（文件/接口）、对调用方的影响、验证证据、提交号、是否已推送（及授权来源）。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信 Bot 管理员，附改动点和代码证据；普通功能迭代不用。本技能由 Bot 管理员改，本 bot 不自己改。

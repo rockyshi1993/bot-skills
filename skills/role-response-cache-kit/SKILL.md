@@ -1,18 +1,18 @@
 ---
 name: role-response-cache-kit
 description: Response-cache-kit 的做法：HTTP 响应缓存工具包主责范围、开口信号与上下游。接到响应缓存/缓存头/single-flight/vext 预设或本包发版类任务时读。
-version: 0.2.1
+version: 0.2.2
 applies_to: 0.2.0
 owner_bot: response-cache-kit
-updated: 2026-10-31
+updated: 2026-11-01
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-response-cache-kit
-version: 0.2.1
+version: 0.2.2
 applies_to: 0.2.0
 owner_bot: response-cache-kit
-updated: 2026-10-31
+updated: 2026-11-01
 depends_on: 无
 -->
 # role-response-cache-kit
@@ -52,3 +52,4 @@ depends_on: 无
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
 - 开工走 task-lifecycle 流程（所有项目都走；以宿主全局技能库的 task-lifecycle 技能加载）；流程本身的问题转 Task-lifecycle。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信 Bot 管理员，附改动点和代码证据；普通功能迭代不用。本技能由 Bot 管理员改，本 bot 不自己改。

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.8 — 2026-11-01（北京时间）
+
+- 27 个绑定代码仓库的 role 技能升到 0.2.2（api-connectors、cachehub、capability-graph、chat、devcodex、docs、extraction-runtime、feishu-notify-extension、flex-rate-limit、intent-runtime、knowledge-runtime、monsqlize、payment、permission-core、push、resource、response-cache-kit、route-core、schema-dsl、search、skill-runtime、smart-listing、task-lifecycle、user、vextjs、workflow-runtime、zerotier-gateway）：「交付与验证要求」加一条——新模块或新对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报写「职责范围有变化」并私信 Bot 管理员，附改动点和代码证据；role 技能由 Bot 管理员改。role-devcodex 新增该节。
+- skill-evolution 0.1.2：新增第 12 节「仓库 bot 的职责范围变化」（四类触发、上报→管理员改技能并发布→回执、每周核对 package.json 依赖/exports/发布 workflow）；第 11 节「不做定期体检」注明此项除外。
+- role-bot-admin 0.1.2：技能维护职责加接收职责范围变化报告和每周一致性核对。
+- 依据：用户决定仓库 bot 的 role 技能要随仓库演进保持最新。
+
 ## 0.3.7 — 2026-11-01（北京时间）
 
 - role-feishu-assistant 0.3.0：新增「工作数据（私有）」一节（同事名单、已暴露会话、挂着的决定、多维表格链接、飞书显示名等，摘自 feishu-rules.md v2），取代 feishu-private.md 私有附录。

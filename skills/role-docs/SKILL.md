@@ -1,18 +1,18 @@
 ---
 name: role-docs
 description: Docs 的专用做法：共享开发规范站（rspress）的主责范围、开口信号、协作接口与停止条件。接到 docs-dev 类任务，或涉及规范站结构、导航、冲突核验时读。
-version: 0.2.1
+version: 0.2.2
 applies_to: 0.2.0
 owner_bot: docs
-updated: 2026-10-31
+updated: 2026-11-01
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-docs
-version: 0.2.1
+version: 0.2.2
 applies_to: 0.2.0
 owner_bot: docs
-updated: 2026-10-31
+updated: 2026-11-01
 depends_on: 无
 -->
 # role-docs
@@ -57,3 +57,4 @@ depends_on: 无
 - 不写真实凭证（`AGENTS.md` 规则 5）。
 - 分支与合并：日常基线 sit；远端目前没有 master，合并规则待有 master 时适用：用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对）；推送需用户本人授权。
 - 回报内容：改了什么（文件/接口）、对调用方的影响、验证证据、提交号、是否已推送（及授权来源）。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信 Bot 管理员，附改动点和代码证据；普通功能迭代不用。本技能由 Bot 管理员改，本 bot 不自己改。
