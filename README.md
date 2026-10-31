@@ -1,11 +1,13 @@
 # bot-skills（TL-20261030-0006-BA）
 
-私有仓库。SI-01 授权后由过程目录 staging/ 移入 /workspace/bot-skills（2026-10-31 北京时间）。
+私有仓库，插件形式（0.2.0 起）：技能在 `skills/`，manifest 为 `.cursor-plugin/plugin.json`（Cursor）与根 `plugin.json`（Codex/Grok，含 `extensions.com.openai`），Codex 本地 marketplace 为 `.agents/plugins/marketplace.json`。`ops/`、`tools/`、`tests/` 是管理员工具，不属于技能，安装到宿主时排除。
+
+SI-01 授权后由过程目录 staging/ 移入 /workspace/bot-skills（2026-10-31 北京时间）。
 
 | 路径 | WI | 说明 |
 |---|---|---|
-| shared/division/SKILL.md | WI-02 | U1 路由表＋责任描述（15 个 bot，名单取自三群站立约定「责任定位」） |
-| roles/role-<bot>/SKILL.md | WI-02 | U2 专用技能 |
+| skills/division/SKILL.md | WI-02 | U1 路由表＋责任描述（18 个在用 bot，另有 drill 演练行；名单最初取自三群站立约定「责任定位」） |
+| skills/role-<bot>/SKILL.md | WI-02 | U2 专用技能 |
 | tools/validate.py、selfcheck.py | WI-03 | N9、N11.3、N16；元数据块兜底读法默认开启（SI-08 选 A） |
 | tools/audit.py、common.py | WI-04 | U3/U4/U8 追加、清理、baseline.json、Drive 回收清单 |
 | tools/dispatch.py | WI-14 | P1/P2 pre/post |

@@ -4,7 +4,7 @@ from helpers import ROOT, tmpdir, write, T, FakeGit
 import audit, gitops, publish, quickcheck, fullcheck, restore
 from common import read_jsonl
 
-MSG = "改分工\n\n文件: shared/division/SKILL.md\n原因: 新 bot\n依据: routing_update ①\n要求人: Rocky\n"
+MSG = "改分工\n\n文件: skills/division/SKILL.md\n原因: 新 bot\n依据: routing_update ①\n要求人: Rocky\n"
 SHA = "c" * 40
 
 class GitGuard(unittest.TestCase):
@@ -30,7 +30,7 @@ class Step0(unittest.TestCase):
         raw = f"{'a'*40}\x1fRocky Shi\x1fe\x1f{MSG}\x1e\n{'b'*40}\x1fRocky Shi\x1fe\x1fquick fix\n\x1e"
         ok, bad = publish.step0(publish.parse_log(raw))
         self.assertFalse(ok); self.assertEqual(bad[0]["sha"], "b" * 40)
-        m = publish.step0_failure_message(bad, "M\tshared/division/SKILL.md")
+        m = publish.step0_failure_message(bad, "M\tskills/division/SKILL.md")
         self.assertEqual(m["category"], "发布前复核未通过")  # SI-12 选 B
     def test_author_name(self):
         ok, bad = publish.step0([{"sha": "a", "author": "bot", "email": "", "message": MSG}]); self.assertFalse(ok)

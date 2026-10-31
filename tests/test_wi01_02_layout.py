@@ -3,11 +3,11 @@ from helpers import ROOT
 
 class Layout(unittest.TestCase):
     def test_dirs(self):
-        for p in ("shared/division/SKILL.md", "tools", "tests", "ops", "ops/commit-template.txt", ".gitignore"):
+        for p in ("skills/division/SKILL.md", "tools", "tests", "ops", "ops/commit-template.txt", ".gitignore"):
             self.assertTrue(os.path.exists(os.path.join(ROOT, p)), p)
         self.assertIn(".scratch/", open(os.path.join(ROOT, ".gitignore")).read())
-        self.assertTrue(glob.glob(os.path.join(ROOT, "roles", "role-*", "SKILL.md")))
-        self.assertFalse(os.path.exists(os.path.join(ROOT, "roles", "role-drill")))  # C14：演练文件不在技能根
+        self.assertTrue(glob.glob(os.path.join(ROOT, "skills", "role-*", "SKILL.md")))
+        self.assertFalse(os.path.exists(os.path.join(ROOT, "skills", "role-drill")))  # C14：演练文件不在技能根
     def test_no_audit_data_in_repo(self):  # 第 48 条
         for k in ("load-log", "outcome", "proposals", "weekly", "routine-runs.jsonl", "baseline.json"):
             self.assertFalse(os.path.exists(os.path.join(ROOT, k)), k)
@@ -17,7 +17,7 @@ class Layout(unittest.TestCase):
             self.assertNotRegex(t, r"['\"]/tmp", p); self.assertNotIn(".config/gh", t)
             self.assertNotRegex(t, r"subprocess\.(run|Popen|call)", p) if not p.endswith("gitops.py") else None
     def test_descriptions(self):
-        for p in [os.path.join(ROOT, "shared", "division", "SKILL.md")] + glob.glob(os.path.join(ROOT, "roles", "*", "SKILL.md")):
+        for p in [os.path.join(ROOT, "skills", "division", "SKILL.md")] + glob.glob(os.path.join(ROOT, "skills", "role-*", "SKILL.md")):
             m = re.search(r"^description:\s*(\S.*)$", open(p, encoding="utf-8").read(), re.M)
             self.assertTrue(m and len(m.group(1)) > 5, p)
 
@@ -25,11 +25,11 @@ class Cli(unittest.TestCase):
     def run_(self, *a):
         return subprocess.run([sys.executable] + list(a), capture_output=True, text=True, cwd=ROOT)
     def test_validate_cli(self):
-        r = self.run_("tools/validate.py", "division", "shared/division/SKILL.md"); self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        for p in glob.glob(os.path.join(ROOT, "roles", "*", "SKILL.md")):
+        r = self.run_("tools/validate.py", "division", "skills/division/SKILL.md"); self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        for p in glob.glob(os.path.join(ROOT, "skills", "role-*", "SKILL.md")):
             self.assertEqual(self.run_("tools/validate.py", "role", p).returncode, 0)
     def test_selfcheck_cli(self):
-        self.assertEqual(self.run_("tools/selfcheck.py", "shared/division/SKILL.md", "roles").returncode, 0)
+        self.assertEqual(self.run_("tools/selfcheck.py", "skills/division/SKILL.md", "skills").returncode, 0)
     def test_publish_plan_cli(self):
         r = self.run_("tools/publish.py", "plan", "--new-tag", "approved-20261031-01", "division"); self.assertIn("SI-03", r.stdout)
 
