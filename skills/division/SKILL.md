@@ -13,7 +13,7 @@ updated: 2026-10-31
 -->
 # 共享分工（U1）
 
-> 2026-10-31 定稿：按各仓库代码只读核对与 Rocky 2026-10-31 决定（t229u、t233u、t234u）更新 collaborators、补 Search/Push/Extraction-runtime 与 7 个开源项目、更正 Payment→Smart-listing 调用方向、DevCodex 标 paused。影诺是公司项目（Rocky 只负责 Node.js 后端，同事负责的 agent/captcha/language 等外部服务不归任何 bot），其余是 Rocky 自己的开源项目。所有项目开工都走 task-lifecycle。抄送 Bot 管理员只限：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。
+> 2026-10-31 定稿：按各仓库代码只读核对与 Rocky 2026-10-31 决定更新 collaborators、补 Search/Push/Extraction-runtime 与 7 个开源项目、更正 Payment→Smart-listing 调用方向、DevCodex 标 paused。影诺是公司项目（Rocky 只负责 Node.js 后端，同事负责的 agent/captcha/language 等外部服务不归任何 bot），其余是 Rocky 自己的开源项目。所有项目开工都走 task-lifecycle。抄送 Bot 管理员只限：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。
 >
 > 原名单来源：管理员工作区（宿主约定）三群站立约定「责任定位」与「编制」、加载回执 0.2.8／a6810a3、chat 与 docs 仓库（2026-10-31 按 Rocky 14:19 决定补 Chat、Docs、飞书助手，改正 Resource 群籍）。各 bot 未找到来源的字段写在责任描述末行。
 
