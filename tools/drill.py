@@ -1,0 +1,31 @@
+"""WI-11：D9 读文件模拟演练（P8）。演练根可配置；正式根 /workspace/bot-skills-drill 待 SI-06，测试用 staging/drill。
+步骤：放 role-drill → 模拟加载（校验通过）→ 故意损坏 → 确认 N9 拦下 → 还原。只记 U3 drill，不私信（S27）。"""
+import os, shutil, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import audit, validate as V
+
+TEMPLATE = os.path.join(os.path.dirname(__file__), "..", "ops", "drill-template", "role-drill.SKILL.md")
+FORMAL_ROOT = "/workspace/bot-skills-drill"
+
+def run(drill_root, audit_root, allow_formal=False, clock=None):
+    if os.path.abspath(drill_root) == FORMAL_ROOT and not allow_formal:
+        return {"result": "skipped", "why": "正式演练根待 SI-06"}
+    d = os.path.join(drill_root, "role-drill"); os.makedirs(d, exist_ok=True)
+    p = os.path.join(d, "SKILL.md"); shutil.copy(TEMPLATE, p)
+    steps = {}
+    try:
+        V.validate_role(p); steps["load"] = "ok"
+    except V.Invalid as e:
+        steps["load"] = f"失败: {e}"
+    good = open(p, encoding="utf-8").read()
+    open(p, "w", encoding="utf-8").write(good.replace("version: ", "version: x", 1))
+    try:
+        V.validate_role(p); steps["corrupt_caught"] = False
+    except V.Invalid:
+        steps["corrupt_caught"] = True
+    open(p, "w", encoding="utf-8").write(good)
+    steps["restored"] = open(p, encoding="utf-8").read() == good
+    ok = steps["load"] == "ok" and steps["corrupt_caught"] and steps["restored"]
+    kw = {"clock": clock} if clock else {}
+    audit.append_u3(audit_root, {"task_id": "none", "event": "drill", "reason": "pass" if ok else f"fail {steps}"}, **kw)
+    return {"result": "done" if ok else "failed", "steps": steps}
