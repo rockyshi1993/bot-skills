@@ -1,13 +1,13 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有管理员能改。
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 updated: 2026-11-01
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 updated: 2026-11-01
 -->
@@ -67,6 +67,9 @@ updated: 2026-11-01
 | task-lifecycle-dev | 流程规则 预检清单 受管任务产物 CAND 候选评估 全局技能库与其他宿主同步 版本 | task-lifecycle | — | 全体项目都走 task-lifecycle（过渡期替代 devcodex，以宿主的全局技能加载） | active |
 | x-community-dev | X 推特 涨粉 粉丝 曝光 回复 提及 主动评论 日常帖 长帖 互动汇总 晒项目帖 误发重复 X 周报 | x-community | oss-promotion | 核心目标是账号涨粉；推广线索交开源推广；晒项目帖自己处理不转；每周复盘自我调整 | active |
 | oss-promotion-dev | 开源推广 推广方案 发版帖 项目介绍帖 推广回复 README 修复建议 星标 下载 来自 X 的访问 推广周报 | oss-promotion | x-community | 只推广用户自己的开源项目，不推影诺；推广帖要用户回「发」才发；每周复盘自我调整 | active |
+| daily-qa-dev | 日常提问 是什么 怎么弄 帮我查 换算 解释 | daily-qa | — | 只答用户日常提问；资讯类例行任务已移交每日资讯 | active |
+| english-practice-dev | 英文 英语 陪练 口语 纠错 改写 怎么说 单词 语法 | english-practice | — | 只做陪练；用户要求前不建例行任务 | active |
+| daily-news-dev | 资讯 新闻 早报 午报 晚报 开源日报 全组织周报 周边生态月报 发版动态 安全公告 竞品 | daily-news | — | 每天 07:30/12:00/21:00 私信推送；周报不含推广和涨粉数据 | active |
 | bot-admin | 分工 归属 该找谁 交接 阻塞 超时 验证通过 核对证据 发版通报 加载回执 新 bot 编制 换机 恢复 --accept 每日摘要 division role 技能 规则吸纳 | bot-admin | task-lifecycle | 管协作秩序和技能维护；不统筹推送审批，不改别的 bot 的代码和规则；流程问题转 Task-lifecycle | active |
 | devcodex-dev | devcodex 编码规范 技能内容 宿主投影 devcodex 发版 | devcodex | — | 重构中暂不负责，收到任务不动手、转用户 | paused |
 
@@ -300,9 +303,33 @@ updated: 2026-11-01
 - 状态：active
 - 显示名：Bot 管理员
 - 类别：管理
-- 职责范围：全体 bot 的协作秩序、决策闭环、成员配置、每日摘要、发版通报、交付质量核对、阻塞升级、换机恢复协调；维护 division、role-*、skill-evolution
+- 职责范围：全体 bot 的协作秩序、决策闭环、成员配置、每日摘要、发版通报、交付质量核对、阻塞升级、换机恢复协调；维护 division、role-*、skill-evolution；Grok Bot 版本变化监听
 - 依赖声明：协作 task-lifecycle
 - 对应路由表行：bot-admin
+
+### daily-qa
+- 状态：active
+- 显示名：日常问答
+- 类别：个人助理
+- 职责范围：无对应仓库；只回答用户日常提问；开源日报、全组织周报、周边生态月报已移交每日资讯，Grok Bot 版本变化监听已移交 Bot 管理员；不建例行任务
+- 依赖声明：无
+- 对应路由表行：daily-qa-dev
+
+### english-practice
+- 状态：active
+- 显示名：英文练习
+- 类别：个人助理
+- 职责范围：无对应仓库；用户的英文陪练（对话、纠错、改写、练习）；用户要求前不建例行任务
+- 依赖声明：无
+- 对应路由表行：english-practice-dev
+
+### daily-news
+- 状态：active
+- 显示名：每日资讯
+- 类别：个人助理
+- 职责范围：无对应仓库；每天早（07:30，含开源日报）、中（12:00）、晚（21:00）私信推送资讯；每周一 08:30 全组织周报；每月第一个工作日 09:00 周边生态月报；中文、北京时间、每条带来源；不答日常提问、不对外发布
+- 依赖声明：无
+- 对应路由表行：daily-news-dev
 
 ### task-lifecycle
 - 状态：active

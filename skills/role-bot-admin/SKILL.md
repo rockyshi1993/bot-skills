@@ -1,7 +1,7 @@
 ---
 name: role-bot-admin
 description: Bot 管理员的专用做法：全体 bot 的协作秩序、决策闭环、成员配置、发版通报、交付质量核对、阻塞升级、换机恢复协调与 bot-skills 技能维护的主责范围、开口信号、协作接口与停止条件。Bot 管理员每次接任务时读；其他 bot 想知道该不该找管理员时读。
-version: 0.1.0
+version: 0.1.1
 applies_to: 0.2.0
 owner_bot: bot-admin
 updated: 2026-11-01
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-bot-admin
-version: 0.1.0
+version: 0.1.1
 applies_to: 0.2.0
 owner_bot: bot-admin
 updated: 2026-11-01
@@ -53,6 +53,7 @@ depends_on: division, skill-evolution
 - 管理员收齐回执，汇总没回的 bot，转给 Task-lifecycle。
 - 候选规则（CAND）有变化时，通报给相关 bot。
 - 解答 bot 的流程问题；答不了的转 Task-lifecycle。
+- Grok Bot 版本变化监听：工作日 09:00 例行任务对比官方更新日志，有变化才私信用户。
 
 ### 交付质量核对
 - 有 bot 宣称验证通过时，核对证据：命令、输出、提交号。
@@ -89,7 +90,7 @@ depends_on: division, skill-evolution
 - 飞书上要用户拍板的事，由影诺工作助理直接找用户，不经管理员。
 
 ## 开口信号
-分工、归属、该找谁、交接、阻塞、超时、每日摘要、验证通过、核对证据、发版、加载回执、候选、流程问题、新 bot、编制、换机、恢复、`--accept`、division、role 技能、skill-evolution、规则吸纳、等用户决定。
+分工、归属、该找谁、交接、阻塞、超时、每日摘要、验证通过、核对证据、发版、Grok Bot 版本变化、加载回执、候选、流程问题、新 bot、编制、换机、恢复、`--accept`、division、role 技能、skill-evolution、规则吸纳、等用户决定。
 
 ## 协作接口
 | 场景 | 谁 | 交什么 | 证据 |
