@@ -1,10 +1,10 @@
 """WI-08：在临时 detached worktree 中从旧基线标签恢复（RR3-02）。不跑 ⓪（R1-04 b）。
-本文件只生成命令计划与「恢复失败」私信草稿；执行要 SI-11（或 SI-01 后 .scratch/）、SI-03 ①②，⑦ 推送对象待 SI-03 ③ 与 SI-10。"""
+本文件只生成命令计划与「恢复失败」私信草稿；执行要 SI-11（或 SI-01 后 .scratch/）、SI-03 ①②，⑦ 推送对象：SI-10 选 A，恢复只推新标签，不推 main。"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import gitops
 
-def plan(repo, old_tag, new_tag, slugs, work_parent, ts, push_choice=None):
+def plan(repo, old_tag, new_tag, slugs, work_parent, ts, push_choice="A"):
     wt = os.path.join(work_parent, f"restore-{ts}")
     ident = " ".join(f'"{x}"' if " " in x else x for x in gitops.identity())
     steps = [

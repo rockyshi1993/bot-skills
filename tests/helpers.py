@@ -3,7 +3,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from common import ET
-STAGING_TMP = os.path.abspath(os.path.join(ROOT, "..", "tmp"))
+STAGING_TMP = os.path.join(ROOT, ".scratch", "tmp")  # 建仓后改在工作仓库 .scratch/（SI-11 选 B）
+FIX = os.path.join(HERE, "fixtures")  # 占位样例（原 AD-11 草稿），只供测试
 os.makedirs(STAGING_TMP, exist_ok=True)
 tempfile.tempdir = STAGING_TMP  # 不用 /tmp
 

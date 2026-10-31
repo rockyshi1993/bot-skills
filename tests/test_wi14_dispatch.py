@@ -1,9 +1,9 @@
 import json, os, shutil, unittest
-from helpers import ROOT, tmpdir, write, T
+from helpers import ROOT, FIX, tmpdir, write, T
 import audit, dispatch, validate as V
 from common import read_jsonl
 
-DIV = os.path.join(ROOT, "shared", "division", "SKILL.md")
+DIV = os.path.join(FIX, "shared", "division", "SKILL.md")
 OK_QC = lambda: {"exit": 0, "detected": []}
 FIRST = T(2026, 10, 4, 21)
 
@@ -18,7 +18,7 @@ def run_(t, trig, ok, **kw):
 
 class Pre(unittest.TestCase):
     def setUp(self):
-        self.d = tmpdir(self); _, self.rows, _ = V.parse_division(DIV); self.roles = os.path.join(ROOT, "roles")
+        self.d = tmpdir(self); _, self.rows, _ = V.parse_division(DIV); self.roles = os.path.join(FIX, "roles")
     def go(self, at, **kw):
         return dispatch.pre(self.d, self.rows, kw.pop("tt", "example-research"), "t1", kw.pop("roles", self.roles), kw.pop("qc", OK_QC), FIRST, at, **kw)
     def test_normal(self):

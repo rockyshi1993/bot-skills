@@ -1,12 +1,12 @@
-# bot-skills（暂存草稿，TL-20261030-0006-BA A05）
+# bot-skills（TL-20261030-0006-BA）
 
-建仓授权（SI-01）前在过程目录 staging/ 起草；授权后原样移入 /workspace/bot-skills。
+私有仓库。SI-01 授权后由过程目录 staging/ 移入 /workspace/bot-skills（2026-10-31 北京时间）。
 
 | 路径 | WI | 说明 |
 |---|---|---|
-| shared/division/SKILL.md | WI-02 | U1 路由表＋责任描述（占位 bot 名，AD-11） |
+| shared/division/SKILL.md | WI-02 | U1 路由表＋责任描述（15 个 bot，名单取自三群站立约定「责任定位」） |
 | roles/role-<bot>/SKILL.md | WI-02 | U2 专用技能 |
-| tools/validate.py、selfcheck.py | WI-03 | N9、N11.3、N16；元数据块读法在 --meta-block 开关后（SI-08） |
+| tools/validate.py、selfcheck.py | WI-03 | N9、N11.3、N16；元数据块兜底读法默认开启（SI-08 选 A） |
 | tools/audit.py、common.py | WI-04 | U3/U4/U8 追加、清理、baseline.json、Drive 回收清单 |
 | tools/dispatch.py | WI-14 | P1/P2 pre/post |
 | tools/publish.py、gitops.py | WI-05 | ⓪–⑦；git 默认拒绝（AD-12） |
@@ -20,4 +20,4 @@
 | ops/admin-runbook.md | WI-13 | 管理员操作清单 |
 | ops/commit-template.txt | WI-01/05 | 7c 提交说明格式（AD-13） |
 
-测试：`TMPDIR=<过程目录>/staging/tmp python3 -m unittest discover -s tests`（不调用 git、不写 /tmp）。
+测试：`TMPDIR=$PWD/.scratch/tmp python3 -m unittest discover -s tests`（不写 /tmp）。真实 git 用例（tests/test_git_real.py）需 `BOTSKILLS_GIT_ALLOWED=1 BOTSKILLS_TAG_ALLOWED=1`，只在 .scratch/ 一次性仓库里打测试标签（SI-11 选 B）。占位样例在 tests/fixtures/。

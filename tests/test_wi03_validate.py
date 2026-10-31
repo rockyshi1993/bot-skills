@@ -1,5 +1,5 @@
 import os, unittest
-from helpers import ROOT, tmpdir, write, T
+from helpers import ROOT, FIX, tmpdir, write, T
 import validate as V, selfcheck
 
 GOOD = """---
@@ -29,16 +29,17 @@ class Role(unittest.TestCase):
         with self.assertRaisesRegex(V.Invalid, "不可读"): V.validate_role("/nonexistent/role-x/SKILL.md")
     def test_no_frontmatter(self):
         with self.assertRaisesRegex(V.Invalid, "缺元数据头"): V.validate_role(self.mk("# x\n"))
-    def test_meta_block_switch_off_by_default(self):
+    def test_meta_block_on_by_default(self):  # SI-08 选 A
         body = "# role-x\n<!-- bot-skills-meta\nname: role-x\nversion: 1.0.0\napplies_to: 0.1.0\nowner_bot: x\nupdated: 2026-10-31\ndepends_on: 无\n-->\n"
         p = self.mk(body)
-        with self.assertRaises(V.Invalid): V.validate_role(p)
+        self.assertEqual(V.validate_role(p)["version"], "1.0.0")  # 默认开启
+        with self.assertRaises(V.Invalid): V.validate_role(p, use_meta_block=False)
         self.assertEqual(V.validate_role(p, use_meta_block=True)["version"], "1.0.0")  # 开关后，待 SI-08
     def test_meta_block_conflict(self):
         p = self.mk(GOOD + "<!-- bot-skills-meta\nversion: 9.9.9\n-->\n")
         with self.assertRaisesRegex(V.Invalid, "不一致"): V.validate_role(p, use_meta_block=True)
 
-DIV = os.path.join(ROOT, "shared", "division", "SKILL.md")
+DIV = os.path.join(FIX, "shared", "division", "SKILL.md")
 
 class Division(unittest.TestCase):
     def rows(self, extra_rows="", bots_extra="", text=None):
@@ -67,14 +68,14 @@ class Division(unittest.TestCase):
 
 class SelfCheck(unittest.TestCase):
     def test_shipped_ok(self):
-        r = selfcheck.check(DIV, os.path.join(ROOT, "roles"), [])
+        r = selfcheck.check(DIV, os.path.join(FIX, "roles"), [])
         self.assertTrue(r["ok"], r)
     def test_gap_from_u4(self):
-        r = selfcheck.check(DIV, os.path.join(ROOT, "roles"), [{"task_id": "t1", "task_type": "新类型", "unmatched": True, "result": "paused"}])
+        r = selfcheck.check(DIV, os.path.join(FIX, "roles"), [{"task_id": "t1", "task_type": "新类型", "unmatched": True, "result": "paused"}])
         self.assertEqual(r["gaps"][0]["why"], "unmatched")
     def test_role_mismatch(self):
         d = tmpdir(self)
-        import shutil; shutil.copytree(os.path.join(ROOT, "roles"), os.path.join(d, "roles"))
+        import shutil; shutil.copytree(os.path.join(FIX, "roles"), os.path.join(d, "roles"))
         p = os.path.join(d, "roles", "role-bot-a", "SKILL.md")
         write(p, open(p, encoding="utf-8").read().replace("example-research", "other"))
         r = selfcheck.check(DIV, os.path.join(d, "roles"), [])

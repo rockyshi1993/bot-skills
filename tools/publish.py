@@ -32,8 +32,8 @@ def step0(commits):
     return (not bad), bad
 
 def step0_failure_message(bad, diff):
-    """⓪ 失败的私信草稿。类别待 SI-12（不自动选 7b「检出改动」，AD-08 已撤回）。"""
-    return {"category": "待 SI-12", "to": "Rocky",
+    """⓪ 失败的私信草稿。SI-12 选 B：新增私信类别「发布前复核未通过」（必含：提交、文件、已停止发布）。"""
+    return {"category": "发布前复核未通过", "to": "Rocky",
             "draft": "发布前复核未通过，已停止本次发布。提交：" + ", ".join(b["sha"][:10] for b in bad)
                      + "；改动文件：" + "; ".join(diff.splitlines()[:20])}
 

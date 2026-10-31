@@ -46,8 +46,7 @@ class Drill(unittest.TestCase):
         r = drill.run(os.path.join(d, "drill"), os.path.join(d, "aud"))
         self.assertEqual(r["result"], "done", r); self.assertTrue(r["steps"]["corrupt_caught"])
     def test_formal_root_gated(self):
-        self.assertEqual(drill.run(drill.FORMAL_ROOT, tmpdir(self))["result"], "skipped")
-        self.assertFalse(os.path.exists(drill.FORMAL_ROOT))
+        self.assertEqual(drill.run(drill.FORMAL_ROOT, tmpdir(self), allow_formal=False)["result"], "skipped")  # 闸门仍在；默认已按 SI-06 放开
 
 DONE = {k: (lambda: ("done", {})) for k in ["audit_summary", "self_check", "drill", "git_full_check", "standing_compare"]}
 

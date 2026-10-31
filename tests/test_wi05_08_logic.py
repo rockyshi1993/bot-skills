@@ -31,7 +31,7 @@ class Step0(unittest.TestCase):
         ok, bad = publish.step0(publish.parse_log(raw))
         self.assertFalse(ok); self.assertEqual(bad[0]["sha"], "b" * 40)
         m = publish.step0_failure_message(bad, "M\tshared/division/SKILL.md")
-        self.assertEqual(m["category"], "待 SI-12")
+        self.assertEqual(m["category"], "发布前复核未通过")  # SI-12 选 B
     def test_author_name(self):
         ok, bad = publish.step0([{"sha": "a", "author": "bot", "email": "", "message": MSG}]); self.assertFalse(ok)
     def test_template_passes(self):
@@ -110,7 +110,7 @@ class Restore(unittest.TestCase):
     def test_plan(self):
         s = restore.plan(".", "approved-20261030-01", "approved-20261031-01", ["division"], ".scratch", "T")
         self.assertIn("worktree add --detach", s[0]["cmd"]); self.assertIn("恢复自 approved-20261030-01", s[3]["cmd"])
-        self.assertEqual(s[-2]["cmd"], "⑦ 推送对象未定"); self.assertIn("SI-10", s[-2]["pending"])
+        self.assertTrue(s[-2]["cmd"].endswith("push origin approved-20261031-01")); self.assertNotIn(" main ", s[-2]["cmd"]); self.assertIn("SI-10", s[-2]["pending"])  # SI-10 选 A
         self.assertFalse(any("⓪" in x["cmd"] for x in s))  # 恢复不跑 ⓪
         self.assertIn("push origin approved-20261031-01", restore.plan(".", "a", "approved-20261031-01", [], ".s", "T", "A")[-2]["cmd"])
     def test_failure_message(self):

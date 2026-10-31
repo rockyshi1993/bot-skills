@@ -1,5 +1,5 @@
 """WI-03：N9 技能校验（U2 role-<bot>、U1 division）与 N11.3 路由表校验。
-元数据块兜底读法在开关 use_meta_block 后面，待 SI-08，默认关闭。"""
+元数据块兜底读法（RR3-10）：SI-08 选 A（Rocky 2026-10-31 14:12 北京时间），默认开启；--no-meta-block 关闭。"""
 import os, re, sys, json
 sys.path.insert(0, os.path.dirname(__file__))
 from common import parse_frontmatter, parse_meta_block
@@ -24,7 +24,7 @@ def _merge(fm, block, use_meta_block):
     merged = dict(block); merged.update(fm)
     return merged
 
-def read_meta(path, use_meta_block=False):
+def read_meta(path, use_meta_block=True):
     try:
         text = open(path, encoding="utf-8").read()
     except OSError as e:
@@ -39,7 +39,7 @@ def read_meta(path, use_meta_block=False):
         raise Invalid("缺元数据头")
     return meta, body
 
-def validate_role(path, use_meta_block=False):
+def validate_role(path, use_meta_block=True):
     """契约第 3 节 N9：缺字段、name≠目录名、version 非法、不可读 → 损坏。"""
     meta, body = read_meta(path, use_meta_block)
     missing = [f for f in U2_FIELDS if f not in meta or meta[f] in ("", [], None)]
@@ -56,7 +56,7 @@ def validate_role(path, use_meta_block=False):
         raise Invalid(f"updated 非 YYYY-MM-DD: {meta['updated']}")
     return meta
 
-def parse_division(path, use_meta_block=False):
+def parse_division(path, use_meta_block=True):
     meta, body = read_meta(path, use_meta_block)
     missing = [f for f in U1_FIELDS if f not in meta or not meta[f]]
     if missing:
@@ -156,7 +156,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("kind", choices=["role", "division"])
     ap.add_argument("path")
-    ap.add_argument("--meta-block", action="store_true", help="RR3-10 兜底读法，待 SI-08")
+    ap.add_argument("--no-meta-block", dest="meta_block", action="store_false", help="关闭 RR3-10 元数据块兜底读法（SI-08 默认开启）")
     a = ap.parse_args()
     try:
         if a.kind == "role":

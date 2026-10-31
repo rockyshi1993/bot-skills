@@ -1,11 +1,11 @@
 """git 调用的唯一出口。默认拒绝执行（AD-12）：只有设置 BOTSKILLS_GIT_ALLOWED=1 才真的跑 git，
-该开关只能在 Rocky 授权 SI-01（工作仓库）或 SI-11（测试仓库）之后由管理员设置。
+SI-01 已授权（Rocky 2026-10-31 14:12 北京时间）：管理员在工作仓库执行时设置该开关；代码默认仍拒绝。
 标签与推送另需 BOTSKILLS_TAG_ALLOWED=1（SI-03 ②）/ BOTSKILLS_PUSH_ALLOWED=1（SI-03 ③、SI-10）。
 不读取、不打印凭据；ls-remote 与 push 只经 git 自己的凭据助手。"""
 import os, subprocess
 
 AUTHOR_NAME = "Rocky Shi"
-AUTHOR_EMAIL = os.environ.get("BOTSKILLS_AUTHOR_EMAIL", "rocky-shi@users.noreply.local")  # AD-04，待 SI-02 确认
+AUTHOR_EMAIL = os.environ.get("BOTSKILLS_AUTHOR_EMAIL", "rocky-shi@users.noreply.local")  # AD-04；SI-02 按推荐先用占位邮箱
 
 class NotAuthorized(RuntimeError):
     pass
