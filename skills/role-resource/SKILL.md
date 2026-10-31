@@ -1,8 +1,11 @@
 ---
 name: role-resource
-description: >-
-  Resource 的专用做法：上传、OSS、资源类型与 Smart Listing 资源服务的主责范围、开口信号、协作接口与停止条件。接到
-  resource-dev 类任务时读。
+description: Resource 的专用做法：上传、OSS、资源类型与 Smart Listing 资源服务的主责范围、开口信号、协作接口与停止条件。接到 resource-dev 类任务时读。
+version: 0.2.3
+applies_to: 0.2.0
+owner_bot: resource
+updated: 2026-11-01
+depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-resource

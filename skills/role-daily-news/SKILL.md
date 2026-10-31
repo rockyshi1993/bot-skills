@@ -1,8 +1,11 @@
 ---
 name: role-daily-news
-description: >-
-  每日资讯的专用做法：每天早中晚三次私信用户推送资讯（早间含开源日报），以及全组织周报、周边生态月报的主责范围、开口信号、协作接口与停止条件；不回答日常提问。接到
-  daily-news-dev 类任务时读。
+description: 每日资讯的专用做法：每天早中晚三次私信用户推送资讯（早间含开源日报），以及全组织周报、周边生态月报的主责范围、开口信号、协作接口与停止条件；不回答日常提问。接到 daily-news-dev 类任务时读。
+version: 0.1.1
+applies_to: 0.2.0
+owner_bot: daily-news
+updated: 2026-11-01
+depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-daily-news
