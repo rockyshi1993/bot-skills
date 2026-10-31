@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.7 — 2026-11-01（北京时间）
+
+- role-feishu-assistant 0.3.0：新增「工作数据（私有）」一节（同事名单、已暴露会话、挂着的决定、多维表格链接、飞书显示名等，摘自 feishu-rules.md v2），取代 feishu-private.md 私有附录。
+- skill-evolution 0.1.1、division 0.2.7：干活要用的工作数据可写进对应 role 技能的私有数据节（仓库私有）；密钥凭证一律不写。
+- 依据：用户决定影诺工作助理的私有数据直接写进技能。
+
 ## 0.3.6 — 2026-11-01（北京时间）
 
 - division 0.2.6：chat 路由行和责任描述的协作方补上 smart-listing（与 role-chat「智能上架 → Smart-listing」及 smart-listing 行的 chat 协作对齐）。

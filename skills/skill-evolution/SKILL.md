@@ -1,15 +1,15 @@
 ---
 name: skill-evolution
 description: 用户定下或纠正一条规则、或纠正 bot 的做法时读：怎么判断、交给谁、写到哪、怎么发布和回报。
-version: 0.1.0
+version: 0.1.1
 applies_to: 0.2.0
-updated: 2026-10-31
+updated: 2026-11-01
 ---
 <!-- bot-skills-meta
 name: skill-evolution
-version: 0.1.0
+version: 0.1.1
 applies_to: 0.2.0
-updated: 2026-10-31
+updated: 2026-11-01
 -->
 # 规则自我进化
 
@@ -40,7 +40,7 @@ updated: 2026-10-31
 | 分工、路由、某个 bot 的职责范围 | Bot 管理员 | bot-skills 的 `division` 或 `role-<bot>` |
 | 流程、格式、Page 宽度这类通用规则 | Task-lifecycle | task-lifecycle 技能 |
 | 某个 bot 的业务细则 | 这个 bot 自己 | 它自己的规则文件（如飞书规则文件） |
-| 人名、链接、名单、日期等私有内容 | 对应的 bot | 只写私有附录（如 `feishu-private.md`），不进仓库 |
+| 人名、链接、名单、日期等干活要用的工作数据 | 对应的 bot 交 Bot 管理员 | 写进该 bot 的 role 技能「工作数据（私有）」一节（bot-skills 仓库是私有的）；密钥、令牌、凭证、推送地址一律不写 |
 
 一条规则同时涉及几类时，拆开，各写各的地方。
 
