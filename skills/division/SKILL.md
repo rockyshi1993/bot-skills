@@ -1,13 +1,13 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有管理员能改。
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 updated: 2026-11-01
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 updated: 2026-11-01
 -->
@@ -17,6 +17,7 @@ updated: 2026-11-01
 
 - 影诺是公司项目，用户只负责其中的 Node.js 后端。
 - 同事负责的 agent、captcha、language 等外部服务不归任何 bot。
+- 前端传参（前端怎么组织、传哪些参数）不归任何后端仓库 bot；后端 bot 只对自己接口的契约负责。
 - 其余项目是用户自己的开源项目。
 - 所有项目开工都走 task-lifecycle。
 - 抄送 Bot 管理员只限三种情况：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。
@@ -33,6 +34,58 @@ updated: 2026-11-01
 - 一条帖子只由一个 bot 回：带项目名或链接的推广回复归开源推广，其余归 X 社区；推广帖下的后续回复归 X 社区。
 - 别人发的「晒项目/在做什么」类帖子由 X 社区自己处理，不转给开源推广。
 - 两者每周用数据复盘、自己调整规则或方案（按 skill-evolution 自动吸纳），周报只私信用户；扩大发帖授权、改主页、花钱仍要用户确认。
+
+## 宿主绑定表
+
+本地目录以宿主（box）为准；换宿主后按下方迁移说明恢复。远端只写托管位置，不写凭证。
+
+| bot | 仓库（远端） | 日常分支 | 本地目录 |
+|---|---|---|---|
+| intent-runtime | github devcodex-labs/intent-runtime | main | /workspace/intent-runtime |
+| capability-graph | github devcodex-labs/capability-graph | main | /workspace/capability-graph |
+| workflow-runtime | github devcodex-labs/workflow-runtime | main | /workspace/workflow-runtime |
+| skill-runtime | github devcodex-labs/skill-runtime | main | /workspace/skill-runtime |
+| knowledge-runtime | github devcodex-labs/knowledge-runtime | main | /workspace/knowledge-runtime |
+| vextjs | github devcodex-labs/vextjs | main | /workspace/vextjs |
+| monsqlize | github devcodex-labs/monSQLize | main | /workspace/monSQLize |
+| schema-dsl | github devcodex-labs/schema-dsl | main | /workspace/schema-dsl |
+| route-core | github devcodex-labs/route-core | main | /workspace/route-core |
+| cachehub | github devcodex-labs/cacheHub | main | /workspace/cacheHub |
+| permission-core | github devcodex-labs/permission-core | main | /workspace/permission-core |
+| response-cache-kit | github devcodex-labs/response-cache-kit | main | /workspace/response-cache-kit |
+| flex-rate-limit | github devcodex-labs/flex-rate-limit | main | /workspace/flex-rate-limit |
+| extraction-runtime | github devcodex-labs/extraction-runtime | main | /workspace/extraction-runtime |
+| task-lifecycle | github devcodex-labs/task-lifecycle | main | /workspace/task-lifecycle |
+| devcodex（paused） | github devcodex-labs/devcodex | main | /workspace/devcodex |
+| zerotier-gateway | 用户个人 GitHub 账号 zerotier-gateway | main | /workspace/zerotier-gateway |
+| feishu-notify-extension | 用户个人 GitHub 账号 feishu-notify-extension（private） | main | /workspace/feishu-notify-extension |
+| bot-admin | 用户个人 GitHub 账号 bot-skills | main | /workspace/bot-skills、/workspace/channel-admin |
+| user | 影诺 GitLab user | sit | /workspace/user |
+| resource | 影诺 GitLab resource | sit | /workspace/resource |
+| smart-listing | 影诺 GitLab smart-listing | sit | /workspace/smart-listing |
+| api-connectors | 影诺 GitLab api-connectors | sit | /workspace/api-connectors |
+| payment | 影诺 GitLab gfai-payment-service | sit | /workspace/gfai-payment-service |
+| chat | 影诺 GitLab aita-backend/chat | sit | /workspace/chat |
+| docs | 影诺 GitLab aita-backend/docs | sit | /workspace/docs |
+| search | 影诺 GitLab search | sit | /workspace/search |
+| push | 影诺 GitLab icp3.0/push | sit | /workspace/push |
+| feishu-assistant | 无 | — | 无固定目录 |
+| x-community | 无 | — | /workspace/x-community（规则文件与发送日志） |
+| oss-promotion | 无 | — | /workspace/marketing（沿用原营销助手目录） |
+| daily-news | 无 | — | /workspace/daily-news |
+| daily-qa、english-practice | 无 | — | 无固定目录 |
+
+- 影诺仓库没有用户亲自提的需求不动，绑定表只用于定位，不代表可以改。
+- 新增 bot 或仓库迁移时，Bot 管理员同步更新本表和对应 role 技能。
+
+## 换宿主迁移说明
+
+1. 迁移前：各 bot 确认本地无未提交改动；有则列给用户，不擅自提交或推送。
+2. 在新宿主按上表远端克隆到同名本地目录，切到日常分支；影诺仓库只克隆不改。
+3. 被 git 忽略的本地配置（如 .env、config.local.ts）由用户从自己电脑提供，bot 不读、不打印、不在消息里转述内容。
+4. 无仓库 bot 的工作目录（规则文件、发送日志、复盘记录）整目录拷贝；拷贝不了的先列清单交用户。
+5. 恢复后各 bot 自查：目录存在、分支正确、`git status` 干净、例行任务仍指向正确路径，回执 Bot 管理员；路径变化由 Bot 管理员更新本表。
+6. 全局技能库在新宿主重新安装前先问用户；推送、打 tag、发布只按用户本人的话执行。
 
 ## 路由表
 
