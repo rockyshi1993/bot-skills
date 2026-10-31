@@ -1,7 +1,7 @@
 {
  "files": {
   "conventions/SKILL.md": "dbdb4eba1d281b7ad8110f2a4a2029ca74c033d5bb176e836769ff486eb13af7",
-  "division/SKILL.md": "375b9be8f685a60f4e04b6de026c8ebcc0a569e347794044bedfdda7010dc40a",
+  "division/SKILL.md": "fb52747012742adfe5478b270ddf2fde423dad0978518819ae36cb06df9705c6",
   "role-api-connectors/SKILL.md": "984e51c22628a91c680b8310400187a28f307ced73430e833949314425e5d219",
   "role-bot-admin/SKILL.md": "7766418b81a4ffd9f262fa2ef425519daf72740460d5745910ab3b60dc06005e",
   "role-cachehub/SKILL.md": "6606805c4d5adfca1993b34894093ec15f3d2bf65527621f6b0cce13e5f2738b",
@@ -16,6 +16,7 @@
   "role-intent-runtime/SKILL.md": "ce91dca889e9dc3949494b8c86e814a752d2d9d239d8f9ef700bafa4b4886f07",
   "role-knowledge-runtime/SKILL.md": "f22f2126e3146b1f26c6d63385ffeb9e2f556dfca5c0211273d628834a07bc01",
   "role-monsqlize/SKILL.md": "dfc0c8319b94f7c8469c3ae71f7dd310e523652c8c65855733e743c27b979150",
+  "role-oss-promotion/SKILL.md": "1e8e5c8976319dcc02ecd2040f6dee48eb535d80db2f22586dc5e45ac51bc11b",
   "role-payment/SKILL.md": "eddcf162cda7f1dc49fdce61a4d5b204a221b55c2579279f91a909ac1d435f44",
   "role-permission-core/SKILL.md": "43abb7947b1afbd715b3acb01d8e5d698db1910976858d3f4d0e36c175488f29",
   "role-push/SKILL.md": "7159322c10be65c1d37338a564737b30d619c3fda0e6d1b93c3589388b1b3bf3",
@@ -30,6 +31,7 @@
   "role-user/SKILL.md": "268fe42f54a618fbb797e46e3bcf62d8c38ba0c3e2db63dcc901a935bca2e7c9",
   "role-vextjs/SKILL.md": "57354dc5c1e987d0e22424c3c1dfb1827cf67d2aee22ec890db0d4ba6e5dee50",
   "role-workflow-runtime/SKILL.md": "83d5dbd509db8606173e8fe10490cd5393923f96c2aced8f3fe74ac1d2b879fe",
+  "role-x-community/SKILL.md": "68d10b98be435e8c3148ff506fcf6c1c0f5b27210ba553050d30c6aeeab31f6e",
   "role-zerotier-gateway/SKILL.md": "f1318797a4064715534ae4fd2c7eab3f3dd81367e91cf1f10922abd0f326376d",
   "skill-evolution/SKILL.md": "97d9f0abd1434ea54007c65fe1bd5abd4da794eb9edb78356553d712d4eddfd7"
  }

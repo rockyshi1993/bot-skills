@@ -1,13 +1,13 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有管理员能改。
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 updated: 2026-11-01
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 updated: 2026-11-01
 -->
@@ -28,10 +28,11 @@ updated: 2026-11-01
 
 ## X 与推广分工
 
-- 回复和日常帖归 X 社区，直接发。
-- 我们自己的推广帖归营销助手：只写稿，用户回「发」才发。
-- 别人发的「晒项目/在做什么」类帖子由 X 社区自己处理，不再转给营销助手。
-- 这两个 bot 还没有路由表行和 role 技能，补上 role 后再进路由表。
+- X 社区以用户 X 账号涨粉为核心目标：回复、主动评论、日常帖归它，按规则文件直接发。
+- 开源推广推广用户自己的开源项目：推广帖、发版帖和带项目的推广回复只写稿，用户回「发」后由开源推广发出。
+- 一条帖子只由一个 bot 回：带项目名或链接的推广回复归开源推广，其余归 X 社区；推广帖下的后续回复归 X 社区。
+- 别人发的「晒项目/在做什么」类帖子由 X 社区自己处理，不转给开源推广。
+- 两者每周用数据复盘、自己调整规则或方案（按 skill-evolution 自动吸纳），周报只私信用户；扩大发帖授权、改主页、花钱仍要用户确认。
 
 ## 路由表
 
@@ -64,6 +65,8 @@ updated: 2026-11-01
 | zerotier-gateway-dev | ZeroTier 网络 Ubuntu HTTP/SOCKS5 代理 Exit Node 中转 PAC/分流规则 限速 站点发布 文档站 | zerotier-gateway | — | 开工走 task-lifecycle | active |
 | feishu-notify-extension-dev | 飞书网页新消息监测 过滤与合并规则 推送接收地址 选项页 MV3 权限 打包 | feishu-notify-extension | feishu-assistant | 飞书工作消息入口；推送由影诺工作助理（飞书助手）接收（接收地址由用户配置） | active |
 | task-lifecycle-dev | 流程规则 预检清单 受管任务产物 CAND 候选评估 全局技能库与其他宿主同步 版本 | task-lifecycle | — | 全体项目都走 task-lifecycle（过渡期替代 devcodex，以宿主的全局技能加载） | active |
+| x-community-dev | X 推特 涨粉 粉丝 曝光 回复 提及 主动评论 日常帖 长帖 互动汇总 晒项目帖 误发重复 X 周报 | x-community | oss-promotion | 核心目标是账号涨粉；推广线索交开源推广；晒项目帖自己处理不转；每周复盘自我调整 | active |
+| oss-promotion-dev | 开源推广 推广方案 发版帖 项目介绍帖 推广回复 README 修复建议 星标 下载 来自 X 的访问 推广周报 | oss-promotion | x-community | 只推广用户自己的开源项目，不推影诺；推广帖要用户回「发」才发；每周复盘自我调整 | active |
 | bot-admin | 分工 归属 该找谁 交接 阻塞 超时 验证通过 核对证据 发版通报 加载回执 新 bot 编制 换机 恢复 --accept 每日摘要 division role 技能 规则吸纳 | bot-admin | task-lifecycle | 管协作秩序和技能维护；不统筹推送审批，不改别的 bot 的代码和规则；流程问题转 Task-lifecycle | active |
 | devcodex-dev | devcodex 编码规范 技能内容 宿主投影 devcodex 发版 | devcodex | — | 重构中暂不负责，收到任务不动手、转用户 | paused |
 
@@ -212,6 +215,22 @@ updated: 2026-11-01
 - 职责范围：无对应仓库；替用户在飞书回同事（只发主责 bot 给出的已核实口径原文）、跟进问题、转给影诺仓库 bot、整理要用户拍板的事、只读导出飞书资料、接收 Feishu-notify-extension 推送
 - 依赖声明：协作 feishu-notify-extension
 - 对应路由表行：feishu-assistant-dev
+
+### x-community
+- 状态：active
+- 显示名：X 社区
+- 类别：对外运营
+- 职责范围：无对应仓库；以用户 X 账号涨粉为核心目标：回复、主动评论、日常帖与长帖、互动汇总、误发重复处理；别人晒项目的帖子自己处理；每周涨粉复盘并自己调整 X 规则文件
+- 依赖声明：协作 oss-promotion
+- 对应路由表行：x-community-dev
+
+### oss-promotion
+- 状态：active
+- 显示名：开源推广
+- 类别：对外运营
+- 职责范围：无对应仓库；推广用户自己的开源项目：推广方案、推广帖与发版帖、带项目的推广回复（用户回「发」才发）、推广前置修复建议；每周推广复盘并自己调整推广方案
+- 依赖声明：协作 x-community
+- 对应路由表行：oss-promotion-dev
 
 ### search
 - 状态：active
