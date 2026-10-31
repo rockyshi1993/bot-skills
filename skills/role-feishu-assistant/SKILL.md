@@ -1,7 +1,6 @@
 ---
 name: role-feishu-assistant
 description: 飞书助手 的专用做法：主责范围、开口信号与协作接口。飞书助手 接到 feishu-assistant-dev 类任务时读。
-name: role-feishu-assistant
 version: 0.1.0
 applies_to: 0.1.0
 owner_bot: feishu-assistant

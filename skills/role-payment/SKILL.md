@@ -1,7 +1,6 @@
 ---
 name: role-payment
 description: Payment 的专用做法：主责范围、开口信号与协作接口。Payment 接到 payment-dev 类任务时读。
-name: role-payment
 version: 0.1.0
 applies_to: 0.1.0
 owner_bot: payment

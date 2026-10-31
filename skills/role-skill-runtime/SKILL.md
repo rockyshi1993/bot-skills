@@ -1,7 +1,6 @@
 ---
 name: role-skill-runtime
 description: Skill-runtime 的专用做法：主责范围、开口信号与协作接口。Skill-runtime 接到 skill-runtime-dev 类任务时读。
-name: role-skill-runtime
 version: 0.1.0
 applies_to: 0.1.0
 owner_bot: skill-runtime

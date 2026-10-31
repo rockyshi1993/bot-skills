@@ -104,6 +104,8 @@ def _parse_kv(block):
             raise ValueError(f"frontmatter 行无法解析: {raw}")
         key, val = raw.split(":", 1)
         key, val = key.strip(), val.strip()
+        if key in d:
+            raise ValueError(f"frontmatter 重复键: {key}")
         if val.startswith("[") and val.endswith("]"):
             d[key] = [v.strip().strip("'\"") for v in val[1:-1].split(",") if v.strip()]
         else:

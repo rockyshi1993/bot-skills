@@ -1,7 +1,6 @@
 ---
 name: role-route-core
 description: Route-core 的专用做法：主责范围、开口信号与协作接口。Route-core 接到 route-core-dev 类任务时读。
-name: role-route-core
 version: 0.1.0
 applies_to: 0.1.0
 owner_bot: route-core

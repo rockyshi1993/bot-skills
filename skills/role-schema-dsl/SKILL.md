@@ -1,7 +1,6 @@
 ---
 name: role-schema-dsl
 description: Schema-DSL 的专用做法：主责范围、开口信号与协作接口。Schema-DSL 接到 schema-dsl-dev 类任务时读。
-name: role-schema-dsl
 version: 0.1.0
 applies_to: 0.1.0
 owner_bot: schema-dsl

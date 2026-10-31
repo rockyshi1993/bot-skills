@@ -1,7 +1,6 @@
 ---
 name: role-intent-runtime
 description: Intent-runtime 的专用做法：主责范围、开口信号与协作接口。Intent-runtime 接到 intent-runtime-dev 类任务时读。
-name: role-intent-runtime
 version: 0.1.0
 applies_to: 0.1.0
 owner_bot: intent-runtime

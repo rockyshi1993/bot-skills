@@ -1,7 +1,6 @@
 ---
 name: role-chat
 description: Chat 的专用做法：主责范围、开口信号与协作接口。Chat 接到 chat-dev 类任务时读。
-name: role-chat
 version: 0.1.0
 applies_to: 0.1.0
 owner_bot: chat

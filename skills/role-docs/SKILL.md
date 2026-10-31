@@ -1,7 +1,6 @@
 ---
 name: role-docs
 description: Docs 的专用做法：主责范围、开口信号与协作接口。Docs 接到 docs-dev 类任务时读。
-name: role-docs
 version: 0.1.0
 applies_to: 0.1.0
 owner_bot: docs
