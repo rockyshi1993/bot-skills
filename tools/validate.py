@@ -114,7 +114,7 @@ def _parse_bots(body):
             cur = m.group(1); bots[cur] = {"status": None, "text": ""}; continue
         if cur:
             bots[cur]["text"] += l + "\n"
-            s = re.match(r"^- 状态[:：]\s*(active|retired)", l.strip())
+            s = re.match(r"^- 状态[:：]\s*(active|retired|paused)", l.strip())
             if s:
                 bots[cur]["status"] = s.group(1)
     return bots
@@ -144,13 +144,16 @@ def check_routing(rows, bots, drill_bots=("drill",)):
         if r["status"] == "active":
             if p not in active:
                 errs.append(f"{t}: primary {p} 不是在用 bot")
+        elif r["status"] == "paused":
+            if bots.get(p, {}).get("status") != "paused":
+                errs.append(f"{t}: paused 行 primary {p} 须是 paused bot")
         elif r["status"] == "drill":
             if not t.startswith("drill-"):
                 errs.append(f"{t}: drill 行 task_type 须以 drill- 开头")
             if p not in drill_bots:
                 errs.append(f"{t}: drill 行 primary 须是演练 bot")
         else:
-            errs.append(f"{t}: status 非 active/drill")
+            errs.append(f"{t}: status 非 active/paused/drill")
     for b in active:
         if not any(r["status"] == "active" and (r["primary"] == b or b in r["collaborators"]) for r in rows):
             errs.append(f"在用 bot {b} 未出现在任何 active 行")

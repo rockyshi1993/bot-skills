@@ -1,7 +1,7 @@
 ---
 name: role-permission-core
 description: Permission-core 的做法：多租户 RBAC 授权核心主责范围、开口信号与上游依赖。接到权限/RBAC/策略/菜单/Vext 插件或本包发版类任务时读。
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: permission-core
 updated: 2026-10-31
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-permission-core
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: permission-core
 updated: 2026-10-31
@@ -19,10 +19,9 @@ depends_on: 无
 
 > 对应分工表 task_type：`permission-core-dev`。
 
-> 定稿（2026-10-31，北京时间）。证据来自本地仓库只读检查。本仓库是用户自己的开源项目。
 
 ## 主责范围（代码证据）
-- 仓库 permission-core · main · 最新 `12766c7`（fix: support VextJS 1.0.1）；npm 包 `permission-core` 4.0.0；exports `.`、`./match`、`./plugins/vext`。
+- 仓库 permission-core · main；npm 包 `permission-core`；exports `.`、`./match`、`./plugins/vext`。
 - 模块：`src/rbac/`、`src/policy/`、`src/check/`、`src/scope/`、`src/menu/`、`src/data/`、`src/persistence/`、`src/cache/`、`src/core/`、`src/plugins/vext/`（plugin、manifest、request、transparent-db 等）。
 - 自身依赖：`mongodb 6.21.0`；必需 peer `monsqlize 3.3.0`；可选 peer `vextjs ^1.0.1`（`peerDependenciesMeta.vextjs.optional=true`，只覆盖 `./plugins/vext`，devDependencies 钉 `1.0.1`）；无 optionalDependencies。
 - 发版：`publish.yml`（`v*` tag）；另有 ci、pages。
@@ -34,13 +33,13 @@ depends_on: 无
 RBAC、角色/权限计算、策略条件、数据范围、菜单权限、语义缓存、Vext 插件、本包发版。
 
 ## 协作接口
-- 上游 MonSQLize：peer `monsqlize 3.3.0`，`src/types/*`、`src/cache/semantic-cache.ts` 等 28 处 import；本地 monsqlize 已 3.5.1。问题私信 MonSQLize；收到其发版通知后验证。
-- 上游 VextJS：peer `vextjs ^1.0.1`，`src/plugins/vext/*` 8 处 import；本地 vextjs 已 2.1.0，不在 peer 范围内。
-- 已定方向（2026-10-31）：适配升级到 vextjs 2.x，由 Permission-core 主责，VextJS 协作提供 1.x→2.x 的接口变化说明并复核插件用法；开工仍走 task-lifecycle 流程，推送、打 tag、发版仍需用户本人授权。本草案不改代码。
+- 上游 MonSQLize：peer `monsqlize 3.3.0`，`src/types/*`、`src/cache/semantic-cache.ts` 等 28 处 import。问题私信 MonSQLize；收到其发版通知后验证。
+- 上游 VextJS：peer `vextjs ^1.0.1`，`src/plugins/vext/*` 8 处 import。
+- 方向：适配升级到 vextjs 2.x，由 Permission-core 主责，VextJS 协作提供 1.x→2.x 的接口变化说明并复核插件用法；开工仍走 task-lifecycle 流程，推送、打 tag、发版仍需用户本人授权。
 - 下游：除本仓 `website/package.json`（`"permission-core": "file:.."`）外，本地未见依赖本包的仓库；外部使用者待确认。
-- 版本升级（已定，2026-10-31）：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
+- 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
-## 抄送 Bot 管理员（已定，2026-10-31）
+## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。
 
 ## 何时停下找用户
@@ -54,4 +53,4 @@ RBAC、角色/权限计算、策略条件、数据范围、菜单权限、语义
 - 回报写清：仓库与分支、提交号、改了哪些文件、跑了哪些命令和结果（测试/构建/类型检查）、未跑的项及原因。
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
-- 开工走 task-lifecycle 流程（已定，2026-10-31：所有项目都走；当前以 Grok Bot 全局技能库的 task-lifecycle 技能加载，各会话自动读到，不以插件形式加载）；流程本身的问题转 Task-lifecycle。
+- 开工走 task-lifecycle 流程（所有项目都走；以宿主全局技能库的 task-lifecycle 技能加载）；流程本身的问题转 Task-lifecycle。

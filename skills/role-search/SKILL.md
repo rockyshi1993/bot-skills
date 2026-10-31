@@ -1,7 +1,7 @@
 ---
 name: role-search
 description: Search 的专用做法：地点检索、地图、天气、图片、航班与 AI retrieval 服务的主责范围、开口信号、协作接口与停止条件。接到 search-dev 类任务时读。
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: search
 updated: 2026-10-31
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-search
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: search
 updated: 2026-10-31
@@ -19,10 +19,9 @@ depends_on: 无
 
 > 对应分工表 task_type：`search-dev`。
 
-> 依据：本地工作目录（宿主约定，如 /workspace/search）代码，读于 2026-10-31，HEAD 5d45b0d（sit）。服务规范见 docs 仓库 `services/search/`。
 
 ## 主责范围
-- 仓库 search（gitlab aita-backend/search，Egg.js ^3.17.5 + TypeScript，`package.json` name search 1.0.0）；日常基线 sit（已定）；本地分支 sit、master，远端默认 HEAD 指向 master，另有 feat-directions-amap、fl-* 等分支（`git branch -a`）。
+- 仓库 search（gitlab aita-backend/search，Egg.js ^3.17.5 + TypeScript，`package.json` name search 1.0.0）；日常基线 sit；本地分支 sit、master，远端默认 HEAD 指向 master，另有 feat-directions-amap、fl-* 等分支（`git branch -a`）。
 - 路由（`app/router.ts` 挂 admin、home、open、schedule 四组）：
   - open（`app/routes/open/`，`openRequestValid` 中间件）：`/open/place/*`（query_by_place_id(s)、range_query、vector_query、tag_vector_query、name_vector_query、search、text_search、search_nearby、destination_auto_complete、query_place_district，`open/place.ts:22-42`）、`/open/weather/query_weather_of_day|query_weather_alert`、`/open/ai-retrieval`、`/open/image`、`/open/image/random`、`/open/google_map/directions|geocode`、`/open/flight`；免鉴权 `GET /open/image/proxy`（`open/index.ts:21`）。
   - home（`app/routes/home/`）：`/home/place/*`（destination_auto_complete、auto_complete、text_query、directions、convert_place_id、`/:_id`）、`/home/flight/query`。
@@ -32,7 +31,7 @@ depends_on: 无
 
 ## 不归它管的
 - 地点第三方聚合（高德 text-search/detail）→ Api-connectors；AI 生成标准名/标签/推荐时长 → Chat（model_tool）；图片存储 → Resource；用户权益 → User。
-- 影诺是公司项目，用户只负责 Node.js 后端（已定，2026-10-31）。captcha、language、chat_agent/gen_agent/mining_agent/data_agent、lui/dmc-workbuddy-agent、lui-chat-agent 等 agent 服务由同事负责，属外部服务：bot 不碰、不追，只在报告里给出证据，交用户去对接。找不到调用方的接口按「前端或同事服务等外部调用方」处理。
+- 影诺是公司项目，用户只负责 Node.js 后端。captcha、language、chat_agent/gen_agent/mining_agent/data_agent、lui/dmc-workbuddy-agent、lui-chat-agent 等 agent 服务由同事负责，属外部服务：bot 不碰、不追，只在报告里给出证据，交用户去对接。找不到调用方的接口按「前端或同事服务等外部调用方」处理。
 
 ## 开口信号
 地点检索、向量召回、Milvus、Google Maps/Places、高德点位、天气、航班、图片检索/代理、AI retrieval、search 错误码。
@@ -46,10 +45,10 @@ depends_on: 无
 | 地点图片按 URL 转存 | Resource | Search 调 Resource | — | `app/service/ResourceService.ts:24` `/open/upload/upload_by_url`（调用点 `PlaceService.ts:1162`） |
 | 登录校验时查当前权益 | User | Search 调 User | — | `app/service/UserPrivilegeService.ts:19` `/open/privilege/get_current_privilege`（`middleware/loginCheck.ts:18`） |
 | 数据层库 | MonSQLize | 本仓库依赖 monsqlize ^1.1.2（`package.json`、`app.ts:7`；旧主版本，影诺仓库无用户需求不动） | — | `package.json` |
-| home、schedule 接口的调用方 | 前端或同事服务等外部调用方（已定） | 外部调 Search | 接口变更在回报里标出 | 其他影诺仓库未见服务调用；home 可能是前端，schedule 可能是外部定时器 |
+| home、schedule 接口的调用方 | 前端或同事服务等外部调用方 | 外部调 Search | 接口变更在回报里标出 | 其他影诺仓库未见服务调用；home 可能是前端，schedule 可能是外部定时器 |
 | 服务规范同步 | Docs | 本服务自己同步更新 docs，Docs 维护站点结构、导航并核验冲突 | 受影响页面 | `AGENTS.md` 执行规则 2、3 |
 
-## 抄送 Bot 管理员（已定，2026-10-31）
+## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。
 
 ## 何时停下找用户
@@ -61,8 +60,8 @@ depends_on: 无
 - 地图、天气、图片、向量检索的 provider key 与连接信息只放配置中心，不写进 docs 或 AGENTS.md（`AGENTS.md` 执行规则 5）。
 
 ## 交付与验证要求
-- 开工走 task-lifecycle 流程（Grok Bot 全局技能库的 task-lifecycle 技能，各会话自动加载）；改动前先读 `AGENTS.md` 指向的 `../docs/services/search/`、`../docs/services/01-服务规范执行.md`、`../docs/eggjs/`、错误码规则。
+- 开工走 task-lifecycle 流程（宿主全局技能库的 task-lifecycle 技能，各会话自动加载）；改动前先读 `AGENTS.md` 指向的 `../docs/services/search/`、`../docs/services/01-服务规范执行.md`、`../docs/eggjs/`、错误码规则。
 - 验证命令（来自仓库 `AGENTS.md`）：`npm run lint`、`npm run test:local`、`npm run cov`、`npm run tsc`；报告贴命令与结果，未跑的写明原因。
-- 影响检索、地图、天气、图片、航班、AI retrieval、接口、错误码或 provider 边界时，同步更新 docs（`AGENTS.md` 执行规则 2）；收尾前做服务规范同步检查，无需同步写明跳过理由（规则 4）。改完告知 Docs 核对导航与冲突（组织约定，待用户确认）。
-- 分支与合并（已定，2026-10-31）：日常基线 sit；合并到 master 用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对）；推送（sit、master）需用户本人授权。
+- 影响检索、地图、天气、图片、航班、AI retrieval、接口、错误码或 provider 边界时，同步更新 docs（`AGENTS.md` 执行规则 2）；收尾前做服务规范同步检查，无需同步写明跳过理由（规则 4）。改完告知 Docs 核对导航与冲突。
+- 分支与合并：日常基线 sit；合并到 master 用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对）；推送（sit、master）需用户本人授权。
 - 回报内容：改了什么（文件/接口）、对调用方的影响、验证证据、提交号、是否已推送（及授权来源）。

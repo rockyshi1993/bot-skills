@@ -1,7 +1,7 @@
 ---
 name: role-user
 description: User 的专用做法：账号、登录、权益积分、社区与企业入驻服务的主责范围、开口信号、协作接口与停止条件。接到 user-dev 类任务时读。
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: user
 updated: 2026-10-31
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-user
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: user
 updated: 2026-10-31
@@ -19,10 +19,9 @@ depends_on: 无
 
 > 对应分工表 task_type：`user-dev`。
 
-> 依据：本地工作目录（宿主约定，如 /workspace/user）代码，读于 2026-10-31，HEAD 128999a（sit）。
 
 ## 主责范围
-- 仓库 user（Egg.js + TypeScript，`package.json`）；日常基线 sit（已定）；本地分支 sit、master，远端默认 HEAD 指向 master（`git branch -a`），另有多个 feat 分支。
+- 仓库 user（Egg.js + TypeScript，`package.json`）；日常基线 sit；本地分支 sit、master，远端默认 HEAD 指向 master（`git branch -a`），另有多个 feat 分支。
 - 路由分层（`app/routes/`）：`home`（session 登录注册、user、captcha、user_privilege 权益、check_in、community、invite、msg_center、agreement、solar_terms 留资、canton_fair_privilege、wait_list 等）、`business`（企业入驻 application/organization）、`commercialization`、`admin`、`open`、`internal`。
 - 内部接口（`app/routes/internal/index.ts`）：`/internal/credit/*`、`/internal/credits/*`（冻结/扣减/发放积分）、`/internal/user/:userId`、`/internal/users/batch`、`PUT /internal/user/:userId/init-password`（`internal/index.ts:47`）、`/internal/subscription/email/send`、`/internal/canton_fair/*`、`GET /internal/business/organization/:userId/current`（`app/routes/business/organization.ts:40-43`）、`/internal/task/trigger`（`app/routes/internal/index.ts:41`）、circle 邮件（`:54`）、`POST /internal/check-in/clear-cache`（`:59`）。
 - 定时任务（`app/schedule/`）：grant_monthly_credits、update_expired_subscriptions、check_payment_renewal、expire_daily_bonus_credits、expire_subscription_credits、community_count_maintenance。
@@ -31,7 +30,7 @@ depends_on: 无
 ## 不归它管的
 - 订阅订单与收款 → Payment。User 查询订阅，并回写发放进度、过期状态、续费提醒，代调兑换码与 NowPayments 续订。
 - 文件上传存储 → Resource。分享活动、行程 → Chat。
-- 影诺是公司项目，用户只负责 Node.js 后端（已定，2026-10-31）。captcha、language、chat_agent/gen_agent/mining_agent/data_agent、lui/dmc-workbuddy-agent、lui-chat-agent 等 agent 服务由同事负责，属外部服务：bot 不碰、不追，只在报告里给出证据，交用户去对接。找不到调用方的接口按「前端或同事服务等外部调用方」处理。
+- 影诺是公司项目，用户只负责 Node.js 后端。captcha、language、chat_agent/gen_agent/mining_agent/data_agent、lui/dmc-workbuddy-agent、lui-chat-agent 等 agent 服务由同事负责，属外部服务：bot 不碰、不追，只在报告里给出证据，交用户去对接。找不到调用方的接口按「前端或同事服务等外部调用方」处理。
 
 ## 开口信号
 登录注册、OAuth、验证码、session、权益、积分、社区、企业入驻、广交会权益、user 错误码。
@@ -49,9 +48,9 @@ depends_on: 无
 | 服务规范同步 | Docs | 本服务自己同步更新 docs，Docs 维护站点结构、导航并核验冲突 | 受影响页面 | `AGENTS.md` 执行规则 2 |
 | 邮件 send_by_key、短信 send/send_by_key、邮件 send | Push | User 调 Push | 模板 key、收件人 | `app/service/PushService.ts:58,87,123,160`（`microservices.push`） |
 | 搜索服务查当前权益 | Search（调用方） | Search 调 User | 权益接口变更通知 Search | Search `app/service/UserPrivilegeService.ts:19` `/open/privilege/get_current_privilege` → 本仓库 `app/routes/open/privilege.ts:21` |
-| captcha 服务 | 同事负责的外部服务（已定） | User 调 captcha | 出问题给证据交用户对接，不碰不追 | `app/service/CaptchaService.ts` |
+| captcha 服务 | 同事负责的外部服务 | User 调 captcha | 出问题给证据交用户对接，不碰不追 | `app/service/CaptchaService.ts` |
 
-## 抄送 Bot 管理员（已定，2026-10-31）
+## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。
 
 ## 何时停下找用户
@@ -61,9 +60,9 @@ depends_on: 无
 - 跨服务接口契约（路径、字段、错误码）要改，先列出受影响的调用方并经用户确认。
 - 发现仓库内硬编码凭证或配置泄露：只报告「存在于文件 X」，不复述内容，交用户处理。
 ## 交付与验证要求
-- 开工走 task-lifecycle 流程（Grok Bot 全局技能库的 task-lifecycle 技能，各会话自动加载）。
+- 开工走 task-lifecycle 流程（宿主全局技能库的 task-lifecycle 技能，各会话自动加载）。
 - 改动前先读 `AGENTS.md` 指向的服务规范（docs 仓库对应目录）与框架规范。
 - 验证命令（来自仓库 `AGENTS.md`）：`npm run lint`、`npm run test:local`、`npm run cov`、`npm run tsc`；报告贴命令与结果，未跑的写明原因。
-- 服务事实、接口、错误码、配置等变化时，由改动本服务的人同步更新 docs/services/<服务>/（依据：仓库 AGENTS.md:15 执行规则第 2 条）；改完告知 Docs 核对导航与冲突（组织约定，待用户确认）。
-- 分支与合并（已定，2026-10-31）：日常基线 sit；合并到 master 用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对），不用 squash；推送（sit、master）需用户本人授权。
+- 服务事实、接口、错误码、配置等变化时，由改动本服务的人同步更新 docs/services/<服务>/（依据：仓库 AGENTS.md:15 执行规则第 2 条）；改完告知 Docs 核对导航与冲突。
+- 分支与合并：日常基线 sit；合并到 master 用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对），不用 squash；推送（sit、master）需用户本人授权。
 - 回报内容：改了什么（文件/接口）、对调用方的影响、验证证据、提交号、是否已推送（及授权来源）。

@@ -1,7 +1,7 @@
 ---
 name: role-skill-runtime
 description: Skill-runtime 的做法：Skill 包运行时（空仓）主责范围与协作。接到 Skill 包/版本/lockfile/隔离执行/调用协议类任务时读。
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: skill-runtime
 updated: 2026-10-31
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-skill-runtime
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: skill-runtime
 updated: 2026-10-31
@@ -19,7 +19,6 @@ depends_on: 无
 
 > 对应分工表 task_type：`skill-runtime-dev`。
 
-> 定稿（2026-10-31，北京时间）。证据来自本地仓库只读检查。本仓库是用户自己的开源项目。
 
 ## 主责范围（代码证据）
 - 仓库 skill-runtime（origin `devcodex-labs/skill-runtime`）· 分支 main **尚无任何提交**，无 package.json、无代码。
@@ -33,11 +32,11 @@ depends_on: 无
 Skill 包格式、版本与 lockfile、信任与隔离执行、调用协议、错误码、Codex 接入。
 
 ## 协作接口
-- 当前无代码依赖。Agent 运行时链（Intent-runtime、Capability-graph、WorkFlow-runtime、Skill-runtime、Knowledge-runtime）之间的协作关系：WorkFlow-runtime、Skill-runtime、Knowledge-runtime 尚未开发完成，待开发完成后再定（2026-10-31），现阶段不预设上下游。
+- 当前无代码依赖。Agent 运行时链（Intent-runtime、Capability-graph、WorkFlow-runtime、Skill-runtime、Knowledge-runtime）之间的协作关系：WorkFlow-runtime、Skill-runtime、Knowledge-runtime 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
 - 首次提交、包名、对外协议：先交用户确认。
-- 版本升级（已定，2026-10-31）：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
+- 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
-## 抄送 Bot 管理员（已定，2026-10-31）
+## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。
 
 ## 何时停下找用户
@@ -51,4 +50,4 @@ Skill 包格式、版本与 lockfile、信任与隔离执行、调用协议、�
 - 回报写清：仓库与分支、提交号、改了哪些文件、跑了哪些命令和结果（测试/构建/类型检查）、未跑的项及原因。
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
-- 开工走 task-lifecycle 流程（已定，2026-10-31：所有项目都走；当前以 Grok Bot 全局技能库的 task-lifecycle 技能加载，各会话自动读到，不以插件形式加载）；流程本身的问题转 Task-lifecycle。
+- 开工走 task-lifecycle 流程（所有项目都走；以宿主全局技能库的 task-lifecycle 技能加载）；流程本身的问题转 Task-lifecycle。

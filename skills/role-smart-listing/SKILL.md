@@ -1,7 +1,7 @@
 ---
 name: role-smart-listing
 description: Smart-listing 的专用做法：智能上架服务的主责范围、开口信号、协作接口与停止条件。接到 smart-listing-dev 类任务时读。
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: smart-listing
 updated: 2026-10-31
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-smart-listing
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: smart-listing
 updated: 2026-10-31
@@ -19,7 +19,6 @@ depends_on: 无
 
 > 对应分工表 task_type：`smart-listing-dev`。
 
-> 依据：本地工作目录（宿主约定，如 /workspace/smart-listing）代码，读于 2026-10-31，HEAD a770a8c（sit）。
 
 ## 主责范围
 - 仓库 smart-listing（`@dvgo/smart-listing`，VextJS 0.3.26，`package.json`）；默认分支 sit，远端另有 master、dev 等。
@@ -34,8 +33,8 @@ depends_on: 无
 - 文档结构化抽取、OCR、翻译、语种识别的模型调用 → Api-connectors。
 - Stripe Checkout、订单、Webhook → Payment。
 - 账号与企业组织数据 → User。
-- 外部 agent（lui-workbuddy-agent、dmc-workbuddy-agent、lui-chat-agent）：本仓库会调用（见协作表）；这些是同事负责的外部服务，不碰不追，出问题在报告里给证据交用户对接（已定）。push 服务归 Push。
-- 影诺是公司项目，用户只负责 Node.js 后端（已定，2026-10-31）。captcha、language、chat_agent/gen_agent/mining_agent/data_agent、lui/dmc-workbuddy-agent、lui-chat-agent 等 agent 服务由同事负责，属外部服务：bot 不碰、不追，只在报告里给出证据，交用户去对接。找不到调用方的接口按「前端或同事服务等外部调用方」处理。
+- 外部 agent（lui-workbuddy-agent、dmc-workbuddy-agent、lui-chat-agent）：本仓库会调用（见协作表）；这些是同事负责的外部服务，不碰不追，出问题在报告里给证据交用户对接。push 服务归 Push。
+- 影诺是公司项目，用户只负责 Node.js 后端。captcha、language、chat_agent/gen_agent/mining_agent/data_agent、lui/dmc-workbuddy-agent、lui-chat-agent 等 agent 服务由同事负责，属外部服务：bot 不碰、不追，只在报告里给出证据，交用户去对接。找不到调用方的接口按「前端或同事服务等外部调用方」处理。
 
 ## 开口信号
 智能上架、货源、草稿、902xx/90601 错误码、24 节气、发布、询盘、行程报价、SL 商品支付快照、上传转发。
@@ -55,9 +54,9 @@ depends_on: 无
 | 能力图谱构建 | dmc-workbuddy-agent | Smart-listing 调 agent | — | `_internal/capability/capability-graph-client.ts:113-114` `/v1/capability-graph/build/listing`、`:139-140` `/build/catalog` |
 | 产品同步 | lui-chat-agent（无对应 bot） | Smart-listing 调 agent | — | `capability-graph-client.ts:166-167` `/v1/product/sync` |
 | 读用户、企业组织、行程资料 | User（数据所有方） | Smart-listing 直连 Mongo 只读 user/trip 库 | 集合结构变化需通知 | `_internal/inquiry/collections.ts:2-8`（trip 库：user_travel_profiles、conversations、trips、trip_days；user 库：users、business_organizations、business_organization_members；`:9` itinerary_quotes 为本库）、库名 `_internal/persistence/smart-listing-repository.ts:449,455`（user/trip 库当前只有 find/findOne）；`_internal/merchant-user/` 即这套 Mongo 只读，调用点 `inquiry-message.ts:283,340,341`、`inquiry-project.ts:281,344` |
-| `internal/chat/conversations/:id/events` 的调用方 | 前端或同事服务等外部调用方（已定） | 外部调 Smart-listing | 接口变更在回报里标出 | chat 仓库未搜到调用 |
+| `internal/chat/conversations/:id/events` 的调用方 | 前端或同事服务等外部调用方 | 外部调 Smart-listing | 接口变更在回报里标出 | chat 仓库未搜到调用 |
 
-## 抄送 Bot 管理员（已定，2026-10-31）
+## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。
 
 ## 何时停下找用户
@@ -67,9 +66,9 @@ depends_on: 无
 - 跨服务接口契约（路径、字段、错误码）要改，先列出受影响的调用方并经用户确认。
 - 发现仓库内硬编码凭证或配置泄露：只报告「存在于文件 X」，不复述内容，交用户处理。
 ## 交付与验证要求
-- 开工走 task-lifecycle 流程（Grok Bot 全局技能库的 task-lifecycle 技能，各会话自动加载）。
+- 开工走 task-lifecycle 流程（宿主全局技能库的 task-lifecycle 技能，各会话自动加载）。
 - 改动前先读 `AGENTS.md` 指向的服务规范（docs 仓库对应目录）与框架规范。
 - 验证命令（来自仓库 `AGENTS.md`）：`npm run format:check`、`npm run typecheck`、`npm run test`、`npm run build`、`npm run migration:status`、`npm run migration:check`；报告贴命令与结果，未跑的写明原因。
-- 改动契约时同批更新 `contracts/BE-OPENAPI-v1` 并跑 `npm run contract:check`（只覆盖 BE-OPENAPI-v1）；服务事实、接口、错误码、配置等变化时，由改动本服务的人同批更新服务规范 docs/services/smart-listing/（依据：仓库 AGENTS.md:15 执行规则第 2 条）；改完告知 Docs 核对导航与冲突（组织约定，待用户确认）。
-- 分支与合并（已定，2026-10-31）：日常基线 sit；合并到 master 用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对），不用 squash；推送（sit、master）需用户本人授权。
+- 改动契约时同批更新 `contracts/BE-OPENAPI-v1` 并跑 `npm run contract:check`（只覆盖 BE-OPENAPI-v1）；服务事实、接口、错误码、配置等变化时，由改动本服务的人同批更新服务规范 docs/services/smart-listing/（依据：仓库 AGENTS.md:15 执行规则第 2 条）；改完告知 Docs 核对导航与冲突。
+- 分支与合并：日常基线 sit；合并到 master 用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对），不用 squash；推送（sit、master）需用户本人授权。
 - 回报内容：改了什么（文件/接口）、对调用方的影响、验证证据、提交号、是否已推送（及授权来源）。

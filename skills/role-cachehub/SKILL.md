@@ -1,7 +1,7 @@
 ---
 name: role-cachehub
 description: CacheHub 的做法：cache-hub 包的主责范围、开口信号、上下游通知。接到缓存/LRU/多级缓存/Redis 租约/限流原语或 cache-hub 发版类任务时读。
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: cachehub
 updated: 2026-10-31
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-cachehub
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: cachehub
 updated: 2026-10-31
@@ -19,10 +19,9 @@ depends_on: 无
 
 > 对应分工表 task_type：`cachehub-dev`。
 
-> 定稿（2026-10-31，北京时间）。证据来自本地仓库只读检查。本仓库是用户自己的开源项目。
 
 ## 主责范围（代码证据）
-- 仓库 cacheHub · 默认分支 main · 最新 `f86c89c`（chore: release v2.2.5）；npm 包 `cache-hub` 2.2.5（`package.json`），`publishConfig.access=public`。
+- 仓库 cacheHub · 默认分支 main；npm 包 `cache-hub`（`package.json`），`publishConfig.access=public`。
 - 依赖：peer `ioredis >=5.0.0`，且 `peerDependenciesMeta.ioredis.optional=true`（可选 peer）；devDependencies 另钉 `ioredis 5.11.0`。
 - 导出子路径（`package.json` exports）：`.`、`./multi-level`、`./redis`、`./function-cache`、`./distributed`、`./stringify`、`./read-through`、`./lease`、`./atomic`、`./rate-limit`。
 - 模块：`src/memory-cache.ts`、`multi-level-cache.ts`、`redis-adapter.ts`、`redis-lease.ts`、`read-through.ts`、`function-cache.ts`、`distributed-invalidator.ts`、`atomic.ts`、`rate-limit.ts`、`stable-stringify.ts`；测试 `test/`、`vitest.integration.config.ts`（Redis 集成）；`bugs/` 待处理记录。
@@ -47,9 +46,9 @@ LRU/TTL、多级缓存、Redis 适配/租约、read-through 回源、函数缓�
 - 通知方向：改导出子路径、行为或准备发版前，私信上表 5 个下游，交版本号、CHANGELOG、接口变更说明、提交号。
 - 下游发现 cache-hub 问题时直接私信 CacheHub，附复现、版本号、失败测试。
 - 版本落后：response-cache-kit 锁 2.2.0、monsqlize/schema-dsl/flex-rate-limit 锁 2.2.4，本地已是 2.2.5；推动下游升级由下游各自决定，CacheHub 只负责告知。
-- 版本升级（已定，2026-10-31）：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
+- 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
-## 抄送 Bot 管理员（已定，2026-10-31）
+## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。
 
 ## 何时停下找用户
@@ -63,4 +62,4 @@ LRU/TTL、多级缓存、Redis 适配/租约、read-through 回源、函数缓�
 - 回报写清：仓库与分支、提交号、改了哪些文件、跑了哪些命令和结果（测试/构建/类型检查）、未跑的项及原因。
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
-- 开工走 task-lifecycle 流程（已定，2026-10-31：所有项目都走；当前以 Grok Bot 全局技能库的 task-lifecycle 技能加载，各会话自动读到，不以插件形式加载）；流程本身的问题转 Task-lifecycle。
+- 开工走 task-lifecycle 流程（所有项目都走；以宿主全局技能库的 task-lifecycle 技能加载）；流程本身的问题转 Task-lifecycle。

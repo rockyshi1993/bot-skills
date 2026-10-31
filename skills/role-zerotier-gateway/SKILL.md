@@ -1,7 +1,7 @@
 ---
 name: role-zerotier-gateway
 description: Zerotier-gateway 的做法：ZeroTier 网关脚本与文档主责范围。接到 ZeroTier/代理/Exit Node/中转脚本或文档站类任务时读。
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: zerotier-gateway
 updated: 2026-10-31
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-zerotier-gateway
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: zerotier-gateway
 updated: 2026-10-31
@@ -19,10 +19,9 @@ depends_on: 无
 
 > 对应分工表 task_type：`zerotier-gateway-dev`。
 
-> 定稿（2026-10-31，北京时间）。证据来自本地仓库只读检查。本仓库是用户自己的开源项目。
 
 ## 主责范围（代码证据）
-- 仓库 zerotier-gateway（origin `rockyshi1993/zerotier-gateway`）· main · 最新 `00f4006`；已发布 tag `v1.3.0`（`8ce4c56`，来自 git tag；版本名见 `docs/release.md`）；工作区 `VERSION` 为下一版候选 `1.4.0-dev`；不是 npm 包（只有 `website/package.json`，`zerotier-gateway-website` 0.1.0，private）。
+- 仓库 zerotier-gateway（origin `rockyshi1993/zerotier-gateway`）· main；版本名见 `docs/release.md`，工作区 `VERSION` 为下一版候选；不是 npm 包（只有 `website/package.json`，`zerotier-gateway-website`，private）。
 - 脚本：`scripts/ubuntu/`（install、install-proxy、install-relay、manage-exit-node、manage-publish、manage-rate-limit、health-check、backup、upgrade、uninstall 等）、`scripts/windows/`（setup、configure-proxy-rules、generate-proxy-pac、manage-proxy-pool、set-firewall-rules 等 PowerShell）、`zerotier-gateway-setup.sh`；`templates/`、`config/`、`tests/`（shell、powershell、fixtures）。
 - 文档：`docs/`、`website/`（`.github/workflows/pages.yml` 发 GitHub Pages）。
 
@@ -35,10 +34,10 @@ ZeroTier 网络、Ubuntu HTTP/SOCKS5 代理、Exit Node、中转、PAC/分流规
 
 ## 协作接口
 - 无 npm 上下游，独立项目。
-- 走 task-lifecycle 流程（已定，2026-10-31）。涉及防火墙/公网暴露的改动，回报时写清安全影响。
-- 版本升级（已定，2026-10-31）：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
+- 走 task-lifecycle 流程。涉及防火墙/公网暴露的改动，回报时写清安全影响。
+- 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
-## 抄送 Bot 管理员（已定，2026-10-31）
+## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。
 
 ## 何时停下找用户
@@ -52,4 +51,4 @@ ZeroTier 网络、Ubuntu HTTP/SOCKS5 代理、Exit Node、中转、PAC/分流规
 - 回报写清：仓库与分支、提交号、改了哪些文件、跑了哪些命令和结果（测试/构建/类型检查）、未跑的项及原因。
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
-- 开工走 task-lifecycle 流程（已定，2026-10-31：所有项目都走；当前以 Grok Bot 全局技能库的 task-lifecycle 技能加载，各会话自动读到，不以插件形式加载）；流程本身的问题转 Task-lifecycle。
+- 开工走 task-lifecycle 流程（所有项目都走；以宿主全局技能库的 task-lifecycle 技能加载）；流程本身的问题转 Task-lifecycle。

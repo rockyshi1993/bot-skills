@@ -1,7 +1,7 @@
 ---
 name: role-flex-rate-limit
 description: Flex-rate-limit 的做法：限流库主责范围、开口信号与上下游。接到限流算法/存储后端/中间件或本包发版类任务时读。
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: flex-rate-limit
 updated: 2026-10-31
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-flex-rate-limit
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: flex-rate-limit
 updated: 2026-10-31
@@ -19,10 +19,9 @@ depends_on: 无
 
 > 对应分工表 task_type：`flex-rate-limit-dev`。
 
-> 定稿（2026-10-31，北京时间）。证据来自本地仓库只读检查。本仓库是用户自己的开源项目。
 
 ## 主责范围（代码证据）
-- 仓库 flex-rate-limit · main · 最新 `fb07192`（release v2.2.5）；npm 包 `flex-rate-limit` 2.2.5；入口 `lib/index.js`、`index.mjs`、`index.d.ts`。
+- 仓库 flex-rate-limit · main；npm 包 `flex-rate-limit`；入口 `lib/index.js`、`index.mjs`、`index.d.ts`。
 - 模块：`lib/rate-limiter.js`；算法 `lib/algorithms/`（fixed-window、sliding-window、token-bucket、leaky-bucket）；存储 `lib/stores/`（memory、redis、cache-hub）。
 - 自身依赖：无 dependencies、无 peerDependencies；optionalDependencies `cache-hub 2.2.4`、`ioredis 5.9.2`（`lib/rate-limiter.js` 在 `redis://` 存储上 require）。
 - 发版：`publish.yml`（`v*` tag）；库包无 publishConfig；公开访问与 provenance 写在 `publish.yml` 的 `npm publish --provenance --access public`。
@@ -37,9 +36,9 @@ depends_on: 无
 - 上游：CacheHub（可选依赖；`lib/stores/cache-hub-store.js` require `cache-hub`、`/redis`、`/rate-limit`，报错信息写死要求 2.2.4）。问题私信 CacheHub。
 - 下游：VextJS（dependencies `flex-rate-limit 2.2.5`，2 处 import）。发版/改 API 前私信 VextJS。
 - 旧版消费方（影诺服务，仅记录，不主动推动升级；影诺仓库无用户需求不动）：User dependencies `flex-rate-limit ^1.0.3`（`user/app/middleware/flexRateLimit.ts`）。破坏性变更时在回报里注明。
-- 版本升级（已定，2026-10-31）：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
+- 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
-## 抄送 Bot 管理员（已定，2026-10-31）
+## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。
 
 ## 何时停下找用户
@@ -53,4 +52,4 @@ depends_on: 无
 - 回报写清：仓库与分支、提交号、改了哪些文件、跑了哪些命令和结果（测试/构建/类型检查）、未跑的项及原因。
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
-- 开工走 task-lifecycle 流程（已定，2026-10-31：所有项目都走；当前以 Grok Bot 全局技能库的 task-lifecycle 技能加载，各会话自动读到，不以插件形式加载）；流程本身的问题转 Task-lifecycle。
+- 开工走 task-lifecycle 流程（所有项目都走；以宿主全局技能库的 task-lifecycle 技能加载）；流程本身的问题转 Task-lifecycle。

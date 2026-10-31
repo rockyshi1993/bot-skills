@@ -1,7 +1,7 @@
 ---
 name: role-chat
 description: Chat 的专用做法：AI 对话、行程生成与协同、活动、博客、Circle 的主责范围、开口信号、协作接口与停止条件。接到 chat-dev 类任务时读。
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: chat
 updated: 2026-10-31
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-chat
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: chat
 updated: 2026-10-31
@@ -19,10 +19,9 @@ depends_on: 无
 
 > 对应分工表 task_type：`chat-dev`。
 
-> 依据：本地工作目录（宿主约定，如 /workspace/chat）代码，读于 2026-10-31，HEAD a1a2dfc6（sit）。
 
 ## 主责范围
-- 仓库 chat（gitlab aita-backend/chat，Egg.js + TypeScript）；默认分支 sit，origin/master 当前与 sit 同为 a1a2dfc6。
+- 仓库 chat（gitlab aita-backend/chat，Egg.js + TypeScript）；默认分支 sit。
 - 路由（`app/routes/`）：home（conversation、chat_agent、trip/trip_*、trip_editor、proposal*、marketing_activity*、blog、article、circle、share_activity、canton_fair、visitor_* 等）、admin、open、internal、schedule、ws（websocket，依赖 sharedb/ot-json0/ot-json1 做行程协同）。
 - 内部接口（`app/routes/internal`）：`/solar_terms/req_overview`、`/sse`、`/sse/publish`、`/itinerary/generate`、`/itinerary/callback/progress`、`/trip/sell-config/:tripId`、`/trip/unlock`、`/payment/wechat/native/result`、`/product/migrate_images`、`/drunk-map/purchase-record/code`、`/notify`、`/itinerary/ungenerate`、`/itinerary/saveFlight`、`/customer/sse`、`/customer/sse/isOnline`。
 - 依赖：openai、mysql2 + mongoose、monsqlize ^1.1.4、egg-websocket-plugin、eggjs-nacos。
@@ -30,8 +29,8 @@ depends_on: 无
 ## 不归它管的
 - 积分账户与权益 → User；订单与支付 → Payment；文件存储 → Resource；智能上架 → Smart-listing。
 - 地点/天气/图片/AI 检索 → Search；短信/邮件/WhatsApp 发送 → Push。
-- chat_agent、gen_agent、mining_agent、data_agent 服务：Chat 会调用（`MessageService.ts`、`controller/internal/itineraryController.ts`、`DataAgentController.ts`）；这些是同事负责的外部服务，不碰不追，出问题在报告里给证据交用户对接（已定）。
-- 影诺是公司项目，用户只负责 Node.js 后端（已定，2026-10-31）。captcha、language、chat_agent/gen_agent/mining_agent/data_agent、lui/dmc-workbuddy-agent、lui-chat-agent 等 agent 服务由同事负责，属外部服务：bot 不碰、不追，只在报告里给出证据，交用户去对接。找不到调用方的接口按「前端或同事服务等外部调用方」处理。
+- chat_agent、gen_agent、mining_agent、data_agent 服务：Chat 会调用（`MessageService.ts`、`controller/internal/itineraryController.ts`、`DataAgentController.ts`）；这些是同事负责的外部服务，不碰不追，出问题在报告里给证据交用户对接。
+- 影诺是公司项目，用户只负责 Node.js 后端。captcha、language、chat_agent/gen_agent/mining_agent/data_agent、lui/dmc-workbuddy-agent、lui-chat-agent 等 agent 服务由同事负责，属外部服务：bot 不碰、不追，只在报告里给出证据，交用户去对接。找不到调用方的接口按「前端或同事服务等外部调用方」处理。
 
 ## 开口信号
 AI 对话、行程生成、行程协同、活动、博客、Circle、40001~49999、50001~59999 及历史段 100200001~100200003、100200010~100200047 错误码（`docs/guide/error-codes.md:15`；`config/err_codes.ts` 中 100200034 重复定义）、24 节气 req_overview。
@@ -51,7 +50,7 @@ AI 对话、行程生成、行程协同、活动、博客、Circle、40001~49999
 | 生成地点标准名、标签、推荐时长 | Search（调用方） | Search 调 Chat | 接口变更先通知 Search | Search `app/service/ChatService.ts:12,55,102` → 本仓库 `app/routes/open/model_tool.ts:21-23` |
 | 服务规范同步 | Docs | 本服务自己同步更新 docs，Docs 维护站点结构、导航并核验冲突 | 受影响页面 | `AGENTS.md` 执行规则 2 |
 
-## 抄送 Bot 管理员（已定，2026-10-31）
+## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。
 
 ## 何时停下找用户
@@ -61,9 +60,9 @@ AI 对话、行程生成、行程协同、活动、博客、Circle、40001~49999
 - 跨服务接口契约（路径、字段、错误码）要改，先列出受影响的调用方并经用户确认。
 - 发现仓库内硬编码凭证或配置泄露：只报告「存在于文件 X」，不复述内容，交用户处理。
 ## 交付与验证要求
-- 开工走 task-lifecycle 流程（Grok Bot 全局技能库的 task-lifecycle 技能，各会话自动加载）。
+- 开工走 task-lifecycle 流程（宿主全局技能库的 task-lifecycle 技能，各会话自动加载）。
 - 改动前先读 `AGENTS.md` 指向的服务规范（docs 仓库对应目录）与框架规范。
 - 验证命令（来自仓库 `AGENTS.md`）：`npm run lint`、`npm run test:local`、`npm run cov`、`npm run tsc`；报告贴命令与结果，未跑的写明原因。
-- 服务事实、接口、错误码、配置等变化时，由改动本服务的人同步更新 docs/services/<服务>/（依据：仓库 AGENTS.md:15 执行规则第 2 条）；改完告知 Docs 核对导航与冲突（组织约定，待用户确认）。
-- 分支与合并（已定，2026-10-31）：日常基线 sit；合并到 master 用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对），不用 squash；推送（sit、master）需用户本人授权。
+- 服务事实、接口、错误码、配置等变化时，由改动本服务的人同步更新 docs/services/<服务>/（依据：仓库 AGENTS.md:15 执行规则第 2 条）；改完告知 Docs 核对导航与冲突。
+- 分支与合并：日常基线 sit；合并到 master 用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对），不用 squash；推送（sit、master）需用户本人授权。
 - 回报内容：改了什么（文件/接口）、对调用方的影响、验证证据、提交号、是否已推送（及授权来源）。
