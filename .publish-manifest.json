@@ -1,0 +1,23 @@
+{
+ "files": {
+  "division/SKILL.md": "00c5edb9ca163b0f687b01c72123063910d3c0590fa9dfc657251235917ff205",
+  "role-api-connectors/SKILL.md": "8121ec18c7770a1d1df3ea459abffae6ebdd8466899dc2039d5f5b3944b49af6",
+  "role-cachehub/SKILL.md": "462f0f1d7b89a5f823b2069106abda768d95cdcaafdcbbc219466e862b4936ea",
+  "role-capability-graph/SKILL.md": "f89bb2b9fa348639acef5d852bb42860d2f235c55f163fdf08a9ee384730eb5d",
+  "role-chat/SKILL.md": "2ac8eb97757eea2382599b71ba563c498a385835110cbf49f4106dcf5ca248d1",
+  "role-docs/SKILL.md": "77ce7601a8df2010ac6edd669db47321eacfe7771ec0ba21dc172d65da2c7505",
+  "role-feishu-assistant/SKILL.md": "12e043a0c2e70851b1ee69f88d2b5bbbb404a782a9a190651ac6e0fa8d5393fe",
+  "role-intent-runtime/SKILL.md": "50013d24ccac34969dd52f1392896f0053cfbf9b3c97dc4a7da7ca9244ea708a",
+  "role-knowledge-runtime/SKILL.md": "b4302d1636c13bce952a777aa1fc0a38e66c9d351a0cfb65b2a5988a721d7b4b",
+  "role-monsqlize/SKILL.md": "01e74b3d3350cd2533d7df93064ea895accd190414e83cd89a750986db7e9cc3",
+  "role-payment/SKILL.md": "dfd21c4c3327e585418d6f169eb2fd913333d5b9a50f5e684b8b897e7d5d881f",
+  "role-resource/SKILL.md": "62e388f8d43c0ff1b3ea32b587d1427e3c0a638d954cd3e052c14949e621aade",
+  "role-route-core/SKILL.md": "cfda24b6bcfb3d8d6e10da966fd1a4b6d977bf0eb8e455acfad25f6e5aa6312c",
+  "role-schema-dsl/SKILL.md": "3cd3b3576a68a4b06766e6a2c957c10b873435158e71fb29c74cba0b2433e5a4",
+  "role-skill-runtime/SKILL.md": "3e2558cb6264598f52029e771a7e7e2dfc22b721a21933a15acb4b702abce893",
+  "role-smart-listing/SKILL.md": "28ee023bd2071cfdfa878f74998f10077ea1c8389dbad06dac13f2981d52af3d",
+  "role-user/SKILL.md": "a5f07423b3a92d9fc5956bb9e58f72e611f2711471b492a66633ab7cc18ca85b",
+  "role-vextjs/SKILL.md": "9ef08e23ef9d69892aeae9a3666fcf363b8b28fdd0aafe4486e9d44e795adee2",
+  "role-workflow-runtime/SKILL.md": "44e84f6b9c895a49329c0905e67ef5d1f07e77db965d4ce3a51fa949d3386ded"
+ }
+}
