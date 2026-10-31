@@ -8,6 +8,7 @@ SI-01 授权后由过程目录 staging/ 移入 /workspace/bot-skills（2026-10-3
 |---|---|---|
 | skills/division/SKILL.md | WI-02 | U1 路由表＋责任描述（18 个在用 bot，另有 drill 演练行；名单最初取自三群站立约定「责任定位」） |
 | skills/role-<bot>/SKILL.md | WI-02 | U2 专用技能 |
+| skills/skill-evolution/SKILL.md | 2026-10-31 | 规则自我进化流程：用户定下或纠正规则时怎么判断、交给谁、写到哪、怎么发布和回报 |
 | tools/validate.py、selfcheck.py | WI-03 | N9、N11.3、N16；元数据块兜底读法默认开启（SI-08 选 A） |
 | tools/audit.py、common.py | WI-04 | U3/U4/U8 追加、清理、baseline.json、Drive 回收清单 |
 | tools/dispatch.py | WI-14 | P1/P2 pre/post |

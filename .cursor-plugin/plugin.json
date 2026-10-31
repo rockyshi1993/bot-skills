@@ -1,7 +1,7 @@
 {
   "name": "bot-skills",
   "version": "0.3.0",
-  "description": "Rocky 全体 bot 的共享分工表（division）与各 bot 职责（role）技能。",
+  "description": "全体 bot 的共享分工表（division）、各 bot 职责（role）与规则自我进化（skill-evolution）技能。",
   "author": {
     "name": "Rocky Shi",
     "email": "rockyshi1993@gmail.com"

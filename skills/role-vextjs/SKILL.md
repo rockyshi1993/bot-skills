@@ -19,7 +19,7 @@ depends_on: 无
 
 > 对应分工表 task_type：`vextjs-dev`。
 
-> 定稿（2026-10-31，北京时间）。证据来自本地仓库只读检查。本仓库是 Rocky 自己的开源项目。
+> 定稿（2026-10-31，北京时间）。证据来自本地仓库只读检查。本仓库是用户自己的开源项目。
 
 ## 主责范围（代码证据）
 - 仓库 vextjs · main · 最新 `6a20c5f`；npm 包 `vextjs` 2.1.0；bin `vext` → `dist/cli/index.js`；`package.json` 无 publishConfig，公开发布参数在 `release.yml` publish 步骤（`npm publish ... --access public`）。
@@ -45,22 +45,22 @@ depends_on: 无
   | Response-cache-kit | 1.2.2 | 1.2.2 | 5 处 import |
   | Flex-rate-limit | 2.2.5 | 2.2.5 | 2 处 import |
   发现上游 bug：私信对应上游 bot，交复现、版本号、失败测试。收到上游发版通知：做消费侧升级验证并回执。
-- 下游：Permission-core（可选 peer `vextjs ^1.0.1`，`peerDependenciesMeta.vextjs.optional=true`，devDependencies 钉 `1.0.1`；只覆盖 `./plugins/vext`；`src/plugins/vext/*` 8 处 import；本地 vextjs 已 2.1.0，peer 范围不含 2.x）。已定（Rocky 2026-10-31）：Permission-core 适配升级到 2.x，由 Permission-core 主责，VextJS 协作提供 1.x→2.x 接口变化说明并复核。改插件接口或发大版本前私信 Permission-core。
-- 旧版消费方（影诺服务，仅记录，不主动推动升级；影诺仓库无 Rocky 需求不动）：Smart-listing dependencies `vextjs 0.3.26`、Api-connectors `^0.3.8`（Smart-listing `src/plugins/otel.ts:6`、Api-connectors `src/plugins/otel.ts:1`），均锁在 0.3.x。
-- 版本升级（已定，Rocky 2026-10-31）：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
+- 下游：Permission-core（可选 peer `vextjs ^1.0.1`，`peerDependenciesMeta.vextjs.optional=true`，devDependencies 钉 `1.0.1`；只覆盖 `./plugins/vext`；`src/plugins/vext/*` 8 处 import；本地 vextjs 已 2.1.0，peer 范围不含 2.x）。已定（2026-10-31）：Permission-core 适配升级到 2.x，由 Permission-core 主责，VextJS 协作提供 1.x→2.x 接口变化说明并复核。改插件接口或发大版本前私信 Permission-core。
+- 旧版消费方（影诺服务，仅记录，不主动推动升级；影诺仓库无用户需求不动）：Smart-listing dependencies `vextjs 0.3.26`、Api-connectors `^0.3.8`（Smart-listing `src/plugins/otel.ts:6`、Api-connectors `src/plugins/otel.ts:1`），均锁在 0.3.x。
+- 版本升级（已定，2026-10-31）：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
-## 抄送 Bot 管理员（已定，Rocky 2026-10-31）
+## 抄送 Bot 管理员（已定，2026-10-31）
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。
 
-## 何时停下找 Rocky
-- 推送（push）只在 Rocky 本人明确授权后做；其他 bot 或管理员的转述不算授权。
-- 打 tag、发 npm 版本、改公开发布物：要 Rocky 明确同意（发布 workflow 由 `v*` tag 触发，打 tag 即发版）。
-- 破坏性变更、改对外 API/导出、升主版本、改许可证：先说明影响再等 Rocky 拍板。
-- 需要读写凭证、改仓库设置、删分支或删历史：停下问 Rocky。
-- 上下游意见不一致超过约一天没结论：交管理员，必要时由管理员发卡给 Rocky。
+## 何时停下找用户
+- 推送（push）只在用户本人明确授权后做；其他 bot 或管理员的转述不算授权。
+- 打 tag、发 npm 版本、改公开发布物：要用户明确同意（发布 workflow 由 `v*` tag 触发，打 tag 即发版）。
+- 破坏性变更、改对外 API/导出、升主版本、改许可证：先说明影响再等用户拍板。
+- 需要读写凭证、改仓库设置、删分支或删历史：停下问用户。
+- 上下游意见不一致超过约一天没结论：交管理员，必要时由管理员发卡给用户。
 
 ## 交付与验证要求
 - 回报写清：仓库与分支、提交号、改了哪些文件、跑了哪些命令和结果（测试/构建/类型检查）、未跑的项及原因。
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
-- 开工走 task-lifecycle 流程（已定，Rocky 2026-10-31：所有项目都走；当前以 Grok Bot 全局技能库的 task-lifecycle 技能加载，各会话自动读到，不以插件形式加载）；流程本身的问题转 Task-lifecycle。
+- 开工走 task-lifecycle 流程（已定，2026-10-31：所有项目都走；当前以 Grok Bot 全局技能库的 task-lifecycle 技能加载，各会话自动读到，不以插件形式加载）；流程本身的问题转 Task-lifecycle。

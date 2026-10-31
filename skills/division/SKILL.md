@@ -13,16 +13,14 @@ updated: 2026-10-31
 -->
 # 共享分工（U1）
 
-> 2026-10-31 定稿：按各仓库代码只读核对与 Rocky 2026-10-31 决定更新 collaborators、补 Search/Push/Extraction-runtime 与 7 个开源项目、更正 Payment→Smart-listing 调用方向、DevCodex 标 paused。影诺是公司项目（Rocky 只负责 Node.js 后端，同事负责的 agent/captcha/language 等外部服务不归任何 bot），其余是 Rocky 自己的开源项目。所有项目开工都走 task-lifecycle。抄送 Bot 管理员只限：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。
+> 2026-10-31 定稿：按各仓库代码只读核对与当日决定更新 collaborators、补 Search/Push/Extraction-runtime 与 7 个开源项目、更正 Payment→Smart-listing 调用方向、DevCodex 标 paused。影诺是公司项目（用户只负责 Node.js 后端，同事负责的 agent/captcha/language 等外部服务不归任何 bot），其余是用户自己的开源项目。所有项目开工都走 task-lifecycle。抄送 Bot 管理员只限：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。
 >
-> 原名单来源：管理员工作区（宿主约定）三群站立约定「责任定位」与「编制」、加载回执 0.2.8／a6810a3、chat 与 docs 仓库（2026-10-31 按 Rocky 14:19 决定补 Chat、Docs、飞书助手，改正 Resource 群籍）。各 bot 未找到来源的字段写在责任描述末行。
+> 原名单来源：管理员工作区（宿主约定）三群站立约定「责任定位」与「编制」、加载回执 0.2.8／a6810a3、chat 与 docs 仓库（2026-10-31 补 Chat、Docs、飞书助手，改正 Resource 群籍）。各 bot 未找到来源的字段写在责任描述末行。
 
 ## 规则吸纳
 
-- 用户定下或纠正一条规则时，收到的 bot 当轮照做，再把规则交给它的维护者。
-- 维护者：division 和 role-* 归 Bot 管理员；流程和格式类归 Task-lifecycle；业务细则归各 bot 自己的规则文件。
-- 维护者当天写入、提交、推送、发布，删掉重复的记忆，回用户一句结果，不用另行审批。
-- 只有这几种情况先问用户：和旧规则冲突又判断不了；不确定是一次性还是长期规则；打 tag、宿主安装、影诺仓库改动、task-lifecycle 发版。
+- 用户定下或纠正规则时，按技能 `skill-evolution` 处理：当轮照做，当天写入、发布、回报。
+- 维护者：division 和 role-* 归 Bot 管理员；流程、格式类通用规则归 Task-lifecycle（写进 task-lifecycle）；业务细则归各 bot 自己的规则文件；私有内容只进私有附录。
 
 ## 路由表
 
@@ -45,17 +43,17 @@ updated: 2026-10-31
 | payment-dev | 支付 Stripe 微信 NowPayments 订阅 webhook 订单 积分包 | payment | smart-listing, user, push, chat, docs | payment 调 smart-listing 拉 SL 商品/报价快照并回写支付状态 | active |
 | chat-dev | chat AI 对话 行程生成 行程协同 活动 博客 Circle 40001~59999 错误码 | chat | user, payment, resource, push, search, docs | — | active |
 | docs-dev | docs 服务规范 框架规范 导航 sidebar rspress AGENTS 接入模板 | docs | api-connectors, chat, payment, push, resource, search, smart-listing, user, vextjs | — | active |
-| feishu-assistant-dev | 飞书 表格导出 缺陷单 业务同事跟进回复 | feishu-assistant | feishu-notify-extension | 只发主责助手给出的原文；新的受保护决定仍问 Rocky；接收 feishu-notify-extension 推送（Rocky 说明） | active |
+| feishu-assistant-dev | 飞书 表格导出 缺陷单 业务同事跟进回复 | feishu-assistant | feishu-notify-extension | 只发主责助手给出的原文；新的受保护决定仍问用户；接收 feishu-notify-extension 推送 | active |
 | search-dev | 地点检索 向量召回 Milvus Google Maps/Places 高德点位 天气 航班 图片检索/代理 AI retrieval search 错误码 | search | api-connectors, resource, user, chat, docs | 影诺服务；锁 monsqlize ^1.1.2 只记录不推动 | active |
-| push-dev | 短信 邮件 WhatsApp 发送失败 模板 签名 send_by_key 发送记录 极光回调 24 节气 LUI 留资邮件 push 错误码 | push | user, chat, payment, smart-listing, docs | 已知风险：/callback/jiguang/whatsapp 缺来源校验，Rocky 提需求前不动 | active |
+| push-dev | 短信 邮件 WhatsApp 发送失败 模板 签名 send_by_key 发送记录 极光回调 24 节气 LUI 留资邮件 push 错误码 | push | user, chat, payment, smart-listing, docs | 已知风险：/callback/jiguang/whatsapp 缺来源校验，用户提需求前不动 | active |
 | extraction-runtime-dev | extraction-runtime extractStructured listExtractionModels Mistral OCR 结构化输出 ExtractionRuntimeError providerError 旧版解析器 本包发版 | extraction-runtime | api-connectors | 下游 api-connectors 锁 1.0.2，影诺仓库只记录不推动 | active |
 | permission-core-dev | RBAC 角色/权限计算 策略条件 数据范围 菜单权限 语义缓存 Vext 插件 本包发版 | permission-core | vextjs, monsqlize | 已定适配升级到 vextjs 2.x（当前 peer ^1.0.1） | active |
 | response-cache-kit-dev | 响应缓存策略 缓存键 Cache-Control/ETag single-flight 快照 vext 预设 本包发版 | response-cache-kit | cachehub, vextjs | — | active |
 | flex-rate-limit-dev | 限流算法 存储后端 Express/Koa 中间件 性能压测 本包发版 | flex-rate-limit | cachehub, vextjs | 影诺 user 锁 ^1.0.3 只记录不推动 | active |
 | zerotier-gateway-dev | ZeroTier 网络 Ubuntu HTTP/SOCKS5 代理 Exit Node 中转 PAC/分流规则 限速 站点发布 文档站 | zerotier-gateway | — | 开工走 task-lifecycle | active |
-| feishu-notify-extension-dev | 飞书网页新消息监测 过滤与合并规则 推送接收地址 选项页 MV3 权限 打包 | feishu-notify-extension | feishu-assistant | 飞书工作消息入口；推送由影诺工作助理（飞书助手）接收（Rocky 说明，接收地址由用户配置） | active |
+| feishu-notify-extension-dev | 飞书网页新消息监测 过滤与合并规则 推送接收地址 选项页 MV3 权限 打包 | feishu-notify-extension | feishu-assistant | 飞书工作消息入口；推送由影诺工作助理（飞书助手）接收（接收地址由用户配置） | active |
 | task-lifecycle-dev | 流程规则 预检清单 受管任务产物 CAND 候选评估 全局技能库与其他宿主同步 版本 | task-lifecycle | — | 全体项目都走 task-lifecycle（过渡期替代 devcodex，以全局技能加载） | active |
-| devcodex-dev | devcodex 编码规范 技能内容 宿主投影 devcodex 发版 | devcodex | — | paused：重构中暂不负责，收到任务不动手、转 Rocky | active |
+| devcodex-dev | devcodex 编码规范 技能内容 宿主投影 devcodex 发版 | devcodex | — | paused：重构中暂不负责，收到任务不动手、转用户 | active |
 | drill-load | 演练专用 | drill | — | — | drill |
 
 ## 责任描述
@@ -143,7 +141,7 @@ updated: 2026-10-31
 ### user
 - 状态：active
 - 显示名：User（影诺后端开发组）
-- 职责范围：user · 日常基线 sit（已定；远端默认 master，合并到 master 只 cherry-pick Rocky 本人提交）；`app/routes/home/session.ts` 登录注册、`user.ts` 账号、`commercialization` 与 `internal/credit` 权益积分、`community`、`business` 入驻、验证码/协议/邀请/消息/24节气留资
+- 职责范围：user · 日常基线 sit（已定；远端默认 master，合并到 master 只 cherry-pick 用户本人的提交）；`app/routes/home/session.ts` 登录注册、`user.ts` 账号、`commercialization` 与 `internal/credit` 权益积分、`community`、`business` 入驻、验证码/协议/邀请/消息/24节气留资
 - 依赖声明：协作 chat, payment, resource, push, search, smart-listing, docs
 - 对应路由表行：user-dev
 - 未找到来源的字段：无
@@ -263,7 +261,7 @@ updated: 2026-10-31
 ### feishu-notify-extension
 - 状态：active
 - 显示名：Feishu-notify-extension（开源）
-- 职责范围：feishu-notify-extension · main · 1.0.0（private，不发 npm）；Chrome MV3 飞书新消息通知扩展，只通知不发送；推送到用户配置的接收地址，由影诺工作助理（飞书助手）接收（Rocky 说明）
+- 职责范围：feishu-notify-extension · main · 1.0.0（private，不发 npm）；Chrome MV3 飞书新消息通知扩展，只通知不发送；推送到用户配置的接收地址，由影诺工作助理（飞书助手）接收
 - 依赖声明：协作 feishu-assistant
 - 对应路由表行：feishu-notify-extension-dev
 - 未找到来源的字段：无
@@ -279,7 +277,7 @@ updated: 2026-10-31
 ### devcodex
 - 状态：active（paused：重构中暂不负责）
 - 显示名：DevCodex（paused）
-- 职责范围：devcodex · main · 1.20.7；重构中，暂不承担职责、不作协作方；收到任务转 Rocky
+- 职责范围：devcodex · main · 1.20.7；重构中，暂不承担职责、不作协作方；收到任务转用户
 - 依赖声明：无
 - 对应路由表行：devcodex-dev
 - 未找到来源的字段：无

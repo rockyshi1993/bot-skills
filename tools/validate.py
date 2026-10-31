@@ -56,6 +56,21 @@ def validate_role(path, use_meta_block=True):
         raise Invalid(f"updated 非 YYYY-MM-DD: {meta['updated']}")
     return meta
 
+def validate_skill(path, use_meta_block=True):
+    """通用技能（如 skill-evolution）：U1 字段齐全、name 等于目录名、version/updated 合法。"""
+    meta, body = read_meta(path, use_meta_block)
+    missing = [f for f in U1_FIELDS if f not in meta or meta[f] in ("", [], None)]
+    if missing:
+        raise Invalid(f"缺必填字段: {','.join(missing)}")
+    dirname = os.path.basename(os.path.dirname(os.path.abspath(path)))
+    if meta["name"] != dirname:
+        raise Invalid(f"name {meta['name']} 与目录名 {dirname} 不一致")
+    if not SEMVER.match(meta["version"]):
+        raise Invalid(f"version 非法: {meta['version']}")
+    if not DATE.match(meta["updated"]):
+        raise Invalid(f"updated 非 YYYY-MM-DD: {meta['updated']}")
+    return meta
+
 def parse_division(path, use_meta_block=True):
     meta, body = read_meta(path, use_meta_block)
     missing = [f for f in U1_FIELDS if f not in meta or not meta[f]]
@@ -154,13 +169,15 @@ def match(rows, task_type):
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["role", "division"])
+    ap.add_argument("kind", choices=["role", "division", "skill"])
     ap.add_argument("path")
     ap.add_argument("--no-meta-block", dest="meta_block", action="store_false", help="关闭 RR3-10 元数据块兜底读法（SI-08 默认开启）")
     a = ap.parse_args()
     try:
         if a.kind == "role":
             print(json.dumps(validate_role(a.path, a.meta_block), ensure_ascii=False))
+        elif a.kind == "skill":
+            print(json.dumps(validate_skill(a.path, a.meta_block), ensure_ascii=False))
         else:
             _, rows, bots = parse_division(a.path, a.meta_block)
             errs = check_routing(rows, bots)
