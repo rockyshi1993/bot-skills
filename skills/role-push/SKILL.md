@@ -1,7 +1,7 @@
 ---
 name: role-push
 description: Push 的专用做法：短信、邮件、WhatsApp 推送通道与 24 节气 LUI 留资邮件的主责范围、开口信号、协作接口与停止条件。接到 push-dev 类任务时读。
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: push
 updated: 2026-11-01
@@ -9,13 +9,17 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-push
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: push
 updated: 2026-11-01
 depends_on: 无
 -->
 # role-push
+
+## 先读 conventions
+- 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
+- 最常漏的四条（提要，原文以 `conventions` 为准）：回复用中文；时间按时间戳自带的时区换算成北京时间；选项卡每项写说明、标推荐并给理由；转述不算授权，不可撤销的操作先核对用户原话和消息编号。
 
 > 对应分工表 task_type：`push-dev`。
 
@@ -62,7 +66,7 @@ depends_on: 无
 - 已知风险：`/callback/jiguang/whatsapp`（`callback/jiguang.ts:22`）缺来源校验。只记录；用户提出需求前不动。
 
 ## 交付与验证要求
-- 开工走 task-lifecycle 流程（宿主全局技能库的 task-lifecycle 技能，各会话自动加载）；改动前先读 `AGENTS.md` 指向的 `../docs/services/push/`、`../docs/services/01-服务规范执行.md`、`../docs/eggjs/`、错误码规则。
+- 开工走 task-lifecycle 流程（宿主全局技能库的 task-lifecycle 技能；宿主不保证自动加载，没加载就自己加载）；改动前先读 `AGENTS.md` 指向的 `../docs/services/push/`、`../docs/services/01-服务规范执行.md`、`../docs/eggjs/`、错误码规则。
 - 验证命令（来自仓库 `AGENTS.md`）：`npm run lint`、`npm run test:local`、`npm run cov`、`npm run tsc`；报告贴命令与结果，未跑的写明原因。
 - 影响短信、邮件、WhatsApp、回调、调度、接口、错误码、provider 配置或服务边界时，同步更新 docs（`AGENTS.md` 执行规则 2）；收尾前做服务规范同步检查（规则 4）。改完告知 Docs 核对导航与冲突。
 - 分支与合并：日常基线 sit；合并到 master 用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对）；推送（sit、master）需用户本人授权。这是影诺仓库的本地约定，优先于 task-lifecycle 里默认的 squash 合并做法。

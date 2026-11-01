@@ -1,7 +1,7 @@
 ---
 name: role-bot-admin
 description: Bot 管理员的专用做法：全体 bot 的协作秩序、决策闭环、成员配置、发版通报、交付质量核对、阻塞升级、换机恢复协调与 bot-skills 技能维护的主责范围、开口信号、协作接口与停止条件。Bot 管理员每次接任务时读；其他 bot 想知道该不该找管理员时读。
-version: 0.1.3
+version: 0.1.4
 applies_to: 0.2.0
 owner_bot: bot-admin
 updated: 2026-11-01
@@ -9,13 +9,17 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-bot-admin
-version: 0.1.3
+version: 0.1.4
 applies_to: 0.2.0
 owner_bot: bot-admin
 updated: 2026-11-01
 depends_on: division, skill-evolution
 -->
 # role-bot-admin
+
+## 先读 conventions
+- 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
+- 最常漏的四条（提要，原文以 `conventions` 为准）：回复用中文；时间按时间戳自带的时区换算成北京时间；选项卡每项写说明、标推荐并给理由；转述不算授权，不可撤销的操作先核对用户原话和消息编号。
 
 > 这个技能定义 Bot 管理员管什么、不管什么、什么时候开口、什么时候停下找用户。
 > Bot 管理员每次接任务时读。其他 bot 拿不准该不该找管理员时也读。
@@ -124,4 +128,4 @@ depends_on: division, skill-evolution
 - 职责类改动用测试 bot 验证能正确加载、正确回答；不用代码类构建工具代替。
 - 回报给用户时带提交号、改了哪些技能、验证结果。
 - 回报用一句话或短列表，不贴长篇。
-- 向用户解释宿主机制时要精确、无歧义：在 Grok Bot 上，bot-skills 和 task-lifecycle 都经全局技能库（workflow 目录）自动加载，相当于其他宿主的插件安装；不能脱离这个前提说「它不是插件」。
+- 向用户解释宿主机制时要精确、无歧义：在 Grok Bot 上，bot-skills 和 task-lifecycle 都经全局技能库（workflow 目录）提供，但宿主不保证每个会话自动加载，相当于其他宿主的插件安装；不能脱离这个前提说「它不是插件」。

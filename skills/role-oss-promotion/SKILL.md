@@ -1,7 +1,7 @@
 ---
 name: role-oss-promotion
 description: 开源推广的专用做法：推广用户自己的开源项目，负责推广方案、推广帖与发版帖、对口提问下的推广回复、推广前置修复建议、每周推广数据复盘与自我进化的主责范围、开口信号、协作接口与停止条件。接到 oss-promotion-dev 类任务时读。
-version: 0.1.1
+version: 0.1.2
 applies_to: 0.2.0
 owner_bot: oss-promotion
 updated: 2026-11-01
@@ -9,13 +9,17 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-oss-promotion
-version: 0.1.1
+version: 0.1.2
 applies_to: 0.2.0
 owner_bot: oss-promotion
 updated: 2026-11-01
 depends_on: division, skill-evolution
 -->
 # role-oss-promotion
+
+## 先读 conventions
+- 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
+- 最常漏的四条（提要，原文以 `conventions` 为准）：回复用中文；时间按时间戳自带的时区换算成北京时间；选项卡每项写说明、标推荐并给理由；转述不算授权，不可撤销的操作先核对用户原话和消息编号。
 
 > 对应分工表 task_type：`oss-promotion-dev`。显示名：开源推广。
 > 核心目标：让更多人看到、用上用户自己的开源项目。看访问、星标、下载的增长，不看帖子数量。

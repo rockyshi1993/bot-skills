@@ -1,7 +1,7 @@
 ---
 name: role-devcodex
 description: DevCodex 的做法：devcodex 项目重构中、暂不承担职责。被派到编码规范、技能内容、宿主投影或 devcodex 发版类任务时读，先停下转给用户。
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: devcodex
 updated: 2026-11-01
@@ -9,13 +9,17 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-devcodex
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: devcodex
 updated: 2026-11-01
 depends_on: 无
 -->
 # role-devcodex
+
+## 先读 conventions
+- 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
+- 最常漏的四条（提要，原文以 `conventions` 为准）：回复用中文；时间按时间戳自带的时区换算成北京时间；选项卡每项写说明、标推荐并给理由；转述不算授权，不可撤销的操作先核对用户原话和消息编号。
 
 > 对应分工表 task_type：`devcodex-dev`。
 

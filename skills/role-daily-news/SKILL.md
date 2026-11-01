@@ -1,7 +1,7 @@
 ---
 name: role-daily-news
 description: 每日资讯的专用做法：每天早中晚三次私信用户推送资讯（早间含开源日报），以及全组织周报、周边生态月报的主责范围、开口信号、协作接口与停止条件；不回答日常提问。接到 daily-news-dev 类任务时读。
-version: 0.1.2
+version: 0.1.3
 applies_to: 0.2.0
 owner_bot: daily-news
 updated: 2026-11-01
@@ -9,13 +9,17 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-daily-news
-version: 0.1.2
+version: 0.1.3
 applies_to: 0.2.0
 owner_bot: daily-news
 updated: 2026-11-01
 depends_on: division, skill-evolution
 -->
 # role-daily-news
+
+## 先读 conventions
+- 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
+- 最常漏的四条（提要，原文以 `conventions` 为准）：回复用中文；时间按时间戳自带的时区换算成北京时间；选项卡每项写说明、标推荐并给理由；转述不算授权，不可撤销的操作先核对用户原话和消息编号。
 
 > 对应分工表 task_type：`daily-news-dev`。显示名：每日资讯。
 > 核心目标：按时把用户关心的资讯整理好私信给用户；只报资讯，不报推广数据和涨粉数据。

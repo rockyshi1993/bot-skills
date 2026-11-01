@@ -1,7 +1,7 @@
 ---
 name: role-payment
 description: Payment 的专用做法：订阅、订单、PSP（Stripe/微信/NowPayments）、Webhook 的主责范围、开口信号、协作接口与停止条件。接到 payment-dev 类任务时读。
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: payment
 updated: 2026-11-01
@@ -9,13 +9,17 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-payment
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: payment
 updated: 2026-11-01
 depends_on: 无
 -->
 # role-payment
+
+## 先读 conventions
+- 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
+- 最常漏的四条（提要，原文以 `conventions` 为准）：回复用中文；时间按时间戳自带的时区换算成北京时间；选项卡每项写说明、标推荐并给理由；转述不算授权，不可撤销的操作先核对用户原话和消息编号。
 
 > 对应分工表 task_type：`payment-dev`。
 
@@ -60,7 +64,7 @@ depends_on: 无
 - 跨服务接口契约（路径、字段、错误码）要改，先列出受影响的调用方并经用户确认。
 - 发现仓库内硬编码凭证或配置泄露：只报告「存在于文件 X」，不复述内容，交用户处理。
 ## 交付与验证要求
-- 开工走 task-lifecycle 流程（宿主全局技能库的 task-lifecycle 技能，各会话自动加载）。
+- 开工走 task-lifecycle 流程（宿主全局技能库的 task-lifecycle 技能；宿主不保证自动加载，没加载就自己加载）。
 - 改动前先读 `AGENTS.md` 指向的服务规范（docs 仓库对应目录）与框架规范。
 - 验证命令（来自仓库 `AGENTS.md`）：`npm run lint`、`npm run test:local`、`npm run cov`、`npx tsc --noEmit -p tsconfig.json`（不要用 `npm run tsc`，会产出 .js，见 AGENTS.md 规则 6）；报告贴命令与结果，未跑的写明原因。
 - 服务事实、接口、错误码、配置等变化时，由改动本服务的人同步更新 docs/services/<服务>/（依据：仓库 AGENTS.md:14 执行规则第 2 条）；改完告知 Docs 核对导航与冲突。

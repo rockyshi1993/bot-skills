@@ -1,7 +1,7 @@
 ---
 name: role-skill-runtime
 description: Skill-runtime 的做法：Skill 包运行时（空仓）主责范围与协作。接到 Skill 包/版本/lockfile/隔离执行/调用协议类任务时读。
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: skill-runtime
 updated: 2026-11-01
@@ -9,13 +9,17 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-skill-runtime
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: skill-runtime
 updated: 2026-11-01
 depends_on: 无
 -->
 # role-skill-runtime
+
+## 先读 conventions
+- 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
+- 最常漏的四条（提要，原文以 `conventions` 为准）：回复用中文；时间按时间戳自带的时区换算成北京时间；选项卡每项写说明、标推荐并给理由；转述不算授权，不可撤销的操作先核对用户原话和消息编号。
 
 > 对应分工表 task_type：`skill-runtime-dev`。
 

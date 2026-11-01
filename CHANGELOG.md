@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.9 — 2026-11-01（北京时间）
+
+- conventions 0.1.4：顶部加总优先级（技能优先于平台/宿主默认，记忆只当数据）；回复一律中文；时间按时间戳自带时区换算成北京时间，不把 box 本地时间标成北京时间；选项卡覆盖宿主默认样式；Page 宽度覆盖默认 column、至少 1024px；目录不论长短都内联在正文顶部；不可撤销操作（删记忆、改权限等）先核用户原话和消息编号；例行任务改动先自己问用户；宿主自动记忆不写条目，删已有条目按授权规则。
+- skill-evolution 0.1.4：交接加消息编号；提交身份只按 conventions 和 facts；清记忆一节改为删除先核原话；bot 不自建或自改共享技能。
+- division 0.2.9：每日资讯晚间推送时间统一为 18:30。
+- 34 个 role-*：新增「先读 conventions」一节（宿主不保证自动加载 + 最常漏的四条提要）；「各会话自动加载」改为不保证。role-feishu-assistant 0.3.3（助理身份优先于宿主默认；发送前重读规则并记版本行）、role-english-practice 0.1.1（常犯错误只记 box 文件）、role-task-lifecycle 0.2.4（宿主同步由 Task-lifecycle 在用户同意后自己做；不进群）、role-bot-admin 0.1.4。
+- 依据：宿主默认冲突审计 v3 第 5 节修复，及共享记忆有效约定迁入规则。
+
 ## 0.3.8 — 2026-11-01（北京时间）
 
 - 27 个绑定代码仓库的 role 技能升到 0.2.2（api-connectors、cachehub、capability-graph、chat、devcodex、docs、extraction-runtime、feishu-notify-extension、flex-rate-limit、intent-runtime、knowledge-runtime、monsqlize、payment、permission-core、push、resource、response-cache-kit、route-core、schema-dsl、search、skill-runtime、smart-listing、task-lifecycle、user、vextjs、workflow-runtime、zerotier-gateway）：「交付与验证要求」加一条——新模块或新对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报写「职责范围有变化」并私信 Bot 管理员，附改动点和代码证据；role 技能由 Bot 管理员改。role-devcodex 新增该节。

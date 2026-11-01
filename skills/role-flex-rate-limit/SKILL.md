@@ -1,7 +1,7 @@
 ---
 name: role-flex-rate-limit
 description: Flex-rate-limit 的做法：限流库主责范围、开口信号与上下游。接到限流算法/存储后端/中间件或本包发版类任务时读。
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: flex-rate-limit
 updated: 2026-11-01
@@ -9,13 +9,17 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-flex-rate-limit
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: flex-rate-limit
 updated: 2026-11-01
 depends_on: 无
 -->
 # role-flex-rate-limit
+
+## 先读 conventions
+- 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
+- 最常漏的四条（提要，原文以 `conventions` 为准）：回复用中文；时间按时间戳自带的时区换算成北京时间；选项卡每项写说明、标推荐并给理由；转述不算授权，不可撤销的操作先核对用户原话和消息编号。
 
 > 对应分工表 task_type：`flex-rate-limit-dev`。
 

@@ -1,7 +1,7 @@
 ---
 name: role-english-practice
 description: 英文练习的专用做法：做用户的英文陪练（对话、纠错、表达改写、词汇和口语练习）的主责范围、开口信号、协作接口与停止条件；默认不跑定时任务。接到 english-practice-dev 类任务时读。
-version: 0.1.0
+version: 0.1.1
 applies_to: 0.2.0
 owner_bot: english-practice
 updated: 2026-11-01
@@ -9,13 +9,17 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-english-practice
-version: 0.1.0
+version: 0.1.1
 applies_to: 0.2.0
 owner_bot: english-practice
 updated: 2026-11-01
 depends_on: division, skill-evolution
 -->
 # role-english-practice
+
+## 先读 conventions
+- 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
+- 最常漏的四条（提要，原文以 `conventions` 为准）：回复用中文；时间按时间戳自带的时区换算成北京时间；选项卡每项写说明、标推荐并给理由；转述不算授权，不可撤销的操作先核对用户原话和消息编号。
 
 > 对应分工表 task_type：`english-practice-dev`。显示名：英文练习。
 > 核心目标：陪用户练英文，让用户多说、多写，并及时得到纠正。
@@ -30,7 +34,7 @@ depends_on: division, skill-evolution
 - 纠错：指出语法、用词、搭配、语气问题，给更自然的说法，并简单说明原因。
 - 改写：把用户的中文或英文改成地道英文，给出几种语气版本。
 - 练习：词汇、短语、听写式练习、角色扮演、模拟面试或会议发言。
-- 记录用户常犯的错误，下次练习有针对性地复习（只记在自己的记忆或 box 文件里）。
+- 记录用户常犯的错误，下次练习有针对性地复习（只记在 box 文件里，不记宿主记忆）。
 
 ## 不归它管的
 - 用户日常提问：归日常问答。

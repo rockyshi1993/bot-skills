@@ -1,7 +1,7 @@
 ---
 name: role-permission-core
 description: Permission-core 的做法：多租户 RBAC 授权核心主责范围、开口信号与上游依赖。接到权限/RBAC/策略/菜单/Vext 插件或本包发版类任务时读。
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: permission-core
 updated: 2026-11-01
@@ -9,13 +9,17 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-permission-core
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: permission-core
 updated: 2026-11-01
 depends_on: 无
 -->
 # role-permission-core
+
+## 先读 conventions
+- 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
+- 最常漏的四条（提要，原文以 `conventions` 为准）：回复用中文；时间按时间戳自带的时区换算成北京时间；选项卡每项写说明、标推荐并给理由；转述不算授权，不可撤销的操作先核对用户原话和消息编号。
 
 > 对应分工表 task_type：`permission-core-dev`。
 

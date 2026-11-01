@@ -1,7 +1,7 @@
 ---
 name: role-schema-dsl
 description: Schema-DSL 的做法：schema-dsl 包主责范围、开口信号与上下游通知。接到 DSL/校验/ValidationError/i18n/导出器或 schema-dsl 发版类任务时读。
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: schema-dsl
 updated: 2026-11-01
@@ -9,13 +9,17 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-schema-dsl
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: schema-dsl
 updated: 2026-11-01
 depends_on: 无
 -->
 # role-schema-dsl
+
+## 先读 conventions
+- 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
+- 最常漏的四条（提要，原文以 `conventions` 为准）：回复用中文；时间按时间戳自带的时区换算成北京时间；选项卡每项写说明、标推荐并给理由；转述不算授权，不可撤销的操作先核对用户原话和消息编号。
 
 > 对应分工表 task_type：`schema-dsl-dev`。
 

@@ -1,7 +1,7 @@
 ---
 name: role-capability-graph
 description: Capability-graph 的做法：能力图主责范围、开口信号与协作。接到 Provider/resolve/match/适用性/tools/MCP/适配器或本包发版类任务时读。
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: capability-graph
 updated: 2026-11-01
@@ -9,13 +9,17 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-capability-graph
-version: 0.2.2
+version: 0.2.3
 applies_to: 0.2.0
 owner_bot: capability-graph
 updated: 2026-11-01
 depends_on: 无
 -->
 # role-capability-graph
+
+## 先读 conventions
+- 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
+- 最常漏的四条（提要，原文以 `conventions` 为准）：回复用中文；时间按时间戳自带的时区换算成北京时间；选项卡每项写说明、标推荐并给理由；转述不算授权，不可撤销的操作先核对用户原话和消息编号。
 
 > 对应分工表 task_type：`capability-graph-dev`。
 
