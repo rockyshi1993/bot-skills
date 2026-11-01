@@ -3,6 +3,7 @@
 <!-- 只写用户本人的事实，不写他人名单和凭据。规则不放这里，见 skills/。 -->
 
 ## 账号
+- 称呼：Rocky（全名 Rocky Shi）。
 - X（推特）：@rockyshi_93（由 X 社区 bot 代发、代回）。
 - git 作者显示名：Rocky Shi（代提 commit、PR 时用；邮箱沿用各仓库已有配置，这里不记）。
 - GitHub：个人账号 rockyshi1993；开源项目组织 devcodex-labs。
@@ -25,6 +26,7 @@
 - BullMQ/任务队列在一般 Node 工作里用处不大：先加机器扩容，真过载或发邮件这类即发即忘副作用才上队列；Vext 对比 Nest 时不把队列算作核心缺口。
 - ASCII 图不用渲染也能直接看懂；Mermaid 源码不渲染时不直观。
 - 想把工程实践做成开源基础设施（devcodex-labs）。
+- 维护 task-lifecycle 插件仓库（devcodex-labs/task-lifecycle）。
 - 在 X 上也关注 AI 视频和图片生成。
 
 ## 工作时间
