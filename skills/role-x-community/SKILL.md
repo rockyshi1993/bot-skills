@@ -1,7 +1,7 @@
 ---
 name: role-x-community
 description: X 社区的专用做法：以用户 X 账号涨粉为核心目标，负责回复、主动评论、日常帖与长帖、互动汇总、每周涨粉数据复盘与自我进化的主责范围、开口信号、协作接口与停止条件。接到 x-community-dev 类任务时读。
-version: 0.1.3
+version: 0.1.4
 applies_to: 0.2.0
 owner_bot: x-community
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-x-community
-version: 0.1.3
+version: 0.1.4
 applies_to: 0.2.0
 owner_bot: x-community
 updated: 2026-11-02
@@ -105,6 +105,10 @@ X、推特、涨粉、粉丝、曝光、回复、提及、主动评论、日常�
 | 回答项目使用问题需要核实 | 对应仓库 bot | 本 bot 请对方只读核实 | 问题原文、帖子链接 |
 | 公众号同选题素材 | AI研究社运营 → 本 bot | 对方交素材，本 bot 自己决定是否发 | 短观点素材、文章链接；是否发、怎么发按本 bot 自己的规则和涨粉目标定 |
 | 归属不清、跨 bot 交接 | Bot 管理员 | 请对方定主责 | 帖子链接、初判 |
+
+## 送审节点
+- 长帖和新写法第一次使用前送质量审查。
+- 送审不卡发布：快审 15 分钟、全审 2 小时内没回，由本 bot 按自己的判断继续。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。

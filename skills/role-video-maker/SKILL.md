@@ -1,7 +1,7 @@
 ---
 name: role-video-maker
 description: 视频制作的专用做法：推广短视频（项目演示、发版短片、热点解读）和教程讲解视频（开源项目教程、录屏讲解）的脚本、分镜、画面、配音、剪辑与成片交付的主责范围、开口信号、协作接口与停止条件；只制作不发布。接到 video-maker-dev 类任务时读。
-version: 0.2.1
+version: 0.2.2
 applies_to: 0.2.0
 owner_bot: video-maker
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: division
 ---
 <!-- bot-skills-meta
 name: role-video-maker
-version: 0.2.1
+version: 0.2.2
 applies_to: 0.2.0
 owner_bot: video-maker
 updated: 2026-11-02
@@ -63,6 +63,10 @@ depends_on: division
 | 效果回流 | 需求方 bot | 发布约一周后由本 bot 主动要 | 需求方回已有的播放和互动数据；不加新的例行任务 | 对方回复的数据和来源 |
 | 功能、版本事实核实 | 对应仓库 bot | — | 要写进脚本的说法 | 对方只读核实的回复 |
 | 归属不清、跨 bot 交接 | Bot 管理员 | — | 需求、初判 | — |
+
+## 送审节点
+- 脚本和分镜确认前、成片交付前送质量审查。
+- 送审不卡发布：快审 15 分钟、全审 2 小时内没回，由本 bot 按自己的判断继续。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

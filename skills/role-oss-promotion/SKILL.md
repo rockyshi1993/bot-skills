@@ -1,7 +1,7 @@
 ---
 name: role-oss-promotion
 description: 开源推广的专用做法：在 X、dev.to 和开发者社区推广用户自己的开源项目，负责推广方案、推广帖与发版帖、社区文章与渠道资料补全、对口提问下的推广回复、推广前置修复建议、每周推广数据复盘与自我进化的主责范围、开口信号、协作接口与停止条件。接到 oss-promotion-dev 类任务时读。
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: oss-promotion
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-oss-promotion
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: oss-promotion
 updated: 2026-11-02
@@ -107,6 +107,10 @@ depends_on: division, skill-evolution
 | 发版事实、功能核实 | 对应仓库 bot | 本 bot 请对方只读核实 | 版本号、要写进帖子的说法 |
 | README、截图、issue 等前置修复 | 对应仓库 bot | 本 bot 交建议，对方评估 | 建议内容、对应的数据；改不改由用户和仓库 bot 定 |
 | 归属不清、跨 bot 交接 | Bot 管理员 | 请对方定主责 | 线索、初判 |
+
+## 送审节点
+- 推广帖、发版帖交用户前送质量审查（短帖快审，新写法全审）。
+- 送审不卡发布：快审 15 分钟、全审 2 小时内没回，由本 bot 按自己的判断继续。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。

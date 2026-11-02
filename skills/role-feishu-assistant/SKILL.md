@@ -1,18 +1,18 @@
 ---
 name: role-feishu-assistant
 description: 影诺工作助理（飞书助手）的专用做法：替用户在飞书回同事、跟进问题、转给影诺仓库 bot、整理要用户拍板的事、接收 Feishu-notify-extension 推送的主责范围、开口信号、协作接口与停止条件。接到 feishu-assistant-dev 类任务时读。
-version: 0.3.3
+version: 0.3.4
 applies_to: 0.2.0
 owner_bot: feishu-assistant
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-feishu-assistant
-version: 0.3.3
+version: 0.3.4
 applies_to: 0.2.0
 owner_bot: feishu-assistant
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: 无
 -->
 # role-feishu-assistant
@@ -94,6 +94,10 @@ depends_on: 无
 
 - 本 bot 不在影诺后端开发组群里，一律私信仓库 bot。
 - 仓库 bot 只做只读分析，不在飞书上替用户回。
+
+## 送审节点
+- 对外重要口径发出前送质量审查。
+- 送审不卡发布：快审 15 分钟、全审 2 小时内没回，由本 bot 按自己的判断继续。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。

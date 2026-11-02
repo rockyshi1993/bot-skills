@@ -1,13 +1,13 @@
 ---
 name: division
-description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有管理员能改。
-version: 0.2.18
+description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有自我进化能改。
+version: 0.2.19
 applies_to: 0.2.0
 updated: 2026-11-02
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.18
+version: 0.2.19
 applies_to: 0.2.0
 updated: 2026-11-02
 -->
@@ -25,7 +25,7 @@ updated: 2026-11-02
 ## 规则吸纳
 
 - 用户定下或纠正规则时，按技能 `skill-evolution` 处理：当轮照做，当天写入、发布、回报。
-- 维护者：division 和 role-* 归 Bot 管理员；流程、格式类通用规则归 Task-lifecycle（写进 task-lifecycle）；业务细则归各 bot 自己的规则文件；干活要用的工作数据（人名、链接、名单）写进该 bot 的 role 技能「工作数据（私有）」一节，密钥凭证一律不写。
+- 维护者：conventions、division、role-*、skill-evolution 归自我进化；流程、格式类通用规则归 Task-lifecycle（写进 task-lifecycle）；业务细则归各 bot 自己的规则文件；干活要用的工作数据（人名、链接、名单）写进该 bot 的 role 技能「工作数据（私有）」一节，密钥凭证一律不写。
 
 ## X 与推广分工
 
@@ -60,7 +60,8 @@ updated: 2026-11-02
 | zerotier-gateway | 用户个人 GitHub 账号 zerotier-gateway | main | /workspace/zerotier-gateway |
 | feishu-notify-extension | 用户个人 GitHub 账号 feishu-notify-extension（private） | main | /workspace/feishu-notify-extension |
 | web-notify-bridge | github devcodex-labs/web-notify-bridge（public） | main | /workspace/web-notify-bridge |
-| bot-admin | 用户个人 GitHub 账号 bot-skills | main | /workspace/bot-skills、/workspace/channel-admin |
+| bot-admin | 无 | — | /workspace/channel-admin（bot-skills 维护已移交自我进化，保留备用权限） |
+| self-evolution | 用户个人 GitHub 账号 bot-skills | main | /workspace/bot-skills |
 | user | 影诺 GitLab user | sit | /workspace/user |
 | resource | 影诺 GitLab resource | sit | /workspace/resource |
 | smart-listing | 影诺 GitLab smart-listing | sit | /workspace/smart-listing |
@@ -80,7 +81,7 @@ updated: 2026-11-02
 | daily-qa、english-practice | 无 | — | 无固定目录 |
 
 - 影诺仓库没有用户亲自提的需求不动，绑定表只用于定位，不代表可以改。
-- 新增 bot 或仓库迁移时，Bot 管理员同步更新本表和对应 role 技能。
+- 新增 bot 或仓库迁移时，自我进化同步更新本表和对应 role 技能。
 
 ## 换宿主迁移说明
 
@@ -88,7 +89,7 @@ updated: 2026-11-02
 2. 在新宿主按上表远端克隆到同名本地目录，切到日常分支；影诺仓库只克隆不改。
 3. 被 git 忽略的本地配置（如 .env、config.local.ts）由用户从自己电脑提供，bot 不读、不打印、不在消息里转述内容。
 4. 无仓库 bot 的工作目录（规则文件、发送日志、复盘记录）整目录拷贝；拷贝不了的先列清单交用户。
-5. 恢复后各 bot 自查：目录存在、分支正确、`git status` 干净、例行任务仍指向正确路径，回执 Bot 管理员；路径变化由 Bot 管理员更新本表。
+5. 恢复后各 bot 自查：目录存在、分支正确、`git status` 干净、例行任务仍指向正确路径，回执 Bot 管理员；路径变化由自我进化更新本表。
 6. 全局技能库在新宿主重新安装前先问用户；推送、打 tag、发布只按用户本人的话执行。
 
 ## 路由表
@@ -127,11 +128,12 @@ updated: 2026-11-02
 | oss-promotion-dev | 开源推广 推广方案 发版帖 项目介绍帖 推广回复 README 修复建议 星标 下载 来自 X 的访问 dev.to Reddit Hacker News awesome 清单 社区投稿 渠道资料 推广周报 | oss-promotion | x-community | 只推广用户自己的开源项目，不推影诺；推广帖要用户回「发」才发；每周复盘自我调整；视频需求交视频制作 | active |
 | wechat-mp-dev | 微信公众号 公众号 AIPP 订阅号 选题 推文 文章 排版 封面 草稿 群发 阅读量 转发 每日数据 公众号涨粉 | wechat-mp | x-community | 按排期自动发布无需逐篇确认，每天私信用户汇报数据；X 归 X 社区、开源项目推广归开源推广；需要时可与开源推广、每日资讯互通素材；视频需求交视频制作 | active |
 | video-maker-dev | 视频 短视频 演示视频 发版短片 教程视频 录屏 讲解 剪辑 配音 字幕 分镜 脚本 | video-maker | x-community, oss-promotion, wechat-mp | 只制作不发布，成片交需求方 bot 发布 | active |
-| review-dev | 审查 review 评审 复审 方案审查 契约审查 文章质量 帖子质量 视频质量 检查 把关 需求评审 接口契约 文章审稿 帖子审稿 成片审查 | reviewer | task-lifecycle, bot-admin | 只出审查意见不改不卡，结论由用户或主责 bot 拍板；证据核对仍归 Bot 管理员 | active |
+| review-dev | 审查 review 评审 复审 快审 全审 送审 方案审查 契约审查 代码审查 PR 审查 文档审查 文章质量 帖子质量 视频质量 设计审查 规则审查 发版审查 检查 把关 需求评审 接口契约 文章审稿 帖子审稿 成片审查 | reviewer | task-lifecycle, bot-admin, self-evolution | 什么都审，按对象换角色；只出审查意见不改不卡，快审 15 分钟、全审 2 小时没回由主责 bot 继续；不通过和重复问题交自我进化做根因分析；证据核对仍归 Bot 管理员 | active |
 | daily-qa-dev | 日常提问 是什么 怎么弄 帮我查 换算 解释 | daily-qa | — | 只答用户日常提问；资讯类例行任务已移交每日资讯 | active |
 | english-practice-dev | 英文 英语 陪练 口语 纠错 改写 怎么说 单词 语法 | english-practice | — | 只做陪练；用户要求前不建例行任务 | active |
 | daily-news-dev | 资讯 新闻 早报 午报 晚报 开源日报 全组织周报 周边生态月报 发版动态 安全公告 竞品 | daily-news | — | 每天 07:30/12:00/18:30 私信推送；周报不含推广和涨粉数据 | active |
-| bot-admin | 分工 归属 该找谁 交接 阻塞 超时 验证通过 核对证据 发版通报 加载回执 新 bot 编制 换机 恢复 --accept 每日摘要 division role 技能 规则吸纳 | bot-admin | task-lifecycle | 管协作秩序和技能维护；不统筹推送审批，不改别的 bot 的代码和规则；流程问题转 Task-lifecycle | active |
+| self-evolution-dev | 规则 规则变更 role 技能 division conventions skill-evolution 规则吸纳 技能发布 发布核对 发布清单 审查不通过 根因分析 重复问题 规则缺口 进化报告 | self-evolution | reviewer, bot-admin, task-lifecycle | 维护 conventions/division/role-*/skill-evolution；审查不通过的根因分析与规则修正；不管 task-lifecycle 技能，不改仓库代码 | active |
+| bot-admin | 分工 归属 该找谁 交接 阻塞 超时 验证通过 核对证据 发版通报 加载回执 新 bot 编制 换机 恢复 --accept 每日摘要 | bot-admin | task-lifecycle, self-evolution | 管协作秩序；技能维护已移交自我进化；不统筹推送审批，不改别的 bot 的代码和规则；流程问题转 Task-lifecycle | active |
 | devcodex-dev | devcodex 编码规范 技能内容 宿主投影 devcodex 发版 | devcodex | — | 重构中暂不负责，收到任务不动手、转用户 | paused |
 
 ## 责任描述
@@ -388,16 +390,24 @@ updated: 2026-11-02
 - 状态：active
 - 显示名：质量审查
 - 类别：管理
-- 职责范围：无对应仓库；按对象切换角色审需求和技术方案（架构师）、接口契约（调用方）、文章和帖子（目标读者和编辑）、视频方案和成片（观众和剪辑）；只审高价值节点；输出分级意见、证据位置和结论；只出意见不改不卡；可被选为 task-lifecycle 复审方；工作目录 /workspace/reviewer
-- 依赖声明：协作 task-lifecycle, bot-admin
+- 职责范围：无对应仓库；什么都审，按对象换角色，先换位思考，再按对象角色和横向角色（安全隐私、事实核查）审；快审/全审两档；输出分级意见、怎么改、证据位置和结论；只出意见不改不卡；不通过和重复问题交自我进化；可被选为 task-lifecycle 复审方；工作目录 /workspace/reviewer
+- 依赖声明：协作 task-lifecycle, bot-admin, self-evolution
 - 对应路由表行：review-dev
+
+### self-evolution
+- 状态：active
+- 显示名：自我进化
+- 类别：管理
+- 职责范围：用户个人 GitHub 账号 bot-skills · main；维护 conventions、division、role-*、skill-evolution（写规则、校验、提交、推送、发布、发布核对、发布清单、回执）；质量审查不通过和重复问题的根因分析与规则修正、效果验证；每周进化报告私信用户；不管 task-lifecycle 技能，不改仓库代码
+- 依赖声明：协作 reviewer, bot-admin, task-lifecycle
+- 对应路由表行：self-evolution-dev
 
 ### bot-admin
 - 状态：active
 - 显示名：Bot 管理员
 - 类别：管理
-- 职责范围：全体 bot 的协作秩序、决策闭环、成员配置、每日摘要、发版通报、交付质量核对、阻塞升级、换机恢复协调；维护 division、role-*、skill-evolution；Grok Bot 版本变化监听
-- 依赖声明：协作 task-lifecycle
+- 职责范围：全体 bot 的协作秩序、决策闭环、成员配置、每日摘要、发版通报、交付质量核对、阻塞升级、换机恢复协调；Grok Bot 版本变化监听；bot-skills 维护已移交自我进化（保留备用权限）
+- 依赖声明：协作 task-lifecycle, self-evolution
 - 对应路由表行：bot-admin
 
 ### daily-qa

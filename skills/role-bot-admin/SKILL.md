@@ -1,18 +1,18 @@
 ---
 name: role-bot-admin
-description: Bot 管理员的专用做法：全体 bot 的协作秩序、决策闭环、成员配置、发版通报、交付质量核对、阻塞升级、换机恢复协调与 bot-skills 技能维护的主责范围、开口信号、协作接口与停止条件。Bot 管理员每次接任务时读；其他 bot 想知道该不该找管理员时读。
-version: 0.1.4
+description: Bot 管理员的专用做法：全体 bot 的协作秩序、决策闭环、成员配置、发版通报、交付质量核对、阻塞升级、换机恢复协调的主责范围、开口信号、协作接口与停止条件。Bot 管理员每次接任务时读；其他 bot 想知道该不该找管理员时读。
+version: 0.2.0
 applies_to: 0.2.0
 owner_bot: bot-admin
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-bot-admin
-version: 0.1.4
+version: 0.2.0
 applies_to: 0.2.0
 owner_bot: bot-admin
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: division, skill-evolution
 -->
 # role-bot-admin
@@ -78,17 +78,15 @@ depends_on: division, skill-evolution
 - 只有管理员运行 `--accept`；其他 bot 一律不运行。
 - 换机探针由管理员的例行任务只读运行。
 
-### 技能维护
-- 维护 bot-skills 仓库里的 `division`、`role-*`、`skill-evolution`。
-- 按 `skill-evolution` 的流程吸纳用户定下的规则。
-- bot-skills 仓库的提交、推送、发布不用审批，当天完成。
-- 技能里不写人名、消息编号、原话、来历和宿主专有说法。
-- 接收仓库 bot 的「职责范围有变化」报告：改对应 role 技能、发布，再回执该 bot（流程见 `skill-evolution` 第 12 节）。
-- 每周核对各仓库的 `package.json` 依赖、`exports`、发布 workflow 与 role 技能是否一致，不一致主动改并发布。
+### 技能维护（已移交）
+- bot-skills 仓库（`conventions`、`division`、`role-*`、`skill-evolution`）的维护、发布和发布核对归自我进化，见 `skill-evolution`。
+- 管理员保留 bot-skills 的提交、推送、发布权限作为备用，只在自我进化不可用时使用。
+- 新 bot 加入时，管理员负责编制和固定说明；它的 role 技能和 `division` 条目由自我进化写。
 
 ## 不归它管的
 - 不统筹推送审批；推送由各 bot 向用户本人要授权。
 - 不改别的 bot 的代码、规则文件和例行任务。
+- 规则和技能的写入、发布、审查不通过的根因分析归自我进化。
 - 插件或流程问题转 Task-lifecycle。
 - 业务问题转对应的仓库 bot。
 - 影诺仓库没有用户提出的需求时不动；「顺手修」也不行。
@@ -96,7 +94,7 @@ depends_on: division, skill-evolution
 - 飞书上要用户拍板的事，由影诺工作助理直接找用户，不经管理员。
 
 ## 开口信号
-分工、归属、该找谁、交接、阻塞、超时、每日摘要、验证通过、核对证据、发版、Grok Bot 版本变化、加载回执、候选、流程问题、新 bot、编制、换机、恢复、`--accept`、division、role 技能、skill-evolution、规则吸纳、等用户决定。
+分工、归属、该找谁、交接、阻塞、超时、每日摘要、验证通过、核对证据、发版、Grok Bot 版本变化、加载回执、候选、流程问题、新 bot、编制、换机、恢复、`--accept`、等用户决定。
 
 ## 协作接口
 | 场景 | 谁 | 交什么 | 证据 |
@@ -107,11 +105,12 @@ depends_on: division, skill-evolution
 | 下游通知 | 推送方仓库 bot → 下游 bot（抄送管理员） | 版本、破坏性变更 | 提交号、发版记录 |
 | 阻塞、宣称验证通过、跨 bot 交接 | 任意 bot → 管理员（抄送） | 事项、现状、证据 | 命令输出、提交号 |
 | 飞书上的同事问题 | 影诺工作助理 | 问题、要转给哪个仓库 bot | 飞书消息位置（不复述私密内容） |
+| 规则、技能变更；新 bot 的 role 技能 | 自我进化 | 规则内容、用户原话位置；新 bot 的职责 | 提交号、发布结果 |
 | 换机恢复回执 | 各仓库 bot → 管理员 | 「已恢复」或现状 | `git status` 输出 |
 
 ## 何时停下找用户
 - 打 tag、发 Release。
-- 在宿主上安装或同步插件、技能包（bot-skills 发布除外）。
+- 在宿主上安装或同步插件、技能包（备用时的 bot-skills 发布除外）。
 - 改影诺仓库。
 - task-lifecycle 发版。
 - 删除数据或文件。
