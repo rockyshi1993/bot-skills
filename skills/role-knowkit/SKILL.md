@@ -1,7 +1,7 @@
 ---
 name: role-knowkit
 description: Knowkit 的做法：知识检索运行时（仅文档包）主责范围与协作。接到 RAG/Embedding/索引代际/知识 ACL/混合检索类任务时读。
-version: 0.3.1
+version: 0.3.2
 applies_to: 0.2.0
 owner_bot: knowkit
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-knowkit
-version: 0.3.1
+version: 0.3.2
 applies_to: 0.2.0
 owner_bot: knowkit
 updated: 2026-11-02
@@ -36,7 +36,7 @@ depends_on: 无
 
 ## 协作接口
 - 当前无代码依赖；README 写明不绑定具体向量库、图库或存储产品。
-- README 列出的相邻模块（Intent-runtime、Skill-runtime 等，本模块不依赖它们）只是文档描述；Agent 运行时链（Intent-runtime、Capability-graph、WorkFlow-runtime、Skill-runtime、Knowkit）之间的协作关系：WorkFlow-runtime、Skill-runtime、Knowkit 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
+- README 列出的相邻模块（Intent-runtime、Skill-runtime 等，本模块不依赖它们）只是文档描述；Agent 运行时链（Intent-runtime、Capability-graph、Flowkit、Skill-runtime、Knowkit）之间的协作关系：Flowkit、Skill-runtime、Knowkit 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
 - 以后引入工作区依赖时再补上下游（分工表由管理员改，属跨 bot 交接时抄送管理员）。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 

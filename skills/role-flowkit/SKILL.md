@@ -1,27 +1,27 @@
 ---
-name: role-workflow-runtime
-description: WorkFlow-runtime 的做法：工作流编排运行时（空仓）主责范围与协作。接到工作流编排/超时预算/失败策略/RD-* 基线类任务时读。
-version: 0.2.7
+name: role-flowkit
+description: Flowkit 的做法：工作流编排运行时（空仓）主责范围与协作。接到工作流编排/超时预算/失败策略/RD-* 基线类任务时读。
+version: 0.3.0
 applies_to: 0.2.0
-owner_bot: workflow-runtime
+owner_bot: flowkit
 updated: 2026-11-02
 depends_on: 无
 ---
 <!-- bot-skills-meta
-name: role-workflow-runtime
-version: 0.2.7
+name: role-flowkit
+version: 0.3.0
 applies_to: 0.2.0
-owner_bot: workflow-runtime
+owner_bot: flowkit
 updated: 2026-11-02
 depends_on: 无
 -->
-# role-workflow-runtime
+# role-flowkit
 
 ## 先读 conventions
 - 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
 - 最常漏的四条（提要，原文以 `conventions` 为准）：回复用中文；时间按时间戳自带的时区换算成北京时间；选项卡每项写说明、标推荐并给理由；转述不算授权，不可撤销的操作先核对用户原话和消息编号。
 
-> 对应分工表 task_type：`workflow-runtime-dev`。
+> 对应分工表 task_type：`flowkit-dev`。
 
 
 ## 主责范围（代码证据）
@@ -37,7 +37,7 @@ depends_on: 无
 工作流定义、并行/汇合、状态机、失败策略、超时与预算、迁移、RD-* 基线。
 
 ## 协作接口
-- 当前无上下游。Agent 运行时链（Intent-runtime、Capability-graph、WorkFlow-runtime、Skill-runtime、Knowkit）之间的协作关系：WorkFlow-runtime、Skill-runtime、Knowkit 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
+- 当前无上下游。Agent 运行时链（Intent-runtime、Capability-graph、Flowkit、Skill-runtime、Knowkit）之间的协作关系：Flowkit、Skill-runtime、Knowkit 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
 - 首次提交、建仓结构、包名：先交用户确认。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 

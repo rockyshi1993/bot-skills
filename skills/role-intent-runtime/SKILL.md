@@ -1,7 +1,7 @@
 ---
 name: role-intent-runtime
 description: Intent-runtime 的做法：意图解析运行时主责范围、开口信号与上游 schema-dsl。接到 Intent.parse/意图 schema/MCP/CLI 或本包发版类任务时读。
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: intent-runtime
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-intent-runtime
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: intent-runtime
 updated: 2026-11-02
@@ -31,14 +31,14 @@ depends_on: 无
 - 发版：`publish.yml`（`v*` tag），流程见 `RELEASING.md`。
 
 ## 不归它管的
-- schema-dsl 本体；能力匹配（Capability-graph）、编排（WorkFlow-runtime）、技能执行（Skill-runtime）。
+- schema-dsl 本体；能力匹配（Capability-graph）、编排（Flowkit）、技能执行（Skill-runtime）。
 
 ## 开口信号
 Intent.parse、意图 schema/契约、语言识别、OpenAI schema 适配、MCP 服务、CLI、本包发版。
 
 ## 协作接口
 - 上游 Schema-DSL：peer `schema-dsl 3.0.4`，`src/schema/validate.ts`、`snapshot.ts`、`compile.ts`、`src/internal/contracts.ts`、`src/contracts/public.ts:23` 用 `schema-dsl/pure`。问题私信 Schema-DSL；收到其发版通知后验证并回执。
-- 下游：本地仓库未发现依赖它的包。Agent 运行时链（Intent-runtime、Capability-graph、WorkFlow-runtime、Skill-runtime、Knowkit）之间的协作关系：WorkFlow-runtime、Skill-runtime、Knowkit 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
+- 下游：本地仓库未发现依赖它的包。Agent 运行时链（Intent-runtime、Capability-graph、Flowkit、Skill-runtime、Knowkit）之间的协作关系：Flowkit、Skill-runtime、Knowkit 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
 ## 抄送 Bot 管理员

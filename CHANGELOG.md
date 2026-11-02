@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.16 — 2026-11-02（北京时间）
+
+- WorkFlow-runtime 改名 Flowkit：role-workflow-runtime 改名 role-flowkit 0.3.0（owner_bot flowkit、task_type flowkit-dev）；division 0.2.12（路由行、bot 条目、npm @devcodex/flowkit）；role-intent-runtime 0.2.5、role-capability-graph 0.2.5、role-skill-runtime 0.2.6、role-knowkit 0.3.2 里显示名同步。
+- 依据：用户 2026-11-02 10:26 在 Flowkit 私聊卡片 t91s623 的回答「bot 名改成 Flowkit，技能名和任务类型也一起改」（已核原话）。
+
 ## 0.3.15 — 2026-11-02（北京时间）
 
 - role-knowkit 0.3.1：流程记录目录改为 /workspace/.task-lifecycle/knowkit（Knowkit 已迁移，旧目录不存在）。

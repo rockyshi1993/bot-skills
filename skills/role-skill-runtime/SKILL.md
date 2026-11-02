@@ -1,7 +1,7 @@
 ---
 name: role-skill-runtime
 description: Skill-runtime 的做法：Skill 包运行时（空仓）主责范围与协作。接到 Skill 包/版本/lockfile/隔离执行/调用协议类任务时读。
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: skill-runtime
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-skill-runtime
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: skill-runtime
 updated: 2026-11-02
@@ -37,7 +37,7 @@ depends_on: 无
 Skill 包格式、版本与 lockfile、信任与隔离执行、调用协议、错误码、Codex 接入。
 
 ## 协作接口
-- 当前无代码依赖。Agent 运行时链（Intent-runtime、Capability-graph、WorkFlow-runtime、Skill-runtime、Knowkit）之间的协作关系：WorkFlow-runtime、Skill-runtime、Knowkit 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
+- 当前无代码依赖。Agent 运行时链（Intent-runtime、Capability-graph、Flowkit、Skill-runtime、Knowkit）之间的协作关系：Flowkit、Skill-runtime、Knowkit 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
 - 首次提交、包名、对外协议：先交用户确认。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 

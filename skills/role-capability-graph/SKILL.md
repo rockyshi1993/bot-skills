@@ -1,7 +1,7 @@
 ---
 name: role-capability-graph
 description: Capability-graph 的做法：能力图主责范围、开口信号与协作。接到 Provider/resolve/match/适用性/tools/MCP/适配器或本包发版类任务时读。
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: capability-graph
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-capability-graph
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: capability-graph
 updated: 2026-11-02
@@ -31,14 +31,14 @@ depends_on: 无
 - 发版：`release.yml` 只有 `v*` tag push 发布；`workflow_dispatch` 走 dry-run（`CG_RELEASE_DRY_RUN`），不发布。
 
 ## 不归它管的
-- 意图解析（Intent-runtime）、编排（WorkFlow-runtime）、技能包执行（Skill-runtime）。
+- 意图解析（Intent-runtime）、编排（Flowkit）、技能包执行（Skill-runtime）。
 
 ## 开口信号
 能力图、Provider JSON、resolve/match、适用性、关系校验（CG_RELATION_INVALID/CYCLE）、MCP tools、OpenAI/Codex 适配、本包发版。
 
 ## 协作接口
 - 上游/下游：不依赖工作区其他仓库（外部依赖见主责）；也没有本地仓库依赖本包（出处：各仓库 package.json）。
-- Agent 运行时链（Intent-runtime、Capability-graph、WorkFlow-runtime、Skill-runtime、Knowkit）之间的协作关系：WorkFlow-runtime、Skill-runtime、Knowkit 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
+- Agent 运行时链（Intent-runtime、Capability-graph、Flowkit、Skill-runtime、Knowkit）之间的协作关系：Flowkit、Skill-runtime、Knowkit 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
 ## 抄送 Bot 管理员

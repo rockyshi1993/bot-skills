@@ -1,13 +1,13 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有管理员能改。
-version: 0.2.11
+version: 0.2.12
 applies_to: 0.2.0
 updated: 2026-11-02
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.11
+version: 0.2.12
 applies_to: 0.2.0
 updated: 2026-11-02
 -->
@@ -91,9 +91,9 @@ updated: 2026-11-02
 
 | task_type | trigger | primary | collaborators | note | status |
 |---|---|---|---|---|---|
-| intent-runtime-dev | 意图解析 Intent.parse MCP intent schema-dsl peer | intent-runtime | schema-dsl | 上游 schema-dsl；运行时链之间暂不预设协作，WorkFlow/Skill/Knowkit 开发完成后再定 | active |
+| intent-runtime-dev | 意图解析 Intent.parse MCP intent schema-dsl peer | intent-runtime | schema-dsl | 上游 schema-dsl；运行时链之间暂不预设协作，Flowkit/Skill/Knowkit 开发完成后再定 | active |
 | capability-graph-dev | 能力图 Provider resolve/match 适用性 MCP tools | capability-graph | — | 运行时链之间暂不预设协作，开发完成后再定 | active |
-| workflow-runtime-dev | 工作流编排 超时预算 失败策略 RD-* 基线 | workflow-runtime | — | 尚未开发完成；运行时链协作开发完成后再定 | active |
+| flowkit-dev | 工作流编排 超时预算 失败策略 RD-* 基线 flowkit | flowkit | — | 尚未开发完成；运行时链协作开发完成后再定 | active |
 | skill-runtime-dev | Skill 包 版本 lockfile 隔离执行 调用协议 | skill-runtime | — | 尚未开发完成；运行时链协作开发完成后再定 | active |
 | knowkit-dev | RAG Embedding 索引代际 知识 ACL GridFS knowkit | knowkit | — | 尚未开发完成；运行时链协作开发完成后再定 | active |
 | vextjs-dev | 框架 适配器 SSR 契约/OpenAPI v2.x 发版 跟上 monsqlize/schema-dsl | vextjs | monsqlize, schema-dsl, route-core, cachehub, flex-rate-limit, response-cache-kit, permission-core | 只做消费侧升级验证，不改上游源码；Permission-core 适配 2.x 时提供接口变化说明 | active |
@@ -144,13 +144,13 @@ updated: 2026-11-02
 - 依赖声明：无
 - 对应路由表行：capability-graph-dev
 
-### workflow-runtime
+### flowkit
 - 状态：active
-- 显示名：WorkFlow-runtime
+- 显示名：Flowkit
 - 类别：Agent 运行时
-- 职责范围：flowkit（原 workflow-runtime，仓库 devcodex-labs/flowkit，本地 /workspace/flowkit，流程记录 /workspace/.task-lifecycle/flowkit）· 空仓；尚无代码；依据需求草案（定义校验、并行汇合、状态、失败策略、迁移、预算超时）
+- 职责范围：flowkit（原 workflow-runtime，仓库 devcodex-labs/flowkit，本地 /workspace/flowkit，流程记录 /workspace/.task-lifecycle/flowkit，npm `@devcodex/flowkit`）· 空仓；尚无代码；依据需求草案（定义校验、并行汇合、状态、失败策略、迁移、预算超时）
 - 依赖声明：无
-- 对应路由表行：workflow-runtime-dev
+- 对应路由表行：flowkit-dev
 
 ### skill-runtime
 - 状态：active
