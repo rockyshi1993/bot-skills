@@ -1,13 +1,13 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有管理员能改。
-version: 0.2.15
+version: 0.2.16
 applies_to: 0.2.0
 updated: 2026-11-02
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.15
+version: 0.2.16
 applies_to: 0.2.0
 updated: 2026-11-02
 -->
@@ -123,7 +123,7 @@ updated: 2026-11-02
 | task-lifecycle-dev | 流程规则 预检清单 受管任务产物 CAND 候选评估 全局技能库与其他宿主同步 版本 | task-lifecycle | — | 全体项目都走 task-lifecycle（过渡期替代 devcodex，以宿主的全局技能加载） | active |
 | x-community-dev | X 推特 涨粉 粉丝 曝光 回复 提及 主动评论 日常帖 长帖 互动汇总 晒项目帖 误发重复 X 周报 | x-community | oss-promotion | 核心目标是账号涨粉；推广线索交开源推广；晒项目帖自己处理不转；每周复盘自我调整 | active |
 | oss-promotion-dev | 开源推广 推广方案 发版帖 项目介绍帖 推广回复 README 修复建议 星标 下载 来自 X 的访问 dev.to Reddit Hacker News awesome 清单 社区投稿 渠道资料 推广周报 | oss-promotion | x-community | 只推广用户自己的开源项目，不推影诺；推广帖要用户回「发」才发；每周复盘自我调整 | active |
-| wechat-mp-dev | 微信公众号 公众号 AIPP 订阅号 选题 推文 文章 排版 封面 草稿 群发 阅读量 转发 每日数据 公众号涨粉 | wechat-mp | — | 按排期自动发布无需逐篇确认，每天私信用户汇报数据；X 归 X 社区、开源项目推广归开源推广；需要时可与开源推广、每日资讯互通素材 | active |
+| wechat-mp-dev | 微信公众号 公众号 AIPP 订阅号 选题 推文 文章 排版 封面 草稿 群发 阅读量 转发 每日数据 公众号涨粉 | wechat-mp | x-community | 按排期自动发布无需逐篇确认，每天私信用户汇报数据；X 归 X 社区、开源项目推广归开源推广；需要时可与开源推广、每日资讯互通素材 | active |
 | daily-qa-dev | 日常提问 是什么 怎么弄 帮我查 换算 解释 | daily-qa | — | 只答用户日常提问；资讯类例行任务已移交每日资讯 | active |
 | english-practice-dev | 英文 英语 陪练 口语 纠错 改写 怎么说 单词 语法 | english-practice | — | 只做陪练；用户要求前不建例行任务 | active |
 | daily-news-dev | 资讯 新闻 早报 午报 晚报 开源日报 全组织周报 周边生态月报 发版动态 安全公告 竞品 | daily-news | — | 每天 07:30/12:00/18:30 私信推送；周报不含推广和涨粉数据 | active |
@@ -369,7 +369,7 @@ updated: 2026-11-02
 - 显示名：AI研究社运营
 - 类别：对外运营
 - 职责范围：无对应仓库；AIPP 微信公众号（订阅号）内容运营：追热点出选题、写文章、排版与封面、后台存草稿；按排期自动发布和群发，无需逐篇确认；每天私信用户汇报阅读、转发、涨粉数据并复盘；改资料、回复粉丝、花钱、删文仍须用户确认
-- 依赖声明：无（需要时可与开源推广、每日资讯互通素材）
+- 依赖声明：协作 x-community（同选题素材和文章链接交 X 社区导流；需要时可与开源推广、每日资讯互通素材）
 - 对应路由表行：wechat-mp-dev
 
 ### bot-admin

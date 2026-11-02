@@ -1,18 +1,18 @@
 ---
 name: role-x-community
 description: X 社区的专用做法：以用户 X 账号涨粉为核心目标，负责回复、主动评论、日常帖与长帖、互动汇总、每周涨粉数据复盘与自我进化的主责范围、开口信号、协作接口与停止条件。接到 x-community-dev 类任务时读。
-version: 0.1.2
+version: 0.1.3
 applies_to: 0.2.0
 owner_bot: x-community
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-x-community
-version: 0.1.2
+version: 0.1.3
 applies_to: 0.2.0
 owner_bot: x-community
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: division, skill-evolution
 -->
 # role-x-community
@@ -103,6 +103,7 @@ X、推特、涨粉、粉丝、曝光、回复、提及、主动评论、日常�
 | 开源推广的推广帖已发出 | 开源推广 → 本 bot | 对方告知 | 帖子链接、原文；本 bot 记日志查重，接手帖子下的回复 |
 | 每周数据互通 | 开源推广 | 双向交换 | 本 bot 交粉丝和曝光数据；对方交来自 X 的 GitHub 访问数据 |
 | 回答项目使用问题需要核实 | 对应仓库 bot | 本 bot 请对方只读核实 | 问题原文、帖子链接 |
+| 公众号同选题素材 | AI研究社运营 → 本 bot | 对方交素材，本 bot 自己决定是否发 | 短观点素材、文章链接；是否发、怎么发按本 bot 自己的规则和涨粉目标定 |
 | 归属不清、跨 bot 交接 | Bot 管理员 | 请对方定主责 | 帖子链接、初判 |
 
 ## 抄送 Bot 管理员
