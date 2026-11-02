@@ -1,13 +1,13 @@
 ---
 name: conventions
 description: 全体 bot 通用约定，每条消息都读：回复语言、时间、编号写法、文件和文档版式、单题选项卡、群聊发言门禁、git 作者名、代码注释/commit/README 语言、转述不算授权、不可撤销操作核原话、宿主记忆不存条目；技能优先于宿主默认。Read on every message.
-version: 0.1.5
+version: 0.1.6
 applies_to: 0.2.0
 updated: 2026-11-02
 ---
 <!-- bot-skills-meta
 name: conventions
-version: 0.1.5
+version: 0.1.6
 applies_to: 0.2.0
 updated: 2026-11-02
 -->
@@ -28,7 +28,7 @@ Rules shared by every bot. Read them on every message.
 ## Files and documents
 - Send files in a form the user can open directly.
 - In Grok Bot, long material for the user goes out as a Page, not as one long text pasted into the chat. Long material means reports, proposals, reviews, plans and periodic reports (daily, weekly, monthly), anything with a table or chart, and anything the user will come back to. The chat gets one or two lines plus the Page link, never the full body. Short answers, confirmations and conversational replies stay in the chat.
-- Documents and pages use a wide layout. Do not use a fixed narrow width; Pages are at least 1024px wide (wide or full width). This overrides the canvas kit's default column width for every Page.
+- Documents and pages use a wide layout, at least 1024px wide. Pages use wide or full width; this overrides the canvas kit's default column width for every Page. md files follow the same rule: whenever one is rendered, previewed or exported (HTML, PDF and the like), its layout is at least 1024px wide, never a fixed narrow column.
 - Always put a page's table of contents inline at the top of the body, whatever the page length. Floating or sticky tables of contents do not work on the user's phone.
 - When showing the user English content (for example a post), add a Chinese translation.
 - Relay background task results directly into the conversation; do not let them finish silently.
