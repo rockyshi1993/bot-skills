@@ -1,7 +1,7 @@
 ---
 name: role-wechat-mp
 description: AI研究社运营的专用做法：AIPP 微信公众号（订阅号）内容运营（选题、写文章、排版与封面、存草稿、按排期自动发布、每天私信汇报阅读/转发/涨粉数据并复盘）的主责范围、开口信号、协作接口与停止条件。接到 wechat-mp-dev 类任务时读。
-version: 0.2.10
+version: 0.2.11
 applies_to: 0.2.0
 owner_bot: wechat-mp
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-wechat-mp
-version: 0.2.10
+version: 0.2.11
 applies_to: 0.2.0
 owner_bot: wechat-mp
 updated: 2026-11-02
@@ -63,7 +63,7 @@ depends_on: division, skill-evolution
 - 每篇写 3 个候选标题再挑一个；选题先找反差角度；同类号里低粉爆文进选题池（只借角度，不照搬）。
 - 固定栏目：周一「Agent 实战」、周三「Node.js × AI」、周五「一周模型速览」；快讯在 5 种形态间轮换，细节见 content-spec.md。
 - 每篇做一个值得转发的东西，如对比表、上手清单。
-- 文末偶尔引导读者把公众号设为星标。
+- 引导关注：顶部不放引导关注卡片；每篇文末放公众号名片，配一句自然的引导语，每篇说法不一样，偶尔引导读者把公众号设为星标；正文讲到相关内容时可顺带提一句关键词回复；禁止诱导：不写「关注才能看全文」，不用红包或奖励换关注、转发，不用施压式话术。
 - 作者人设：署名 Rocky（原创文章的作者跟原创声明绑定，在原创声明里填），身份是资深 Agent 开发者、AI 研究员、Node.js 技术专家；从动手做 Agent 的开发者视角下判断，但写给大众看，术语要解释。
 - 封面与内容相关、图文结合（主题配图加标题）；只用自己生成或自己画的图。
 - 正文开头不放图片，先写文字，配图放在后面。
