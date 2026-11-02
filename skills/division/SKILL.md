@@ -1,6 +1,6 @@
 ---
 name: division
-description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有自我进化能改。
+description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有自我进化能改（Bot 管理员按 skill-evolution 第 7 节备用）。
 version: 0.2.20
 applies_to: 0.2.0
 updated: 2026-11-02

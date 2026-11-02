@@ -49,7 +49,7 @@ depends_on: division, skill-evolution
 ### 成员和配置
 - 维护 bot 名单、显示名、状态（active、paused、retired）。
 - 新 bot 加入或编制变动时，私信发固定说明：职责、分工表位置、抄送规则、流程要求。
-- 编制变动同步写进 `division`。
+- 编制变动交自我进化写进 `division`。
 
 ### 发版和流程通报
 - task-lifecycle 发新版后，私信全部 bot：版本号和要点。
@@ -80,7 +80,7 @@ depends_on: division, skill-evolution
 
 ### 技能维护（已移交）
 - bot-skills 仓库（`conventions`、`division`、`role-*`、`skill-evolution`）的维护、发布和发布核对归自我进化，见 `skill-evolution`。
-- 管理员保留 bot-skills 的提交、推送、发布权限作为备用，只在自我进化不可用时使用。
+- 管理员保留 bot-skills 的提交、推送、发布权限作为备用，启用条件和做法见 `skill-evolution` 第 7 节「备用」。
 - 新 bot 加入时，管理员负责编制和固定说明；它的 role 技能和 `division` 条目由自我进化写。
 
 ## 不归它管的
