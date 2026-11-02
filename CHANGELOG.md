@@ -1,3 +1,9 @@
+## 0.3.43 — 2026-11-02（北京时间）
+
+- 送审时限只写在 skill-evolution 6.5（所有 bot 适用），并加超时继续要在交付记录写「未经审查（送审时间 hh:mm）」、质量审查事后补审；division review-dev 行、role-reviewer 和 6 个对外 bot 的副本改为引用 6.5。
+- 版本：division 0.2.20、role-daily-news 0.1.5、role-feishu-assistant 0.3.6、role-oss-promotion 0.2.3、role-reviewer 0.2.1、role-video-maker 0.2.3、role-wechat-mp 0.2.14、role-x-community 0.1.6、skill-evolution 0.2.1。
+- 依据：质量审查 2026-11-02 全量审查报告 I6；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.42 — 2026-11-02（北京时间）
 
 - 送审与改动分级只写在 skill-evolution 6.5 一张判定表（小改快审后自己发布；大改全审后交用户拍板，拿不准按大改；用户本人亲口定的规则直接写入发布并同时送快审）；role-self-evolution 的分级、送审节点和停下找用户改为引用 6.5。

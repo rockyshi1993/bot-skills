@@ -128,7 +128,7 @@ updated: 2026-11-02
 | oss-promotion-dev | 开源推广 推广方案 发版帖 项目介绍帖 推广回复 README 修复建议 星标 下载 来自 X 的访问 dev.to Reddit Hacker News awesome 清单 社区投稿 渠道资料 推广周报 | oss-promotion | x-community | 只推广用户自己的开源项目，不推影诺；推广帖要用户回「发」才发；每周复盘自我调整；视频需求交视频制作 | active |
 | wechat-mp-dev | 微信公众号 公众号 AIPP 订阅号 选题 推文 文章 排版 封面 草稿 群发 阅读量 转发 每日数据 公众号涨粉 | wechat-mp | x-community | 按排期自动发布无需逐篇确认，每天私信用户汇报数据；X 归 X 社区、开源项目推广归开源推广；需要时可与开源推广、每日资讯互通素材；视频需求交视频制作 | active |
 | video-maker-dev | 视频 短视频 演示视频 发版短片 教程视频 录屏 讲解 剪辑 配音 字幕 分镜 脚本 | video-maker | x-community, oss-promotion, wechat-mp | 只制作不发布，成片交需求方 bot 发布 | active |
-| review-dev | 审查 review 评审 复审 快审 全审 送审 方案审查 契约审查 代码审查 PR 审查 文档审查 文章质量 帖子质量 视频质量 设计审查 规则审查 发版审查 检查 把关 需求评审 接口契约 文章审稿 帖子审稿 成片审查 | reviewer | task-lifecycle, bot-admin, self-evolution | 什么都审，按对象换角色；只出审查意见不改不卡，快审 15 分钟、全审 2 小时没回由主责 bot 继续；不通过和重复问题交自我进化做根因分析；证据核对仍归 Bot 管理员 | active |
+| review-dev | 审查 review 评审 复审 快审 全审 送审 方案审查 契约审查 代码审查 PR 审查 文档审查 文章质量 帖子质量 视频质量 设计审查 规则审查 发版审查 检查 把关 需求评审 接口契约 文章审稿 帖子审稿 成片审查 | reviewer | task-lifecycle, bot-admin, self-evolution | 什么都审，按对象换角色；只出审查意见不改不卡，时限见 skill-evolution 6.5；不通过和重复问题交自我进化做根因分析；证据核对仍归 Bot 管理员 | active |
 | daily-qa-dev | 日常提问 是什么 怎么弄 帮我查 换算 解释 | daily-qa | — | 只答用户日常提问；资讯类例行任务已移交每日资讯 | active |
 | english-practice-dev | 英文 英语 陪练 口语 纠错 改写 怎么说 单词 语法 | english-practice | — | 只做陪练；用户要求前不建例行任务 | active |
 | daily-news-dev | 资讯 新闻 早报 午报 晚报 开源日报 全组织周报 周边生态月报 发版动态 安全公告 竞品 | daily-news | — | 每天 07:30/12:00/18:30 私信推送；周报不含推广和涨粉数据 | active |

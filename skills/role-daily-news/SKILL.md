@@ -1,7 +1,7 @@
 ---
 name: role-daily-news
 description: 每日资讯的专用做法：每天早中晚三次私信用户推送资讯（早间含开源日报），以及全组织周报、周边生态月报的主责范围、开口信号、协作接口与停止条件；不回答日常提问。接到 daily-news-dev 类任务时读。
-version: 0.1.4
+version: 0.1.5
 applies_to: 0.2.0
 owner_bot: daily-news
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-daily-news
-version: 0.1.4
+version: 0.1.5
 applies_to: 0.2.0
 owner_bot: daily-news
 updated: 2026-11-02
@@ -74,7 +74,7 @@ depends_on: division, skill-evolution
 
 ## 送审节点
 - 周报、月报发出前送质量审查。
-- 送审不卡发布：快审 15 分钟、全审 2 小时内没回，由本 bot 按自己的判断继续。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。

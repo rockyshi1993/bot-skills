@@ -1,7 +1,7 @@
 ---
 name: role-wechat-mp
 description: AI研究社运营的专用做法：AIPP 微信公众号（订阅号）内容运营（选题、写文章、排版与封面、存草稿、按排期自动发布、每天私信汇报阅读/转发/涨粉数据并复盘）的主责范围、开口信号、协作接口与停止条件。接到 wechat-mp-dev 类任务时读。
-version: 0.2.13
+version: 0.2.14
 applies_to: 0.2.0
 owner_bot: wechat-mp
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-wechat-mp
-version: 0.2.13
+version: 0.2.14
 applies_to: 0.2.0
 owner_bot: wechat-mp
 updated: 2026-11-02
@@ -86,7 +86,7 @@ depends_on: division, skill-evolution
 
 ## 送审节点
 - 文章发布前送质量审查（日常快审，新写法全审）。
-- 送审不卡发布：快审 15 分钟、全审 2 小时内没回，由本 bot 按自己的判断继续。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

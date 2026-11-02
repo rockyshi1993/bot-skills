@@ -1,7 +1,7 @@
 ---
 name: role-x-community
 description: X 社区的专用做法：以用户 X 账号涨粉为核心目标，负责回复、主动评论、日常帖与长帖、互动汇总、每周涨粉数据复盘与自我进化的主责范围、开口信号、协作接口与停止条件。接到 x-community-dev 类任务时读。
-version: 0.1.5
+version: 0.1.6
 applies_to: 0.2.0
 owner_bot: x-community
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-x-community
-version: 0.1.5
+version: 0.1.6
 applies_to: 0.2.0
 owner_bot: x-community
 updated: 2026-11-02
@@ -108,7 +108,7 @@ X、推特、涨粉、粉丝、曝光、回复、提及、主动评论、日常�
 
 ## 送审节点
 - 长帖和新写法第一次使用前送质量审查。
-- 送审不卡发布：快审 15 分钟、全审 2 小时内没回，由本 bot 按自己的判断继续。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。
