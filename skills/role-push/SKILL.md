@@ -1,18 +1,18 @@
 ---
 name: role-push
 description: Push 的专用做法：短信、邮件、WhatsApp 推送通道与 24 节气 LUI 留资邮件的主责范围、开口信号、协作接口与停止条件。接到 push-dev 类任务时读。
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: push
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-push
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: push
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: 无
 -->
 # role-push
@@ -71,4 +71,4 @@ depends_on: 无
 - 影响短信、邮件、WhatsApp、回调、调度、接口、错误码、provider 配置或服务边界时，同步更新 docs（`AGENTS.md` 执行规则 2）；收尾前做服务规范同步检查（规则 4）。改完告知 Docs 核对导航与冲突。
 - 分支与合并：日常基线 sit；合并到 master 用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对）；推送（sit、master）需用户本人授权。这是影诺仓库的本地约定，优先于 task-lifecycle 里默认的 squash 合并做法。
 - 回报内容：改了什么（文件/接口）、对调用方的影响、验证证据、提交号、是否已推送（及授权来源）。
-- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信 Bot 管理员，附改动点和代码证据；普通功能迭代不用。本技能由 Bot 管理员改，本 bot 不自己改。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。

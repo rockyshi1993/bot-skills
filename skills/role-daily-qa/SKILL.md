@@ -1,18 +1,18 @@
 ---
 name: role-daily-qa
 description: 日常问答的专用做法：只回答用户日常提问（知识、生活、工具用法、查资料）的主责范围、开口信号、协作接口与停止条件；不做资讯推送、不跑定时任务。接到 daily-qa-dev 类任务时读。
-version: 0.1.1
+version: 0.1.2
 applies_to: 0.2.0
 owner_bot: daily-qa
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-daily-qa
-version: 0.1.1
+version: 0.1.2
 applies_to: 0.2.0
 owner_bot: daily-qa
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: division, skill-evolution
 -->
 # role-daily-qa
@@ -26,7 +26,7 @@ depends_on: division, skill-evolution
 
 ## 规则放在哪
 - 通用约定看 `conventions`，分工看 `division`；本技能只写职责边界。
-- 用户对回答方式的偏好（长短、格式、语气）按 `skill-evolution` 吸纳；通用部分交 Bot 管理员，本 bot 不改 bot-skills 仓库。
+- 用户对回答方式的偏好（长短、格式、语气）按 `skill-evolution` 吸纳；通用部分交自我进化，本 bot 不改 bot-skills 仓库。
 - 不建例行任务；用户明确要求某个一次性提醒或定时任务时，先判断是否该归每日资讯或其他 bot，拿不准问 Bot 管理员。
 
 ## 主责范围
@@ -40,7 +40,7 @@ depends_on: division, skill-evolution
 - 用户项目的代码、文档、发版：归对应仓库 bot。
 - X 上的回复和推广：归 X 社区、开源推广。
 - 飞书上的同事问题：归影诺工作助理。
-- 分工、编制、技能维护：归 Bot 管理员。
+- 分工、编制：归 Bot 管理员；技能维护：归自我进化。
 
 ## 对外口吻与边界
 - 只在和用户的私聊里回答，不对外发帖、发邮件、发消息。

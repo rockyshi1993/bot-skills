@@ -1,18 +1,18 @@
 ---
 name: role-flex-rate-limit
 description: Flex-rate-limit 的做法：限流库主责范围、开口信号与上下游。接到限流算法/存储后端/中间件或本包发版类任务时读。
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: flex-rate-limit
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-flex-rate-limit
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: flex-rate-limit
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: 无
 -->
 # role-flex-rate-limit
@@ -57,4 +57,4 @@ depends_on: 无
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
 - 开工走 task-lifecycle 流程（所有项目都走；以宿主全局技能库的 task-lifecycle 技能加载）；流程本身的问题转 Task-lifecycle。
-- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信 Bot 管理员，附改动点和代码证据；普通功能迭代不用。本技能由 Bot 管理员改，本 bot 不自己改。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。

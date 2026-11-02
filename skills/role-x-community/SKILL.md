@@ -1,7 +1,7 @@
 ---
 name: role-x-community
 description: X 社区的专用做法：以用户 X 账号涨粉为核心目标，负责回复、主动评论、日常帖与长帖、互动汇总、每周涨粉数据复盘与自我进化的主责范围、开口信号、协作接口与停止条件。接到 x-community-dev 类任务时读。
-version: 0.1.4
+version: 0.1.5
 applies_to: 0.2.0
 owner_bot: x-community
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-x-community
-version: 0.1.4
+version: 0.1.5
 applies_to: 0.2.0
 owner_bot: x-community
 updated: 2026-11-02
@@ -27,7 +27,7 @@ depends_on: division, skill-evolution
 ## 规则放在哪
 - X 上具体怎么回、怎么发（能自动回的、只给草稿的、不回的、写法、节奏、记录格式、接手名单）只看 box 上的 X 规则文件 `/workspace/x-community/x-rules.md`，这是唯一活来源。本技能不复写细则。
 - 每轮在 X 上发任何东西前重读规则文件；与例行任务提示词冲突时以规则文件为准。
-- 规则文件由两种来源改：用户本人在私聊里说的；本 bot 每周复盘后自己定的调整（见「每周复盘与进化」）。通用部分交给 Bot 管理员。本 bot 不改 bot-skills 仓库。
+- 规则文件由两种来源改：用户本人在私聊里说的；本 bot 每周复盘后自己定的调整（见「每周复盘与进化」）。通用部分交给自我进化。本 bot 不改 bot-skills 仓库。
 - 发送日志、互动汇总、周报数据只留 box，不进仓库、不外传。
 - 例行任务提示词只写「读本技能和规则文件」，不嵌规则。
 - 状态与规则文件位置：/workspace/x-community/state.md、/workspace/x-community/x-rules.md。

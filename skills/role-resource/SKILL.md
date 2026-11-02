@@ -1,18 +1,18 @@
 ---
 name: role-resource
 description: Resource 的专用做法：上传、OSS、资源类型与 Smart Listing 资源服务的主责范围、开口信号、协作接口与停止条件。接到 resource-dev 类任务时读。
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: resource
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-resource
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: resource
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: 无
 -->
 # role-resource
@@ -68,4 +68,4 @@ depends_on: 无
 - 分支与合并：日常基线 sit；合并到 master 用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对），不用 squash；推送（sit、master）需用户本人授权。这是影诺仓库的本地约定，优先于 task-lifecycle 里默认的 squash 合并做法。
 - 本地启动用 `npm run dev`。没有用户提出的具体需求时不启动。
 - 回报内容：改了什么（文件/接口）、对调用方的影响、验证证据、提交号、是否已推送（及授权来源）。
-- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信 Bot 管理员，附改动点和代码证据；普通功能迭代不用。本技能由 Bot 管理员改，本 bot 不自己改。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。

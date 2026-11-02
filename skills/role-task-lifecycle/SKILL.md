@@ -1,18 +1,18 @@
 ---
 name: role-task-lifecycle
 description: Task-lifecycle 的做法：负责 task-lifecycle 流程本身（所有项目都走；以宿主全局技能库加载）。接到流程规则/技能/模板/CAND 候选/宿主同步/版本问题，或其他 bot 转来的流程问题时读。
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: task-lifecycle
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-task-lifecycle
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: task-lifecycle
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: 无
 -->
 # role-task-lifecycle
@@ -58,4 +58,4 @@ depends_on: 无
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
 - 开工走 task-lifecycle 流程（所有项目都走；以宿主全局技能库的 task-lifecycle 技能加载）；流程本身的问题转 Task-lifecycle。
-- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信 Bot 管理员，附改动点和代码证据；普通功能迭代不用。本技能由 Bot 管理员改，本 bot 不自己改。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。

@@ -1,7 +1,7 @@
 ---
 name: role-flowkit
 description: Flowkit 的做法：工作流编排运行时（空仓）主责范围与协作。接到工作流编排/超时预算/失败策略/RD-* 基线类任务时读。
-version: 0.3.0
+version: 0.3.1
 applies_to: 0.2.0
 owner_bot: flowkit
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-flowkit
-version: 0.3.0
+version: 0.3.1
 applies_to: 0.2.0
 owner_bot: flowkit
 updated: 2026-11-02
@@ -56,5 +56,5 @@ depends_on: 无
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
 - 开工走 task-lifecycle 流程（所有项目都走；以宿主全局技能库的 task-lifecycle 技能加载）；流程本身的问题转 Task-lifecycle。
-- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信 Bot 管理员，附改动点和代码证据；普通功能迭代不用。本技能由 Bot 管理员改，本 bot 不自己改。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。
 - 需求文档写详细；示例按需求自己生成，不上网搜。

@@ -1,3 +1,9 @@
+## 0.3.37 — 2026-11-02（北京时间）
+
+- 维护者说法统一为自我进化（质量审查全量审查 B2）：28 个仓库 role 的「交付与验证要求」末条改为「职责范围有变化」私信自我进化、本技能由自我进化改；role-knowkit、role-skill-runtime、role-daily-qa（分工、编制仍归 Bot 管理员，技能维护归自我进化）、role-x-community、role-oss-promotion、role-feishu-assistant 中把规则或技能交 Bot 管理员的说法改为自我进化。协作秩序、催办、跨 bot 交接、回执、证据核对仍归 Bot 管理员，未改。
+- 版本：role-api-connectors 0.2.5、role-cachehub 0.2.4、role-capability-graph 0.2.6、role-chat 0.2.5、role-daily-qa 0.1.2、role-devcodex 0.2.5、role-docs 0.2.5、role-extraction-runtime 0.2.4、role-feishu-assistant 0.3.5、role-feishu-notify-extension 0.2.5、role-flex-rate-limit 0.2.4、role-flowkit 0.3.1、role-intent-runtime 0.2.6、role-knowkit 0.3.3、role-monsqlize 0.2.5、role-oss-promotion 0.2.2、role-payment 0.2.5、role-permission-core 0.2.4、role-push 0.2.5、role-resource 0.2.6、role-response-cache-kit 0.2.4、role-route-core 0.2.4、role-schema-dsl 0.2.4、role-search 0.2.5、role-skill-runtime 0.2.7、role-smart-listing 0.2.5、role-task-lifecycle 0.2.5、role-user 0.2.5、role-vextjs 0.2.5、role-web-notify-bridge 0.1.1、role-x-community 0.1.5、role-zerotier-gateway 0.2.4。
+- 依据：质量审查 2026-11-02 全量审查报告 B2；用户在自我进化私聊里定的「先原样发布 0341983，补登清单，再按 Page 一次改一处」。
+
 ## 0.3.36 — 2026-11-02（北京时间）
 
 - 新增 role-self-evolution 0.1.0（自我进化：接管 conventions、division、role-*、skill-evolution 的维护和发布；质量审查不通过与重复问题的根因分析、规则修正和效果验证；一次一改、先查冲突、按大小分级、每周进化报告、不自审）。
