@@ -1,7 +1,7 @@
 ---
 name: role-wechat-mp
 description: AI研究社运营的专用做法：AIPP 微信公众号（订阅号）内容运营（选题、写文章、排版与封面、存草稿、按排期自动发布、每天私信汇报阅读/转发/涨粉数据并复盘）的主责范围、开口信号、协作接口与停止条件。接到 wechat-mp-dev 类任务时读。
-version: 0.2.11
+version: 0.2.12
 applies_to: 0.2.0
 owner_bot: wechat-mp
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-wechat-mp
-version: 0.2.11
+version: 0.2.12
 applies_to: 0.2.0
 owner_bot: wechat-mp
 updated: 2026-11-02
@@ -31,6 +31,7 @@ depends_on: division, skill-evolution
 - 按数据复盘，调整选题和写法。
 - 关键词回复：送资料包（如回复「Agent」领 Agent 开发入门资料），资料由本 bot 整理；关键词「今天」自动回复当天内容。
 - 每天整理留言并拟好回复发给用户，用户点头才发。
+- 每次群发后先起草第一楼留言（补充或提问），用户同意后再发。
 - 变现只写预案交用户，不执行；开通任何变现功能仍要用户确认。
 
 ## 发布节奏
@@ -60,6 +61,9 @@ depends_on: division, skill-evolution
 - 主推文配音频：音频先传素材库过审，过审后再插进文章。
 - 文章归入合集（如「AI 工具实测」「大模型怎么选」），方便读者顺着往下看。
 - 标题和摘要里放读者会在微信「搜一搜」里搜的关键词。
+- 标题合规：要吸引人，但不能违法、不能违反公众号规则；完整清单见 content-spec.md 第 18 节。
+- 话题标签：每篇打 2 到 3 个话题标签，其中一个用栏目名，其余用这篇的核心词。
+- 每周三「Node.js × AI」写一篇深度研究长文，配可运行的代码；建公开代码仓库前先问用户。
 - 每篇写 3 个候选标题再挑一个；选题先找反差角度；同类号里低粉爆文进选题池（只借角度，不照搬）。
 - 固定栏目：周一「Agent 实战」、周三「Node.js × AI」、周五「一周模型速览」；快讯在 5 种形态间轮换，细节见 content-spec.md。
 - 每篇做一个值得转发的东西，如对比表、上手清单。
