@@ -1,13 +1,13 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有管理员能改。
-version: 0.2.12
+version: 0.2.13
 applies_to: 0.2.0
 updated: 2026-11-02
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.12
+version: 0.2.13
 applies_to: 0.2.0
 updated: 2026-11-02
 -->
@@ -59,6 +59,7 @@ updated: 2026-11-02
 | devcodex（paused） | github devcodex-labs/devcodex | main | /workspace/devcodex |
 | zerotier-gateway | 用户个人 GitHub 账号 zerotier-gateway | main | /workspace/zerotier-gateway |
 | feishu-notify-extension | 用户个人 GitHub 账号 feishu-notify-extension（private） | main | /workspace/feishu-notify-extension |
+| web-notify-bridge | github devcodex-labs/web-notify-bridge（public） | main | /workspace/web-notify-bridge |
 | bot-admin | 用户个人 GitHub 账号 bot-skills | main | /workspace/bot-skills、/workspace/channel-admin |
 | user | 影诺 GitLab user | sit | /workspace/user |
 | resource | 影诺 GitLab resource | sit | /workspace/resource |
@@ -73,6 +74,7 @@ updated: 2026-11-02
 | x-community | 无 | — | /workspace/x-community（规则文件与发送日志） |
 | oss-promotion | 无 | — | /workspace/marketing（沿用原营销助手目录） |
 | daily-news | 无 | — | /workspace/daily-news |
+| wechat-mp | 无 | — | /workspace/.task-lifecycle/公众号运营/ |
 | daily-qa、english-practice | 无 | — | 无固定目录 |
 
 - 影诺仓库没有用户亲自提的需求不动，绑定表只用于定位，不代表可以改。
@@ -117,9 +119,11 @@ updated: 2026-11-02
 | flex-rate-limit-dev | 限流算法 存储后端 Express/Koa 中间件 性能压测 本包发版 | flex-rate-limit | cachehub, vextjs | 下游锁旧版只记录不推动 | active |
 | zerotier-gateway-dev | ZeroTier 网络 Ubuntu HTTP/SOCKS5 代理 Exit Node 中转 PAC/分流规则 限速 站点发布 文档站 | zerotier-gateway | — | 开工走 task-lifecycle | active |
 | feishu-notify-extension-dev | 飞书网页新消息监测 过滤与合并规则 推送接收地址 选项页 MV3 权限 打包 | feishu-notify-extension | feishu-assistant | 飞书工作消息入口；推送由影诺工作助理（飞书助手）接收（接收地址由用户配置） | active |
+| web-notify-bridge-dev | 通用通知插件 web-notify-bridge 无连接器平台 网页新消息 回复 @我 新帖 平台适配器 统一事件格式 去重合并 限频 webhook 推送 适配器自检 | web-notify-bridge | feishu-notify-extension | 只通知不做写操作；用户提需求前不动仓库；新插件稳定后飞书插件再并为一个适配器，在此之前飞书插件不动 | active |
 | task-lifecycle-dev | 流程规则 预检清单 受管任务产物 CAND 候选评估 全局技能库与其他宿主同步 版本 | task-lifecycle | — | 全体项目都走 task-lifecycle（过渡期替代 devcodex，以宿主的全局技能加载） | active |
 | x-community-dev | X 推特 涨粉 粉丝 曝光 回复 提及 主动评论 日常帖 长帖 互动汇总 晒项目帖 误发重复 X 周报 | x-community | oss-promotion | 核心目标是账号涨粉；推广线索交开源推广；晒项目帖自己处理不转；每周复盘自我调整 | active |
 | oss-promotion-dev | 开源推广 推广方案 发版帖 项目介绍帖 推广回复 README 修复建议 星标 下载 来自 X 的访问 推广周报 | oss-promotion | x-community | 只推广用户自己的开源项目，不推影诺；推广帖要用户回「发」才发；每周复盘自我调整 | active |
+| wechat-mp-dev | 微信公众号 公众号 AIPP 订阅号 选题 推文 文章 排版 封面 草稿 群发 阅读量 公众号涨粉 | wechat-mp | — | 每次发布前须用户确认，不擅自群发；X 归 X 社区、开源项目推广归开源推广；需要时可与开源推广、每日资讯互通素材 | active |
 | daily-qa-dev | 日常提问 是什么 怎么弄 帮我查 换算 解释 | daily-qa | — | 只答用户日常提问；资讯类例行任务已移交每日资讯 | active |
 | english-practice-dev | 英文 英语 陪练 口语 纠错 改写 怎么说 单词 语法 | english-practice | — | 只做陪练；用户要求前不建例行任务 | active |
 | daily-news-dev | 资讯 新闻 早报 午报 晚报 开源日报 全组织周报 周边生态月报 发版动态 安全公告 竞品 | daily-news | — | 每天 07:30/12:00/18:30 私信推送；周报不含推广和涨粉数据 | active |
@@ -351,6 +355,22 @@ updated: 2026-11-02
 - 职责范围：feishu-notify-extension（private，不发 npm）；Chrome MV3 飞书新消息通知扩展，只通知不发送；推送到用户配置的接收地址，由影诺工作助理（飞书助手）接收
 - 依赖声明：协作 feishu-assistant
 - 对应路由表行：feishu-notify-extension-dev
+
+### web-notify-bridge
+- 状态：active
+- 显示名：Web-notify-bridge
+- 类别：开源工具
+- 职责范围：github devcodex-labs/web-notify-bridge（public）· main；通用开源浏览器通知扩展：把没有连接器的网页平台上的新消息、回复、@我、新帖推给 bot；通用核心（过滤、去重合并、限频、推送）加平台适配器，统一事件格式；只通知不做写操作；用户自己在本仓开发，用户提需求前不动仓库
+- 依赖声明：协作 feishu-notify-extension
+- 对应路由表行：web-notify-bridge-dev
+
+### wechat-mp
+- 状态：active
+- 显示名：AI研究社运营
+- 类别：对外运营
+- 职责范围：无对应仓库；AIPP 微信公众号（订阅号）内容运营：追热点出选题、写文章、排版与封面、后台存草稿，按用户确认的节奏发布；每次发布前须用户确认，不擅自群发；定期看阅读和涨粉数据复盘
+- 依赖声明：无（需要时可与开源推广、每日资讯互通素材）
+- 对应路由表行：wechat-mp-dev
 
 ### bot-admin
 - 状态：active
