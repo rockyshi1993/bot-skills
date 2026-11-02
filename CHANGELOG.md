@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.14 — 2026-11-02（北京时间）
+
+- role-workflow-runtime 0.2.7：flowkit 发布方式定为打 tag 自动触发 npm 版本发布（workflow 待落地）；打 tag 仍要用户明确同意。
+- 依据：用户 2026-11-02 09:57 在 WorkFlow-runtime 私聊的要求（已核原话）。
+
 ## 0.3.13 — 2026-11-02（北京时间）
 
 - knowledge-runtime 改名 knowkit：role-knowledge-runtime 改名 role-knowkit 0.3.0（仓库 devcodex-labs/knowkit、本地 /workspace/knowkit、npm @devcodex/knowkit、task_type knowkit-dev）；division 0.2.11；role-intent-runtime 0.2.4、role-capability-graph 0.2.4、role-skill-runtime 0.2.5 的引用改为 Knowkit。

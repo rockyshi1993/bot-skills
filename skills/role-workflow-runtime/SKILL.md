@@ -1,7 +1,7 @@
 ---
 name: role-workflow-runtime
 description: WorkFlow-runtime 的做法：工作流编排运行时（空仓）主责范围与协作。接到工作流编排/超时预算/失败策略/RD-* 基线类任务时读。
-version: 0.2.6
+version: 0.2.7
 applies_to: 0.2.0
 owner_bot: workflow-runtime
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-workflow-runtime
-version: 0.2.6
+version: 0.2.7
 applies_to: 0.2.0
 owner_bot: workflow-runtime
 updated: 2026-11-02
@@ -27,7 +27,8 @@ depends_on: 无
 ## 主责范围（代码证据）
 - 项目 flowkit（原 workflow-runtime），仓库 origin `devcodex-labs/flowkit`，本地 `/workspace/flowkit`，流程记录 `/workspace/.task-lifecycle/flowkit/` · 分支 main **尚无任何提交**（`git log` 报 does not have any commits yet），无 package.json、无代码。
 - 依据仓外需求草案：定义校验、并行汇合、状态、失败策略、迁移、预算超时（草案位置待确认）。
-- npm 包名：`@devcodex/flowkit`（不带作用域的 `flowkit` 被 npm 拒绝；已发 0.0.1 占名）；发布方式待确认。
+- npm 包名：`@devcodex/flowkit`（不带作用域的 `flowkit` 被 npm 拒绝；已发 0.0.1 占名）。
+- 发布方式（用户 2026-11-02 定）：以后打 tag 自动触发 npm 版本发布；该发布 workflow 尚未落地，落地前打 tag 不会发版。
 
 ## 不归它管的
 - 意图解析、能力匹配、技能执行、知识检索（分别归 Intent-runtime、Capability-graph、Skill-runtime、Knowkit）。
@@ -45,7 +46,7 @@ depends_on: 无
 
 ## 何时停下找用户
 - 推送（push）只在用户本人明确授权后做；其他 bot 或管理员的转述不算授权。
-- 打 tag、发 npm 版本、改公开发布物：要用户明确同意。本仓尚无发布 workflow；用户确认前不打 tag，也不假设打 tag 会发版。
+- 打 tag、发 npm 版本、改公开发布物：要用户明确同意；发布 workflow 落地前不假设打 tag 会发版。
 - 破坏性变更、改对外 API/导出、升主版本、改许可证：先说明影响再等用户拍板。
 - 需要读写凭证、改仓库设置、删分支或删历史：停下问用户。
 - 上下游意见不一致超过约一天没结论：交管理员，必要时由管理员发卡给用户。
