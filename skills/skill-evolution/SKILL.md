@@ -81,6 +81,7 @@ updated: 2026-11-02
 - 由自我进化用全局技能库的发布工具发布改过的技能。
 - 比对发布版和仓库版的正文（从 `<!-- bot-skills-meta` 起到文件末尾，不比 frontmatter，宿主发布时会改写 frontmatter），逐字一致才算完成；用 `python3 tools/publish.py verify --platform-root <发布目录> <技能…>` 核对，回报附它的输出。
 - 再刷新发布清单；清单记发布版文件的 sha256。
+- 发布没核对完之前，CHANGELOG 对应版本标「待发布」，核对完再去掉。
 
 ## 8. 清记忆
 

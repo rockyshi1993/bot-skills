@@ -1,3 +1,9 @@
+## 0.3.40 — 2026-11-02（北京时间）
+
+- skill-evolution 第 7 节加：发布没核对完之前 CHANGELOG 对应版本标「待发布」，核对完再去掉。
+- 版本：skill-evolution 0.2.1。
+- 依据：质量审查 2026-11-02 全量审查报告 B1（怎么改第 3 步）；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.39 — 2026-11-02（北京时间）
 
 - 发布核对改为只比正文（从 bot-skills-meta 起到末尾，不比 frontmatter）：skill-evolution 第 7 节、role-self-evolution、role-bot-admin 同步；tools/publish.py 新增 verify 子命令，tests/test_publish_verify.py 覆盖。
