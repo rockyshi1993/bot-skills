@@ -1,3 +1,9 @@
+## 0.3.39 — 2026-11-02（北京时间）
+
+- 发布核对改为只比正文（从 bot-skills-meta 起到末尾，不比 frontmatter）：skill-evolution 第 7 节、role-self-evolution、role-bot-admin 同步；tools/publish.py 新增 verify 子命令，tests/test_publish_verify.py 覆盖。
+- 版本：role-bot-admin 0.2.1、role-self-evolution 0.1.1、skill-evolution 0.2.1。
+- 依据：质量审查 2026-11-02 全量审查报告 I1；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.38 — 2026-11-02（北京时间）
 
 - role-task-lifecycle 0.2.6：发版交接由「给管理员登记」改为交管理员通报并收回执，与 role-bot-admin「发版和流程通报」一致。

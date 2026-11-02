@@ -1,13 +1,13 @@
 ---
 name: skill-evolution
 description: 用户定下或纠正一条规则、或纠正 bot 的做法时读：怎么判断、交给谁、写到哪、怎么发布和回报。
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 updated: 2026-11-02
 ---
 <!-- bot-skills-meta
 name: skill-evolution
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 updated: 2026-11-02
 -->
@@ -79,7 +79,8 @@ updated: 2026-11-02
 - 当天提交。作者名只按 `conventions` 的「Git 作者名」和私有 `facts/user.md` 取，邮箱沿用仓库已有配置；不按宿主约定。
 - 推送到远端主分支。
 - 由自我进化用全局技能库的发布工具发布改过的技能。
-- 比对发布版和仓库版，逐字一致才算完成；再刷新发布清单。
+- 比对发布版和仓库版的正文（从 `<!-- bot-skills-meta` 起到文件末尾，不比 frontmatter，宿主发布时会改写 frontmatter），逐字一致才算完成；用 `python3 tools/publish.py verify --platform-root <发布目录> <技能…>` 核对，回报附它的输出。
+- 再刷新发布清单；清单记发布版文件的 sha256。
 
 ## 8. 清记忆
 

@@ -46,6 +46,24 @@ def manifest(platform_root, slugs):
             files[f"{s}/SKILL.md"] = hashlib.sha256(f.read()).hexdigest()
     return {"files": files}
 
+def body(text):
+    """正文：从 `<!-- bot-skills-meta` 起到末尾；宿主发布会改写 frontmatter，所以不比它（I1）。"""
+    i = text.find("<!-- bot-skills-meta")
+    return text[i:] if i >= 0 else text
+
+def verify(repo_skills, platform_root, slugs):
+    """比对仓库版与发布版正文，返回不一致或缺失的技能列表。"""
+    bad = []
+    for s in slugs:
+        rp = os.path.join(repo_skills, s, "SKILL.md"); pp = os.path.join(platform_root, s, "SKILL.md")
+        if not os.path.exists(pp):
+            bad.append({"skill": s, "why": "未发布"}); continue
+        with open(rp, encoding="utf-8") as f: a = body(f.read())
+        with open(pp, encoding="utf-8") as f: b = body(f.read())
+        if a != b:
+            bad.append({"skill": s, "why": "正文不一致"})
+    return bad
+
 def next_tag(existing, date):
     """approved-YYYYMMDD-NN：同日递增两位序号。"""
     pre = f"approved-{date}-"
@@ -69,11 +87,15 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest="cmd", required=True)
     m = sub.add_parser("manifest"); m.add_argument("--platform-root", required=True); m.add_argument("slugs", nargs="+")
+    v = sub.add_parser("verify"); v.add_argument("--platform-root", required=True); v.add_argument("--skills", default="skills"); v.add_argument("slugs", nargs="+")
     c = sub.add_parser("check-msg"); c.add_argument("file")
     p = sub.add_parser("plan"); p.add_argument("--old-tag"); p.add_argument("--new-tag", required=True); p.add_argument("slugs", nargs="+")
     a = ap.parse_args()
     if a.cmd == "manifest":
         print(json.dumps(manifest(a.platform_root, a.slugs), indent=1))
+    elif a.cmd == "verify":
+        bad = verify(a.skills, a.platform_root, a.slugs)
+        print(json.dumps(bad, ensure_ascii=False, indent=1) if bad else f"MATCH {len(a.slugs)}"); sys.exit(1 if bad else 0)
     elif a.cmd == "check-msg":
         miss = check_message(open(a.file, encoding="utf-8").read()); print(miss or "ok"); sys.exit(1 if miss else 0)
     else:

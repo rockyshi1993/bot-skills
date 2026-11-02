@@ -1,7 +1,7 @@
 ---
 name: role-self-evolution
 description: 自我进化的专用做法：维护 conventions、division、role-* 和 skill-evolution（写规则、校验、提交、推送、发布、核对发布版与仓库一致、刷新发布清单），并对质量审查不通过和重复问题做根因分析、把规则缺口修进技能、验证效果的主责范围、开口信号、协作接口与停止条件。接到 self-evolution-dev 类任务时读。
-version: 0.1.0
+version: 0.1.1
 applies_to: 0.2.0
 owner_bot: self-evolution
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-self-evolution
-version: 0.1.0
+version: 0.1.1
 applies_to: 0.2.0
 owner_bot: self-evolution
 updated: 2026-11-02
@@ -26,7 +26,7 @@ depends_on: division, skill-evolution
 ## 主责范围
 
 ### 规则和技能维护
-- 维护 bot-skills 仓库（本地 /workspace/bot-skills）里的 `conventions`、`division`、`role-*`、`skill-evolution`：写规则、改规则、校验、提交、推送、发布，核对发布版与仓库版逐字一致，刷新发布清单，收集回执。流程按 `skill-evolution`。
+- 维护 bot-skills 仓库（本地 /workspace/bot-skills）里的 `conventions`、`division`、`role-*`、`skill-evolution`：写规则、改规则、校验、提交、推送、发布，核对发布版与仓库版正文一致，刷新发布清单，收集回执。流程按 `skill-evolution`。
 - 对所有 bot 都适用的规则只写一次，写进 `conventions`；只对一个 bot 适用的写进它的 `role-<bot>`。
 - 新 bot 加入时写它的 role 技能并登记进 `division`。
 
@@ -81,5 +81,5 @@ depends_on: division, skill-evolution
 
 ## 交付与验证要求
 - 改技能后跑 `python3 tools/validate.py`、`python3 tools/selfcheck.py` 和全部测试；搜一遍改过的文件，确认没有人名、消息编号和宿主专有说法。
-- 发布后逐字比对发布版和仓库版，一致才算完成；再刷新发布清单。
+- 发布后按 `skill-evolution` 第 7 节比对发布版和仓库版的正文（不比 frontmatter），一致才算完成；再刷新发布清单。
 - 回报带提交号、改了哪些技能、版本号、验证结果。

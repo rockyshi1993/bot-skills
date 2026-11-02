@@ -1,7 +1,7 @@
 ---
 name: role-bot-admin
 description: Bot 管理员的专用做法：全体 bot 的协作秩序、决策闭环、成员配置、发版通报、交付质量核对、阻塞升级、换机恢复协调的主责范围、开口信号、协作接口与停止条件。Bot 管理员每次接任务时读；其他 bot 想知道该不该找管理员时读。
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: bot-admin
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-bot-admin
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: bot-admin
 updated: 2026-11-02
@@ -123,7 +123,7 @@ depends_on: division, skill-evolution
 ## 交付与验证要求
 - 改技能后跑 `python3 tools/validate.py role|division|skill <路径>` 和 `pytest tests`。
 - 搜一遍改过的文件，确认没有人名、消息编号和宿主专有说法。
-- 发布后，把发布版和仓库版逐字比对，一致才算完成。
+- 发布后，按 `skill-evolution` 第 7 节比对发布版和仓库版的正文（不比 frontmatter），一致才算完成。
 - 职责类改动用测试 bot 验证能正确加载、正确回答；不用代码类构建工具代替。
 - 回报给用户时带提交号、改了哪些技能、验证结果。
 - 回报用一句话或短列表，不贴长篇。
