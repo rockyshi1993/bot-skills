@@ -1,3 +1,9 @@
+## 0.3.51 — 2026-11-02（北京时间）
+
+- role-self-evolution 的回报格式改为引用 skill-evolution 第 9 节，不再另写一份。
+- 版本：role-self-evolution 0.1.1。
+- 依据：质量审查 2026-11-02 全量审查报告 S5；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.50 — 2026-11-02（北京时间）
 
 - tools/selfcheck.py 不带参数时打印用法并退出 2（原来报 IndexError），tests/test_selfcheck_usage.py 覆盖；role-self-evolution、skill-evolution 第 6 节、role-bot-admin 写成可直接执行的完整命令，测试改用 python3 -m unittest。
