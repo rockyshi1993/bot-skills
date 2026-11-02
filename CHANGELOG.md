@@ -1,4 +1,4 @@
-## 0.3.63 — 2026-11-02（北京时间）（待发布）
+## 0.3.63 — 2026-11-02（北京时间）
 
 - 补齐协作双向互提的 3 处缺口：role-smart-listing 写明与 Chat 的关系（目前无代码依赖，仅单向记录，附代码证据）；role-vextjs 写明与 Docs 的关系（规范站 `vextjs/` 目录由 Docs 主责，协作约定待确认）。
 - selfcheck：collab_gaps 非空时 status=warn、ok=false，退出码仍为 0；路由、技能、描述不一致时 status=fail、退出码 1。加对应测试。
