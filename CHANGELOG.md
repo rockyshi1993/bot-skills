@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.15 — 2026-11-02（北京时间）
+
+- role-knowkit 0.3.1：流程记录目录改为 /workspace/.task-lifecycle/knowkit（Knowkit 已迁移，旧目录不存在）。
+
 ## 0.3.14 — 2026-11-02（北京时间）
 
 - role-workflow-runtime 0.2.7：flowkit 发布方式定为打 tag 自动触发 npm 版本发布（workflow 待落地）；打 tag 仍要用户明确同意。

@@ -1,7 +1,7 @@
 ---
 name: role-knowkit
 description: Knowkit 的做法：知识检索运行时（仅文档包）主责范围与协作。接到 RAG/Embedding/索引代际/知识 ACL/混合检索类任务时读。
-version: 0.3.0
+version: 0.3.1
 applies_to: 0.2.0
 owner_bot: knowkit
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-knowkit
-version: 0.3.0
+version: 0.3.1
 applies_to: 0.2.0
 owner_bot: knowkit
 updated: 2026-11-02
@@ -26,7 +26,7 @@ depends_on: 无
 - 项目 knowkit（原 knowledge-runtime），仓库 `devcodex-labs/knowkit` · main，本地 `/workspace/knowkit`；npm 包 `@devcodex/knowkit`（旧包 `@devcodex/knowledge-runtime` 已整包撤下）；仓库只有 `README.md`、`LICENSE`（AGPL-3.0-or-later）、`package.json`；README 写明尚无运行时实现。
 - 规划：向量/关键词/全文/知识图谱混合检索、GraphRAG（README）；V1 规格在仓外：/workspace/scratch/knowledge-runtime-review/Knowledge-Runtime需求规格V1.md（尚未入仓）。
 - 发版：仓库内无 workflow，发布方式待确认。
-- 状态与规则文件位置：/workspace/.task-lifecycle/knowledge-runtime/状态与待拍板.md（目录暂未随改名迁移，迁移后以新路径为准）。
+- 状态与规则文件位置：/workspace/.task-lifecycle/knowkit/状态与待拍板.md。
 
 ## 不归它管的
 - MongoDB 数据层与 GridFS 本体（归 MonSQLize）；意图、编排、技能执行。
