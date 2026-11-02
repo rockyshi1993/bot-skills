@@ -1,3 +1,8 @@
+## 0.3.19 — 2026-11-02（北京时间）
+
+- role-oss-promotion 0.2.0：推广渠道扩到 X、dev.to 和推广方案列出的开发者社区（Reddit、Hacker News、awesome 清单、MongoDB 论坛等）；各渠道账号资料补全归本 bot，改前用户确认原文；洛杉矶时间例外扩到海外开发者社区；周复盘加 dev.to API 文章数据和 GitHub traffic 来自 dev.to、reddit.com、news.ycombinator.com 的访问；注册新账号、提交申诉前先找用户确认。division 0.2.14：开源推广路由行触发词、责任描述、X 与推广分工同步。
+- 依据：用户 2026-11-02 在开源推广私聊 t81u「关于开源项目你选一个最合适的吧，你觉得应该写那个，devcodex 先排除」、t82u「发」（dev.to 文章）；t86u 对洛杉矶时间排期回「采纳建议」；t85u「我觉得我需要你列出社区给我」；t95u「其他社区能否用谷歌账号登入，是否有注册你验证下，然后可以的话去晚上资料」；t96u「发，Reddit 被封了你能否申诉回来」；t97u 对申诉原文回「发」；卡片 t97s477 回答「GitHub 和 MongoDB 论坛都按你列的补」；t98u「你当前 职责更新没有」（均已核原话）。
+
 ## 0.3.18 — 2026-11-02（北京时间）
 
 - 新增 role-web-notify-bridge 0.1.0（Web-notify-bridge：devcodex-labs/web-notify-bridge 通用网页通知扩展，通用核心加平台适配器、统一事件格式、只通知不写、用户提需求前不动仓库）与 role-wechat-mp 0.1.0（AI研究社运营：AIPP 微信公众号内容运营，发布前须用户确认）；division 0.2.13 加两条路由行、两条责任描述、宿主绑定表两行。

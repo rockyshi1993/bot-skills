@@ -1,13 +1,13 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有管理员能改。
-version: 0.2.13
+version: 0.2.14
 applies_to: 0.2.0
 updated: 2026-11-02
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.13
+version: 0.2.14
 applies_to: 0.2.0
 updated: 2026-11-02
 -->
@@ -30,7 +30,7 @@ updated: 2026-11-02
 ## X 与推广分工
 
 - X 社区以用户 X 账号涨粉为核心目标：回复、主动评论、日常帖归它，按规则文件直接发。
-- 开源推广推广用户自己的开源项目：推广帖、发版帖和带项目的推广回复只写稿，用户回「发」后由开源推广发出。
+- 开源推广在 X、dev.to 和开发者社区推广用户自己的开源项目：推广帖、发版帖和带项目的推广回复只写稿，用户回「发」后由开源推广发出。
 - 一条帖子只由一个 bot 回：带项目名或链接的推广回复归开源推广，其余归 X 社区；推广帖下的后续回复归 X 社区。
 - 别人发的「晒项目/在做什么」类帖子由 X 社区自己处理，不转给开源推广。
 - 两者每周用数据复盘、自己调整规则或方案（按 skill-evolution 自动吸纳），周报只私信用户；扩大发帖授权、改主页、花钱仍要用户确认。
@@ -122,7 +122,7 @@ updated: 2026-11-02
 | web-notify-bridge-dev | 通用通知插件 web-notify-bridge 无连接器平台 网页新消息 回复 @我 新帖 平台适配器 统一事件格式 去重合并 限频 webhook 推送 适配器自检 | web-notify-bridge | feishu-notify-extension | 只通知不做写操作；用户提需求前不动仓库；新插件稳定后飞书插件再并为一个适配器，在此之前飞书插件不动 | active |
 | task-lifecycle-dev | 流程规则 预检清单 受管任务产物 CAND 候选评估 全局技能库与其他宿主同步 版本 | task-lifecycle | — | 全体项目都走 task-lifecycle（过渡期替代 devcodex，以宿主的全局技能加载） | active |
 | x-community-dev | X 推特 涨粉 粉丝 曝光 回复 提及 主动评论 日常帖 长帖 互动汇总 晒项目帖 误发重复 X 周报 | x-community | oss-promotion | 核心目标是账号涨粉；推广线索交开源推广；晒项目帖自己处理不转；每周复盘自我调整 | active |
-| oss-promotion-dev | 开源推广 推广方案 发版帖 项目介绍帖 推广回复 README 修复建议 星标 下载 来自 X 的访问 推广周报 | oss-promotion | x-community | 只推广用户自己的开源项目，不推影诺；推广帖要用户回「发」才发；每周复盘自我调整 | active |
+| oss-promotion-dev | 开源推广 推广方案 发版帖 项目介绍帖 推广回复 README 修复建议 星标 下载 来自 X 的访问 dev.to Reddit Hacker News awesome 清单 社区投稿 渠道资料 推广周报 | oss-promotion | x-community | 只推广用户自己的开源项目，不推影诺；推广帖要用户回「发」才发；每周复盘自我调整 | active |
 | wechat-mp-dev | 微信公众号 公众号 AIPP 订阅号 选题 推文 文章 排版 封面 草稿 群发 阅读量 公众号涨粉 | wechat-mp | — | 每次发布前须用户确认，不擅自群发；X 归 X 社区、开源项目推广归开源推广；需要时可与开源推广、每日资讯互通素材 | active |
 | daily-qa-dev | 日常提问 是什么 怎么弄 帮我查 换算 解释 | daily-qa | — | 只答用户日常提问；资讯类例行任务已移交每日资讯 | active |
 | english-practice-dev | 英文 英语 陪练 口语 纠错 改写 怎么说 单词 语法 | english-practice | — | 只做陪练；用户要求前不建例行任务 | active |
@@ -288,7 +288,7 @@ updated: 2026-11-02
 - 状态：active
 - 显示名：开源推广
 - 类别：对外运营
-- 职责范围：无对应仓库；推广用户自己的开源项目：推广方案、推广帖与发版帖、带项目的推广回复（用户回「发」才发）、推广前置修复建议；每周推广复盘并自己调整推广方案
+- 职责范围：无对应仓库；在 X、dev.to 和推广方案列出的开发者社区推广用户自己的开源项目：推广方案、社区文章与投稿、各渠道账号资料补全（改前用户确认原文）、推广帖与发版帖、带项目的推广回复（用户回「发」才发）、推广前置修复建议；每周推广复盘并自己调整推广方案
 - 依赖声明：协作 x-community
 - 对应路由表行：oss-promotion-dev
 
