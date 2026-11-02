@@ -1,3 +1,9 @@
+## 0.3.56 — 2026-11-02（北京时间）
+
+- 39 个 role 技能「先读 conventions」只留一句指针，删掉「最常漏的四条」提要，规则只在 conventions 一处。
+- 版本：role-api-connectors 0.2.6、role-bot-admin 0.2.1、role-cachehub 0.2.5、role-capability-graph 0.2.7、role-chat 0.2.6、role-daily-news 0.1.5、role-daily-qa 0.1.2、role-devcodex 0.2.6、role-docs 0.2.6、role-english-practice 0.1.2、role-extraction-runtime 0.2.5、role-feishu-assistant 0.3.6、role-feishu-notify-extension 0.2.6、role-flex-rate-limit 0.2.5、role-flowkit 0.3.2、role-intent-runtime 0.2.7、role-knowkit 0.3.4、role-monsqlize 0.2.6、role-oss-promotion 0.2.3、role-payment 0.2.6、role-permission-core 0.2.5、role-push 0.2.6、role-resource 0.2.7、role-response-cache-kit 0.2.5、role-reviewer 0.2.1、role-route-core 0.2.5、role-schema-dsl 0.2.5、role-search 0.2.6、role-self-evolution 0.1.1、role-skill-runtime 0.2.8、role-smart-listing 0.2.6、role-task-lifecycle 0.2.6、role-user 0.2.6、role-vextjs 0.2.6、role-video-maker 0.2.3、role-web-notify-bridge 0.1.2、role-wechat-mp 0.2.14、role-x-community 0.1.6、role-zerotier-gateway 0.2.5。
+- 依据：质量审查 2026-11-02 全量审查报告 S1；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.55 — 2026-11-02（北京时间）
 
 - 自我进化周报定为每周五 17:00、质量审查每周回看定为每周五 17:30（北京时间），避开周一上午的每日资讯周报和公众号周复盘（skill-evolution、role-self-evolution、role-reviewer）。

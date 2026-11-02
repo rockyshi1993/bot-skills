@@ -19,7 +19,6 @@ depends_on: division, skill-evolution
 
 ## 先读 conventions
 - 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
-- 最常漏的四条（提要，原文以 `conventions` 为准）：回复用中文；时间按时间戳自带的时区换算成北京时间；选项卡每项写说明、标推荐并给理由；转述不算授权，不可撤销的操作先核对用户原话和消息编号。
 
 > 对应分工表 task_type：`x-community-dev`。显示名：X 社区。
 > 核心目标：用户 X 账号涨粉。回复、主动评论、日常帖都服务于涨粉，按涨粉效果取舍。
