@@ -1,3 +1,9 @@
+## 0.3.42 — 2026-11-02（北京时间）
+
+- 送审与改动分级只写在 skill-evolution 6.5 一张判定表（小改快审后自己发布；大改全审后交用户拍板，拿不准按大改；用户本人亲口定的规则直接写入发布并同时送快审）；role-self-evolution 的分级、送审节点和停下找用户改为引用 6.5。
+- 版本：role-self-evolution 0.1.1、skill-evolution 0.2.1。
+- 依据：质量审查 2026-11-02 全量审查报告 B4；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.41 — 2026-11-02（北京时间）
 
 - role-feishu-assistant「工作数据（私有）」只留路径：同事名单、用户飞书显示名、名单、多维表格与 messenger 链接、节假日移到 /workspace/task-assistant/feishu-rules.md §25，挂着的决定移到 /workspace/task-assistant/state.md，这些文件只有影诺工作助理读。skill-evolution 第 3、5、6 节和 division「规则吸纳」改为：私有数据放该 bot 自己的 box 文件、技能只写路径；技能正文不写人名、消息编号、原话和来历；消息编号只允许出现在 CHANGELOG 依据行。
