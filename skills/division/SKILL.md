@@ -1,15 +1,15 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有管理员能改。
-version: 0.2.9
+version: 0.2.10
 applies_to: 0.2.0
-updated: 2026-11-01
+updated: 2026-11-02
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.9
+version: 0.2.10
 applies_to: 0.2.0
-updated: 2026-11-01
+updated: 2026-11-02
 -->
 # 共享分工
 
@@ -43,7 +43,7 @@ updated: 2026-11-01
 |---|---|---|---|
 | intent-runtime | github devcodex-labs/intent-runtime | main | /workspace/intent-runtime |
 | capability-graph | github devcodex-labs/capability-graph | main | /workspace/capability-graph |
-| workflow-runtime | github devcodex-labs/workflow-runtime | main | /workspace/workflow-runtime |
+| flowkit（原 workflow-runtime） | github devcodex-labs/flowkit | main | /workspace/flowkit |
 | skill-runtime | github devcodex-labs/skill-runtime | main | /workspace/skill-runtime |
 | knowledge-runtime | github devcodex-labs/knowledge-runtime | main | /workspace/knowledge-runtime |
 | vextjs | github devcodex-labs/vextjs | main | /workspace/vextjs |
@@ -148,7 +148,7 @@ updated: 2026-11-01
 - 状态：active
 - 显示名：WorkFlow-runtime
 - 类别：Agent 运行时
-- 职责范围：workflow-runtime · 空仓；尚无代码；依据需求草案（定义校验、并行汇合、状态、失败策略、迁移、预算超时）
+- 职责范围：flowkit（原 workflow-runtime，仓库 devcodex-labs/flowkit，本地 /workspace/flowkit，流程记录 /workspace/.task-lifecycle/flowkit）· 空仓；尚无代码；依据需求草案（定义校验、并行汇合、状态、失败策略、迁移、预算超时）
 - 依赖声明：无
 - 对应路由表行：workflow-runtime-dev
 

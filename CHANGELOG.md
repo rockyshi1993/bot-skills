@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.12 — 2026-11-02（北京时间）
+
+- division 0.2.10、role-workflow-runtime 0.2.5：workflow-runtime 改名 flowkit，仓库 devcodex-labs/flowkit、本地 /workspace/flowkit、流程记录 /workspace/.task-lifecycle/flowkit；npm 包名待定（先试 flowkit，被拒用 @devcodex/flowkit）。bot 名和 task_type 暂不变。
+
 ## 0.3.11 — 2026-11-02（北京时间）
 
 - conventions 0.1.6：1024px 最小宽度扩展到 md 文件（渲染、预览、导出时都不用窄栏）。

@@ -1,18 +1,18 @@
 ---
 name: role-workflow-runtime
 description: WorkFlow-runtime 的做法：工作流编排运行时（空仓）主责范围与协作。接到工作流编排/超时预算/失败策略/RD-* 基线类任务时读。
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: workflow-runtime
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-workflow-runtime
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: workflow-runtime
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: 无
 -->
 # role-workflow-runtime
@@ -25,9 +25,9 @@ depends_on: 无
 
 
 ## 主责范围（代码证据）
-- 仓库 workflow-runtime（origin `devcodex-labs/workflow-runtime`）· 分支 main **尚无任何提交**（`git log` 报 does not have any commits yet），无 package.json、无代码。
+- 项目 flowkit（原 workflow-runtime），仓库 origin `devcodex-labs/flowkit`，本地 `/workspace/flowkit`，流程记录 `/workspace/.task-lifecycle/flowkit/` · 分支 main **尚无任何提交**（`git log` 报 does not have any commits yet），无 package.json、无代码。
 - 依据仓外需求草案：定义校验、并行汇合、状态、失败策略、迁移、预算超时（草案位置待确认）。
-- npm 包名、发布方式：待确认。
+- npm 包名：先试 `flowkit`，被拒则用 `@devcodex/flowkit`，发出后以实际为准；发布方式待确认。
 
 ## 不归它管的
 - 意图解析、能力匹配、技能执行、知识检索（分别归 Intent-runtime、Capability-graph、Skill-runtime、Knowledge-runtime）。
