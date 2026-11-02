@@ -31,8 +31,35 @@ def check(division_path, roles_dir, outcome_rows):
         for t in own:
             if t not in v["text"]:
                 report["desc_mismatch"].append({"bot": b, "task_type": t})
+    # ④ collaborators 双向互提（I7）：primary 与每个协作者的 role 正文须互相提到对方显示名；只列出，不影响 ok
+    report["collab_gaps"] = collab_gaps(rows, bots, roles_dir)
     report["ok"] = not any(report[k] for k in ("routing", "role_mismatch", "desc_mismatch"))
     return report
+
+def _display(v):
+    for line in v["text"].splitlines():
+        if "显示名：" in line:
+            return line.split("显示名：", 1)[1].strip()
+    return None
+
+def _body(roles_dir, b):
+    p = os.path.join(roles_dir, f"role-{b}", "SKILL.md")
+    return open(p, encoding="utf-8").read() if os.path.exists(p) else None
+
+def collab_gaps(rows, bots, roles_dir):
+    gaps = []
+    for r in rows:
+        if r["status"] != "active":
+            continue
+        p = r["primary"]
+        for c in r.get("collaborators") or []:
+            if c not in bots or p not in bots:
+                continue
+            for a, b in ((p, c), (c, p)):
+                body, name = _body(roles_dir, a), _display(bots[b])
+                if body is not None and name and name not in body:
+                    gaps.append({"task_type": r["task_type"], "role": f"role-{a}", "missing": name})
+    return gaps
 
 if __name__ == "__main__":
     d, roles, outcome = sys.argv[1], sys.argv[2], sys.argv[3:]

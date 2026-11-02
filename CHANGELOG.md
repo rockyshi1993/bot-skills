@@ -1,3 +1,9 @@
+## 0.3.49 — 2026-11-02（北京时间）
+
+- 补齐 7 对只写一边的协作：role-x-community、role-oss-promotion、role-wechat-mp 加视频制作，role-feishu-notify-extension 加 Web-notify-bridge，role-task-lifecycle 加质量审查和自我进化，role-bot-admin 加质量审查；tools/selfcheck.py 新增 collab_gaps（collaborators 双向互提，只列出不影响 ok），tests/test_selfcheck_collab.py 覆盖。
+- 版本：role-bot-admin 0.2.1、role-feishu-notify-extension 0.2.6、role-oss-promotion 0.2.3、role-task-lifecycle 0.2.6、role-wechat-mp 0.2.14、role-x-community 0.1.6。
+- 依据：质量审查 2026-11-02 全量审查报告 I7；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.48 — 2026-11-02（北京时间）
 
 - 28 个仓库 bot 的 role 技能加「送审节点」：接口契约或对外导出冻结前、含破坏性变更的发版前送质量审查全审，其余照 task-lifecycle 独立复审，时限见 skill-evolution 6.5。task-lifecycle 侧登记质量审查为可选复审方需 Task-lifecycle 处理，未改。

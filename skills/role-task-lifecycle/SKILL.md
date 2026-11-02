@@ -41,6 +41,8 @@ depends_on: 无
 - 规则变更或发版：交版本号/提交号、CHANGELOG 给管理员，由管理员私信全部 bot 通报版本号和要点并收齐「已加载 <版本号>」回执；全局技能库和其他宿主的同步由 Task-lifecycle 在用户本人明确同意后自己做。
 - 定位：DevCodex 重构中、暂不承担职责；task-lifecycle 是过渡期替代 devcodex 的流程，所有项目都要走。以宿主全局技能库的 task-lifecycle 技能加载，各 bot 会话自动读到；仓库 README 里的插件安装方式是其他宿主的分发渠道。
 - 规则文件仍写明不得自动创建 DevCodex PR、改 DevCodex 源码需另开授权（`skills/task-lifecycle/references/rule-evolution.md`），照此执行。
+- 质量审查：可被选为 task-lifecycle 的复审方，审查意见交回主责 bot；要在 task-lifecycle 里登记它，按发版规则先问用户。
+- 自我进化：维护 bot-skills（conventions、division、role-*、skill-evolution）；它转来的流程类规则由本 bot 评估是否写进 task-lifecycle，本 bot 收到的非流程类规则转给它。
 - CAND 候选升格需用户逐条批准；不升版、不打 tag，除非用户明确同意。
 
 ## 送审节点
