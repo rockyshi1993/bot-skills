@@ -1,3 +1,9 @@
+## 0.3.60 — 2026-11-02（北京时间）
+
+- division「X 与推广分工」只留一句归属，细则只在 role-x-community 和 role-oss-promotion。
+- 版本：division 0.2.20。
+- 依据：质量审查 2026-11-02 全量审查报告 S13；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.59 — 2026-11-02（北京时间）
 
 - role-api-connectors 加「改 docs 仓库时直接在 sit 分支上修改」（原只写在 profile）；profile 里的这句由 Bot 管理员去掉，未改。
