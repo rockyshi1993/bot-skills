@@ -3,7 +3,7 @@
 - 补齐协作双向互提的 3 处缺口：role-smart-listing 写明与 Chat 的关系（目前无代码依赖，仅单向记录，附代码证据）；role-vextjs 写明与 Docs 的关系（规范站 `vextjs/` 目录由 Docs 主责，协作约定待确认）。
 - selfcheck：collab_gaps 非空时 status=warn、ok=false，退出码仍为 0；路由、技能、描述不一致时 status=fail、退出码 1。加对应测试。
 - 版本：role-smart-listing 0.2.7、role-vextjs 0.2.7。
-- 依据：质量审查 2026-11-02 全量复审建议③；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量复审建议③。不在 t7s2（只覆盖全量审查报告那一批）的授权范围内，先发后审属越界，已报用户。
 
 ## 0.3.62 — 2026-11-02（北京时间）（待发布）
 
@@ -15,121 +15,121 @@
 
 - skill-evolution 6.5 写明「auto 模式」授权的档位：只免去发布前等审查和拍板，不算「用户本人亲口定的规则」；按改动档位事后补审，不通过的项修好或回滚。
 - 版本：skill-evolution 0.2.2。
-- 依据：质量审查 2026-11-02 全量复审建议②；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量复审建议②。不在 t7s2 授权范围内；尚未发布，按大改送审。
 
 ## 0.3.60 — 2026-11-02（北京时间）
 
 - division「X 与推广分工」只留一句归属，细则只在 role-x-community 和 role-oss-promotion。
 - 版本：division 0.2.20。
-- 依据：质量审查 2026-11-02 全量审查报告 S13；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 S13；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.59 — 2026-11-02（北京时间）
 
 - role-api-connectors 加「改 docs 仓库时直接在 sit 分支上修改」（原只写在 profile）；profile 里的这句由 Bot 管理员去掉，未改。
 - 版本：role-api-connectors 0.2.6。
-- 依据：质量审查 2026-11-02 全量审查报告 S8；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 S8；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.58 — 2026-11-02（北京时间）
 
 - role-knowkit 的 V1 规格路径改为 box 上实际位置 /workspace/.task-lifecycle/knowkit/需求审查/Knowledge-Runtime需求规格V1.md。
 - 版本：role-knowkit 0.3.4。
-- 依据：质量审查 2026-11-02 全量审查报告 S3；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 S3；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.57 — 2026-11-02（北京时间）
 
 - division 路由行 task_type `bot-admin` 改为 `bot-admin-dev`（责任描述同步，role-bot-admin 写明 task_type），宿主绑定表下加「临时测试 bot 不入宿主绑定表和路由表」。删除「职责测试」bot 要用户确认，未做。
 - 版本：division 0.2.20、role-bot-admin 0.2.1。
-- 依据：质量审查 2026-11-02 全量审查报告 S2；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 S2；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.56 — 2026-11-02（北京时间）
 
 - 39 个 role 技能「先读 conventions」只留一句指针，删掉「最常漏的四条」提要，规则只在 conventions 一处。
 - 版本：role-api-connectors 0.2.6、role-bot-admin 0.2.1、role-cachehub 0.2.5、role-capability-graph 0.2.7、role-chat 0.2.6、role-daily-news 0.1.5、role-daily-qa 0.1.2、role-devcodex 0.2.6、role-docs 0.2.6、role-english-practice 0.1.2、role-extraction-runtime 0.2.5、role-feishu-assistant 0.3.6、role-feishu-notify-extension 0.2.6、role-flex-rate-limit 0.2.5、role-flowkit 0.3.2、role-intent-runtime 0.2.7、role-knowkit 0.3.4、role-monsqlize 0.2.6、role-oss-promotion 0.2.3、role-payment 0.2.6、role-permission-core 0.2.5、role-push 0.2.6、role-resource 0.2.7、role-response-cache-kit 0.2.5、role-reviewer 0.2.1、role-route-core 0.2.5、role-schema-dsl 0.2.5、role-search 0.2.6、role-self-evolution 0.1.1、role-skill-runtime 0.2.8、role-smart-listing 0.2.6、role-task-lifecycle 0.2.6、role-user 0.2.6、role-vextjs 0.2.6、role-video-maker 0.2.3、role-web-notify-bridge 0.1.2、role-wechat-mp 0.2.14、role-x-community 0.1.6、role-zerotier-gateway 0.2.5。
-- 依据：质量审查 2026-11-02 全量审查报告 S1；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 S1；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.55 — 2026-11-02（北京时间）
 
 - 自我进化周报定为每周五 17:00、质量审查每周回看定为每周五 17:30（北京时间），避开周一上午的每日资讯周报和公众号周复盘（skill-evolution、role-self-evolution、role-reviewer）。
 - 版本：role-reviewer 0.2.1、role-self-evolution 0.1.1、skill-evolution 0.2.1。
-- 依据：质量审查 2026-11-02 全量审查报告 S6；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 S6；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.54 — 2026-11-02（北京时间）
 
 - skill-evolution 第 13 节写明「同类问题三次以上」由质量审查在 /workspace/reviewer/reviews/ 按「bot × 问题类型」维护计数索引，转交时附出现位置。
 - 版本：skill-evolution 0.2.1。
-- 依据：质量审查 2026-11-02 全量审查报告 S11；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 S11；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.53 — 2026-11-02（北京时间）
 
 - skill-evolution 第 13 节和 role-self-evolution 写明「一次一改」的单位：一个规则点算一改，可以跨多个文件；不同规则点分开提交。
 - 版本：role-self-evolution 0.1.1、skill-evolution 0.2.1。
-- 依据：质量审查 2026-11-02 全量审查报告 S10；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 S10；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.52 — 2026-11-02（北京时间）
 
 - role-x-community、role-oss-promotion「送审节点」加：每周复盘后对规则文件或方案文件的调整，写入前送快审。
 - 版本：role-oss-promotion 0.2.3、role-x-community 0.1.6。
-- 依据：质量审查 2026-11-02 全量审查报告 S7；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 S7；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.51 — 2026-11-02（北京时间）
 
 - role-self-evolution 的回报格式改为引用 skill-evolution 第 9 节，不再另写一份。
 - 版本：role-self-evolution 0.1.1。
-- 依据：质量审查 2026-11-02 全量审查报告 S5；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 S5；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.50 — 2026-11-02（北京时间）
 
 - tools/selfcheck.py 不带参数时打印用法并退出 2（原来报 IndexError），tests/test_selfcheck_usage.py 覆盖；role-self-evolution、skill-evolution 第 6 节、role-bot-admin 写成可直接执行的完整命令，测试改用 python3 -m unittest。
 - 版本：role-bot-admin 0.2.1、role-self-evolution 0.1.1、skill-evolution 0.2.1。
-- 依据：质量审查 2026-11-02 全量审查报告 S4；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 S4；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.49 — 2026-11-02（北京时间）
 
 - 补齐 7 对只写一边的协作：role-x-community、role-oss-promotion、role-wechat-mp 加视频制作，role-feishu-notify-extension 加 Web-notify-bridge，role-task-lifecycle 加质量审查和自我进化，role-bot-admin 加质量审查；tools/selfcheck.py 新增 collab_gaps（collaborators 双向互提，只列出不影响 ok），tests/test_selfcheck_collab.py 覆盖。
 - 版本：role-bot-admin 0.2.1、role-feishu-notify-extension 0.2.6、role-oss-promotion 0.2.3、role-task-lifecycle 0.2.6、role-wechat-mp 0.2.14、role-x-community 0.1.6。
-- 依据：质量审查 2026-11-02 全量审查报告 I7；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 I7；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.48 — 2026-11-02（北京时间）
 
 - 28 个仓库 bot 的 role 技能加「送审节点」：接口契约或对外导出冻结前、含破坏性变更的发版前送质量审查全审，其余照 task-lifecycle 独立复审，时限见 skill-evolution 6.5。task-lifecycle 侧登记质量审查为可选复审方需 Task-lifecycle 处理，未改。
 - 版本：role-api-connectors 0.2.6、role-cachehub 0.2.5、role-capability-graph 0.2.7、role-chat 0.2.6、role-devcodex 0.2.6、role-docs 0.2.6、role-extraction-runtime 0.2.5、role-feishu-notify-extension 0.2.6、role-flex-rate-limit 0.2.5、role-flowkit 0.3.2、role-intent-runtime 0.2.7、role-knowkit 0.3.4、role-monsqlize 0.2.6、role-payment 0.2.6、role-permission-core 0.2.5、role-push 0.2.6、role-resource 0.2.7、role-response-cache-kit 0.2.5、role-route-core 0.2.5、role-schema-dsl 0.2.5、role-search 0.2.6、role-skill-runtime 0.2.8、role-smart-listing 0.2.6、role-task-lifecycle 0.2.6、role-user 0.2.6、role-vextjs 0.2.6、role-web-notify-bridge 0.1.2、role-zerotier-gateway 0.2.5。
-- 依据：质量审查 2026-11-02 全量审查报告 I5；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 I5；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.47 — 2026-11-02（北京时间）
 
 - division「规则吸纳」去掉「格式类」：任务怎么跑的流程规则归 Task-lifecycle，回复、文档格式等全体共用约定归自我进化（写进 conventions），与 skill-evolution 第 3 节一致。
 - 版本：division 0.2.20。
-- 依据：质量审查 2026-11-02 全量审查报告 I3；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 I3；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.46 — 2026-11-02（北京时间）
 
 - skill-evolution 第 7 节加备用条款（「不可用」= 私信自我进化约一天没回或用户明说；启用前通知用户和自我进化；同一时间一个写入方；提交抄送、恢复后由自我进化核对）；role-bot-admin 编制变动改为交自我进化写进 division、备用权限引用该条款；division description 注明备用。
 - 版本：division 0.2.20、role-bot-admin 0.2.1、skill-evolution 0.2.1。
-- 依据：质量审查 2026-11-02 全量审查报告 I2；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 I2；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.45 — 2026-11-02（北京时间）
 
 - skill-evolution 第 7 节加回执规则：维护者或主责变化、某 bot 需要做动作的发布才私信受影响 bot 并收「已加载 <技能> <版本>」回执，约一天没收齐按阻塞抄送 Bot 管理员，其余不收；第 12 节和 role-self-evolution 改为引用。
 - 版本：role-self-evolution 0.1.1、skill-evolution 0.2.1。
-- 依据：质量审查 2026-11-02 全量审查报告 I8；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 I8；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.44 — 2026-11-02（北京时间）
 
 - skill-evolution 6.5 加：改 skill-evolution、role-self-evolution 一律全审，超时不能自己继续，等审查结论或用户拍板；第 3 节表格加「本技能 skill-evolution」一行。
 - 版本：skill-evolution 0.2.1。
-- 依据：质量审查 2026-11-02 全量审查报告 I9；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 I9；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.43 — 2026-11-02（北京时间）
 
 - 送审时限只写在 skill-evolution 6.5（所有 bot 适用），并加超时继续要在交付记录写「未经审查（送审时间 hh:mm）」、质量审查事后补审；division review-dev 行、role-reviewer 和 6 个对外 bot 的副本改为引用 6.5。
 - 版本：division 0.2.20、role-daily-news 0.1.5、role-feishu-assistant 0.3.6、role-oss-promotion 0.2.3、role-reviewer 0.2.1、role-video-maker 0.2.3、role-wechat-mp 0.2.14、role-x-community 0.1.6、skill-evolution 0.2.1。
-- 依据：质量审查 2026-11-02 全量审查报告 I6；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 I6；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.42 — 2026-11-02（北京时间）
 
 - 送审与改动分级只写在 skill-evolution 6.5 一张判定表（小改快审后自己发布；大改全审后交用户拍板，拿不准按大改；用户本人亲口定的规则直接写入发布并同时送快审）；role-self-evolution 的分级、送审节点和停下找用户改为引用 6.5。
 - 版本：role-self-evolution 0.1.1、skill-evolution 0.2.1。
-- 依据：质量审查 2026-11-02 全量审查报告 B4；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 B4；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.41 — 2026-11-02（北京时间）
 
@@ -141,19 +141,19 @@
 
 - skill-evolution 第 7 节加：发布没核对完之前 CHANGELOG 对应版本标「待发布」，核对完再去掉。
 - 版本：skill-evolution 0.2.1。
-- 依据：质量审查 2026-11-02 全量审查报告 B1（怎么改第 3 步）；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 B1（怎么改第 3 步）；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.39 — 2026-11-02（北京时间）
 
 - 发布核对改为只比正文（从 bot-skills-meta 起到末尾，不比 frontmatter）：skill-evolution 第 7 节、role-self-evolution、role-bot-admin 同步；tools/publish.py 新增 verify 子命令，tests/test_publish_verify.py 覆盖。
 - 版本：role-bot-admin 0.2.1、role-self-evolution 0.1.1、skill-evolution 0.2.1。
-- 依据：质量审查 2026-11-02 全量审查报告 I1；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 I1；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.38 — 2026-11-02（北京时间）
 
 - role-task-lifecycle 0.2.6：发版交接由「给管理员登记」改为交管理员通报并收回执，与 role-bot-admin「发版和流程通报」一致。
 - 版本：role-task-lifecycle 0.2.6。
-- 依据：质量审查 2026-11-02 全量审查报告 B2 补充（role-task-lifecycle:41）；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+- 依据：质量审查 2026-11-02 全量审查报告 B2 补充（role-task-lifecycle:41）；用户 2026-11-02 22:32 在自我进化私聊回答单选卡 t7s2，确认这份报告按 auto 模式推进。
 
 ## 0.3.37 — 2026-11-02（北京时间）
 
