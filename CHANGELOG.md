@@ -1,3 +1,9 @@
+## 0.3.44 — 2026-11-02（北京时间）
+
+- skill-evolution 6.5 加：改 skill-evolution、role-self-evolution 一律全审，超时不能自己继续，等审查结论或用户拍板；第 3 节表格加「本技能 skill-evolution」一行。
+- 版本：skill-evolution 0.2.1。
+- 依据：质量审查 2026-11-02 全量审查报告 I9；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.43 — 2026-11-02（北京时间）
 
 - 送审时限只写在 skill-evolution 6.5（所有 bot 适用），并加超时继续要在交付记录写「未经审查（送审时间 hh:mm）」、质量审查事后补审；division review-dev 行、role-reviewer 和 6 个对外 bot 的副本改为引用 6.5。
