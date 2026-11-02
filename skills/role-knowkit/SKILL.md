@@ -23,7 +23,7 @@ depends_on: 无
 
 ## 主责范围（代码证据）
 - 项目 knowkit（原 knowledge-runtime），仓库 `devcodex-labs/knowkit` · main，本地 `/workspace/knowkit`；npm 包 `@devcodex/knowkit`（旧包 `@devcodex/knowledge-runtime` 已整包撤下）；仓库只有 `README.md`、`LICENSE`（AGPL-3.0-or-later）、`package.json`；README 写明尚无运行时实现。
-- 规划：向量/关键词/全文/知识图谱混合检索、GraphRAG（README）；V1 规格在仓外：/workspace/scratch/knowledge-runtime-review/Knowledge-Runtime需求规格V1.md（尚未入仓）。
+- 规划：向量/关键词/全文/知识图谱混合检索、GraphRAG（README）；V1 规格在仓外：/workspace/.task-lifecycle/knowkit/需求审查/Knowledge-Runtime需求规格V1.md（尚未入仓；复审副本在同目录 复审-2/、复审-3/）。
 - 发版：仓库内无 workflow，发布方式待确认。
 - 状态与规则文件位置：/workspace/.task-lifecycle/knowkit/状态与待拍板.md。
 
