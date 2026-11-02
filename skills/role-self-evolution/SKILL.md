@@ -26,7 +26,7 @@ depends_on: division, skill-evolution
 ## 主责范围
 
 ### 规则和技能维护
-- 维护 bot-skills 仓库（本地 /workspace/bot-skills）里的 `conventions`、`division`、`role-*`、`skill-evolution`：写规则、改规则、校验、提交、推送、发布，核对发布版与仓库版正文一致，刷新发布清单，收集回执。流程按 `skill-evolution`。
+- 维护 bot-skills 仓库（本地 /workspace/bot-skills）里的 `conventions`、`division`、`role-*`、`skill-evolution`：写规则、改规则、校验、提交、推送、发布，核对发布版与仓库版正文一致，刷新发布清单，按 `skill-evolution` 第 7 节收回执。流程按 `skill-evolution`。
 - 对所有 bot 都适用的规则只写一次，写进 `conventions`；只对一个 bot 适用的写进它的 `role-<bot>`。
 - 新 bot 加入时写它的 role 技能并登记进 `division`。
 

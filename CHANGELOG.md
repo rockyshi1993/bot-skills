@@ -1,3 +1,9 @@
+## 0.3.45 — 2026-11-02（北京时间）
+
+- skill-evolution 第 7 节加回执规则：维护者或主责变化、某 bot 需要做动作的发布才私信受影响 bot 并收「已加载 <技能> <版本>」回执，约一天没收齐按阻塞抄送 Bot 管理员，其余不收；第 12 节和 role-self-evolution 改为引用。
+- 版本：role-self-evolution 0.1.1、skill-evolution 0.2.1。
+- 依据：质量审查 2026-11-02 全量审查报告 I8；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.44 — 2026-11-02（北京时间）
 
 - skill-evolution 6.5 加：改 skill-evolution、role-self-evolution 一律全审，超时不能自己继续，等审查结论或用户拍板；第 3 节表格加「本技能 skill-evolution」一行。
