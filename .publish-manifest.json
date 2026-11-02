@@ -1,7 +1,7 @@
 {
  "files": {
   "conventions/SKILL.md": "b0913ead533719889d2f6ce12e637a705d1808c8711e72985879bb22b8f02a32",
-  "division/SKILL.md": "f76d098478672e453196536e98821dac777970c1c0a9f99391d79ed1d482d8f0",
+  "division/SKILL.md": "9411d150c1d2a7aaa4fc2e7791fbe23b15af4831659c2edc3e8ba7aa1fbfa7da",
   "role-api-connectors/SKILL.md": "fd380936d9573308b5255c68a5ac9b67952707a43d591b424c5802e078d103a1",
   "role-bot-admin/SKILL.md": "5a0c9fa5fde43a1c79d8695b3f0d294c913de3a1e1b80cb07b7d8c2c7cf90d62",
   "role-cachehub/SKILL.md": "3d1ca9fb24d1c786ee1d48a9d57836b64ab346e7f7c88776d703e08898636902",
@@ -26,7 +26,7 @@
   "role-push/SKILL.md": "2196a22d031b826e47dfa4d90f3529ddf9040a491bba2d5fcb56586e0bed49c0",
   "role-resource/SKILL.md": "1b67f3c99dab316a677cacd15e058e0710e79c496e2bbf113e76fa47018b93eb",
   "role-response-cache-kit/SKILL.md": "14afde7b7d1acf3073cee1be29dd6918c4a9bd9f334ccb311496bdec0efb9b16",
-  "role-reviewer/SKILL.md": "12e9b1b791c235607bedbdd81273ff17ba5504e6240665a041e7e445bf967560",
+  "role-reviewer/SKILL.md": "f587a43f9b1eadb57f990cd5cbcba50207f8e9821ebec7b75ca3ec92b40b87cb",
   "role-route-core/SKILL.md": "406d5ea3be3a4afe66e724360d31dd26ea0b1d704052e95fdf5ec3772fce33d0",
   "role-schema-dsl/SKILL.md": "188e8e113a6308b4d3b48a4899b22e488dab68ce000ecb64b2240d88f97da90a",
   "role-search/SKILL.md": "127607e5500460216b148eaf4d5e996ead83a1cb4d282a17fbe8346ad099fd72",
@@ -35,9 +35,9 @@
   "role-task-lifecycle/SKILL.md": "19cf9fd0de2a4841a2d5b90f0b02bcaa0558dd1ee4f4d405f22c0af8ce3ec358",
   "role-user/SKILL.md": "2bf9c47361f35a184e037480144af27d03b667e233b0d51e6333b111da1c2c88",
   "role-vextjs/SKILL.md": "483eee47e277f38a99c742d6c1062c75be6ead3470a6422fafa5454201dbfa12",
-  "role-video-maker/SKILL.md": "e5ae23d04e27fd1ea8097d38bd00037cfcced19efb60a099e76be62ece23212a",
+  "role-video-maker/SKILL.md": "73d85dc86d05f763319d9388ffb1141ecaaede5a0ab4979fd9358fa877a4bedc",
   "role-web-notify-bridge/SKILL.md": "e88f61e257265023a3f4ecc80b0a8d4b870abcbb3df37ff838b54df56f27de42",
-  "role-wechat-mp/SKILL.md": "af29129a0b30eb184f347ff666bc6b6ffa86c7934e7172b5a7a6c8dd26fc3e13",
+  "role-wechat-mp/SKILL.md": "56fe273f51f7263dcc4a0884f7bdffff5411083e31688af26f0e61a88237c202",
   "role-x-community/SKILL.md": "3f5ebcf99eb8e562186186c98254389873ef959c2fa12566d196f623fc1c44ce",
   "role-zerotier-gateway/SKILL.md": "0ca3e800255181f9db71a7a7c4c20a62a0aa56e2eb1dd6d4ddb2104401a4995b",
   "skill-evolution/SKILL.md": "5783d321bfb5214e21ab3fd888a88cd1084403228de5fa41ca1a498a73fcf9c8"
