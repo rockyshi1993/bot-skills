@@ -1,3 +1,9 @@
+## 0.3.52 — 2026-11-02（北京时间）
+
+- role-x-community、role-oss-promotion「送审节点」加：每周复盘后对规则文件或方案文件的调整，写入前送快审。
+- 版本：role-oss-promotion 0.2.3、role-x-community 0.1.6。
+- 依据：质量审查 2026-11-02 全量审查报告 S7；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.51 — 2026-11-02（北京时间）
 
 - role-self-evolution 的回报格式改为引用 skill-evolution 第 9 节，不再另写一份。

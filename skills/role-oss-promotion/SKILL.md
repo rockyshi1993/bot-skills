@@ -111,6 +111,7 @@ depends_on: division, skill-evolution
 
 ## 送审节点
 - 推广帖、发版帖交用户前送质量审查（短帖快审，新写法全审）。
+- 每周复盘后对方案文件的调整，写入前送快审。
 - 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
