@@ -1,3 +1,9 @@
+## 0.3.41 — 2026-11-02（北京时间）
+
+- role-feishu-assistant「工作数据（私有）」只留路径：同事名单、用户飞书显示名、名单、多维表格与 messenger 链接、节假日移到 /workspace/task-assistant/feishu-rules.md §25，挂着的决定移到 /workspace/task-assistant/state.md，这些文件只有影诺工作助理读。skill-evolution 第 3、5、6 节和 division「规则吸纳」改为：私有数据放该 bot 自己的 box 文件、技能只写路径；技能正文不写人名、消息编号、原话和来历；消息编号只允许出现在 CHANGELOG 依据行。
+- 版本：division 0.2.20、role-feishu-assistant 0.3.6、skill-evolution 0.2.1。
+- 依据：质量审查 2026-11-02 全量审查报告 I4；用户 2026-11-02 在 Bot 管理员私聊卡片 t465s2286 选「挪到 feishu-rules.md，技能里只留路径」（已核原话）。
+
 ## 0.3.40 — 2026-11-02（北京时间）
 
 - skill-evolution 第 7 节加：发布没核对完之前 CHANGELOG 对应版本标「待发布」，核对完再去掉。

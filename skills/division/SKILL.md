@@ -1,13 +1,13 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有自我进化能改。
-version: 0.2.19
+version: 0.2.20
 applies_to: 0.2.0
 updated: 2026-11-02
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.19
+version: 0.2.20
 applies_to: 0.2.0
 updated: 2026-11-02
 -->
@@ -25,7 +25,7 @@ updated: 2026-11-02
 ## 规则吸纳
 
 - 用户定下或纠正规则时，按技能 `skill-evolution` 处理：当轮照做，当天写入、发布、回报。
-- 维护者：conventions、division、role-*、skill-evolution 归自我进化；流程、格式类通用规则归 Task-lifecycle（写进 task-lifecycle）；业务细则归各 bot 自己的规则文件；干活要用的工作数据（人名、链接、名单）写进该 bot 的 role 技能「工作数据（私有）」一节，密钥凭证一律不写。
+- 维护者：conventions、division、role-*、skill-evolution 归自我进化；流程、格式类通用规则归 Task-lifecycle（写进 task-lifecycle）；业务细则归各 bot 自己的规则文件；干活要用的私有数据（人名、内部链接、名单）放该 bot 自己的 box 文件，技能里只写路径，密钥凭证一律不写。
 
 ## X 与推广分工
 
