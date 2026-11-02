@@ -1,3 +1,9 @@
+## 0.3.48 — 2026-11-02（北京时间）
+
+- 28 个仓库 bot 的 role 技能加「送审节点」：接口契约或对外导出冻结前、含破坏性变更的发版前送质量审查全审，其余照 task-lifecycle 独立复审，时限见 skill-evolution 6.5。task-lifecycle 侧登记质量审查为可选复审方需 Task-lifecycle 处理，未改。
+- 版本：role-api-connectors 0.2.6、role-cachehub 0.2.5、role-capability-graph 0.2.7、role-chat 0.2.6、role-devcodex 0.2.6、role-docs 0.2.6、role-extraction-runtime 0.2.5、role-feishu-notify-extension 0.2.6、role-flex-rate-limit 0.2.5、role-flowkit 0.3.2、role-intent-runtime 0.2.7、role-knowkit 0.3.4、role-monsqlize 0.2.6、role-payment 0.2.6、role-permission-core 0.2.5、role-push 0.2.6、role-resource 0.2.7、role-response-cache-kit 0.2.5、role-route-core 0.2.5、role-schema-dsl 0.2.5、role-search 0.2.6、role-skill-runtime 0.2.8、role-smart-listing 0.2.6、role-task-lifecycle 0.2.6、role-user 0.2.6、role-vextjs 0.2.6、role-web-notify-bridge 0.1.2、role-zerotier-gateway 0.2.5。
+- 依据：质量审查 2026-11-02 全量审查报告 I5；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.47 — 2026-11-02（北京时间）
 
 - division「规则吸纳」去掉「格式类」：任务怎么跑的流程规则归 Task-lifecycle，回复、文档格式等全体共用约定归自我进化（写进 conventions），与 skill-evolution 第 3 节一致。

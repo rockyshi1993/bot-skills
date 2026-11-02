@@ -1,7 +1,7 @@
 ---
 name: role-schema-dsl
 description: Schema-DSL 的做法：schema-dsl 包主责范围、开口信号与上下游通知。接到 DSL/校验/ValidationError/i18n/导出器或 schema-dsl 发版类任务时读。
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: schema-dsl
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-schema-dsl
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: schema-dsl
 updated: 2026-11-02
@@ -45,6 +45,10 @@ depends_on: 无
   - Intent-runtime：peerDependencies `schema-dsl 3.0.4`，`src/schema/*`、`src/internal/contracts.ts`、`src/contracts/public.ts:23` 用 `schema-dsl/pure`。现有分工表漏了这一条。
   - 旧主版本消费方（影诺服务，仅记录，不主动推动升级；影诺仓库无用户需求不动）：User `^1.2.2`、Chat `^1.2.5`、Resource `^1.2.5`、Payment（gfai-payment-service）`^1.2.5`，均在各自 `package.json` dependencies 与 `app.ts`；Smart-listing 的 `src/routes/smart-listing/_quote-docs.ts` 等 3 个文件 `import { dsl } from "schema-dsl"`，但其 `package.json` 未声明该依赖。破坏性变更时在回报里标明：已声明 `^1.2.x` 的四家锁在 1.x，无直接影响；Smart-listing 依赖未声明、解析版本不确定，需单独标出。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

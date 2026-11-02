@@ -1,7 +1,7 @@
 ---
 name: role-payment
 description: Payment 的专用做法：订阅、订单、PSP（Stripe/微信/NowPayments）、Webhook 的主责范围、开口信号、协作接口与停止条件。接到 payment-dev 类任务时读。
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: payment
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-payment
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: payment
 updated: 2026-11-02
@@ -53,6 +53,10 @@ depends_on: 无
 
 ## 额外停止条件
 - 价格、币种、退款、Webhook 验签、PSP 配置相关改动一律先给用户批，属于安全/资金类。
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

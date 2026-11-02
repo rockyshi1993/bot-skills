@@ -1,7 +1,7 @@
 ---
 name: role-search
 description: Search 的专用做法：地点检索、地图、天气、图片、航班与 AI retrieval 服务的主责范围、开口信号、协作接口与停止条件。接到 search-dev 类任务时读。
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: search
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-search
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: search
 updated: 2026-11-02
@@ -51,6 +51,10 @@ depends_on: 无
 | 数据层库 | MonSQLize | 本仓库依赖 monsqlize ^1.1.2（`package.json`、`app.ts:7`；旧主版本，影诺仓库无用户需求不动） | — | `package.json` |
 | home、schedule 接口的调用方 | 前端或同事服务等外部调用方 | 外部调 Search | 接口变更在回报里标出 | 其他影诺仓库未见服务调用；home 可能是前端，schedule 可能是外部定时器 |
 | 服务规范同步 | Docs | 本服务自己同步更新 docs，Docs 维护站点结构、导航并核验冲突 | 受影响页面 | `AGENTS.md` 执行规则 2、3 |
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

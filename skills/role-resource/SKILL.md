@@ -1,7 +1,7 @@
 ---
 name: role-resource
 description: Resource 的专用做法：上传、OSS、资源类型与 Smart Listing 资源服务的主责范围、开口信号、协作接口与停止条件。接到 resource-dev 类任务时读。
-version: 0.2.6
+version: 0.2.7
 applies_to: 0.2.0
 owner_bot: resource
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-resource
-version: 0.2.6
+version: 0.2.7
 applies_to: 0.2.0
 owner_bot: resource
 updated: 2026-11-02
@@ -50,6 +50,10 @@ depends_on: 无
 | 新文件类型需要解析内容 | Api-connectors | 并行协作，无直接调用 | 类型说明、样例 | 代码中未见 Resource↔Api-connectors 直接调用；分工依据为 division 表「.xls 上传＝resource 校验、api-connectors 解析」 |
 | 语言文案 | language 服务 | Resource 调 language | — | `app/service/LanguageDoc.ts:37`；同事负责的外部服务，不碰不追，出问题给证据交用户 |
 | 服务规范同步 | Docs | 本服务自己同步更新 docs，Docs 维护站点结构、导航并核验冲突 | 受影响页面 | `AGENTS.md` 执行规则 2 |
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

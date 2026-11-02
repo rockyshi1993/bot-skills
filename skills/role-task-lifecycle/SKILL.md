@@ -43,6 +43,10 @@ depends_on: 无
 - 规则文件仍写明不得自动创建 DevCodex PR、改 DevCodex 源码需另开授权（`skills/task-lifecycle/references/rule-evolution.md`），照此执行。
 - CAND 候选升格需用户逐条批准；不升版、不打 tag，除非用户明确同意。
 
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
+
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。
 

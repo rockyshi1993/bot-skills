@@ -1,7 +1,7 @@
 ---
 name: role-docs
 description: Docs 的专用做法：共享开发规范站（rspress）的主责范围、开口信号、协作接口与停止条件。接到 docs-dev 类任务，或涉及规范站结构、导航、冲突核验时读。
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: docs
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-docs
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: docs
 updated: 2026-11-02
@@ -44,6 +44,10 @@ depends_on: 无
 | 框架规范（vextjs/、eggjs/）更新 | VextJS 等框架 bot | 版本、破坏性变更 | `vextjs/`、`eggjs/` 目录；与 VextJS bot 的协作约定待确认，eggjs/ 无对应框架 bot |
 | 改导航/目录 | Docs 自查 | — | `AGENTS.md` 执行规则 4：同步检查 `rspress.config.ts`、`README.md`、`services/index.md`、`meta/01-项目信息.md`、`meta/02-文档架构规范.md` |
 - Docs 发现源码与文档冲突时，先核验源码事实再改文档，并把结论回给对应服务 bot。
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

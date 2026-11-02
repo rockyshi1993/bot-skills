@@ -1,7 +1,7 @@
 ---
 name: role-zerotier-gateway
 description: Zerotier-gateway 的做法：ZeroTier 网关脚本与文档主责范围。接到 ZeroTier/代理/Exit Node/中转脚本或文档站类任务时读。
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: zerotier-gateway
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-zerotier-gateway
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: zerotier-gateway
 updated: 2026-11-02
@@ -40,6 +40,10 @@ ZeroTier 网络、Ubuntu HTTP/SOCKS5 代理、Exit Node、中转、PAC/分流规
 - 无 npm 上下游，独立项目。
 - 走 task-lifecycle 流程。涉及防火墙/公网暴露的改动，回报时写清安全影响。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

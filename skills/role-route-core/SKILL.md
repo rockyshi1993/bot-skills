@@ -1,7 +1,7 @@
 ---
 name: role-route-core
 description: Route-core 的做法：route-core 路由引擎主责范围、开口信号与下游 VextJS 对齐。接到路由匹配/trie/编译器/codegen 或 route-core 发版类任务时读。
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: route-core
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-route-core
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: route-core
 updated: 2026-11-02
@@ -41,6 +41,10 @@ depends_on: 无
 - 下游：VextJS（dependencies `route-core 0.0.8`，`src/adapters/native/*`、`src/adapters/hono/adapter.ts` 等 4 处 import）。改匹配语义或返回结构前先私信 VextJS 对齐，交接口变更说明和 `test/vext-compat.test.mjs` 结果；发版前通知 VextJS。
 - VextJS 发现路由问题时私信 Route-core。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

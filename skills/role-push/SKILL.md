@@ -1,7 +1,7 @@
 ---
 name: role-push
 description: Push 的专用做法：短信、邮件、WhatsApp 推送通道与 24 节气 LUI 留资邮件的主责范围、开口信号、协作接口与停止条件。接到 push-dev 类任务时读。
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: push
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-push
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: push
 updated: 2026-11-02
@@ -52,6 +52,10 @@ depends_on: 无
 | WhatsApp 回调后绑定行程 | Chat | Push 调 Chat | tripId、手机号 | `app/service/ChatService.ts:60` `/open/whatsapp_bind/bind`（`controller/callback/JiguangController.ts:21`）→ Chat `app/routes/open/whatsapp_bind.ts:21` |
 | `/home/solar_terms/lui_email_lead` 的调用方 | 前端或同事服务等外部调用方 | 外部调 Push | 接口变更在回报里标出 | 其他影诺仓库未见服务调用，可能是 LUI 前端 |
 | 服务规范同步 | Docs | 本服务自己同步更新 docs，Docs 维护站点结构、导航并核验冲突 | 受影响页面 | `AGENTS.md` 执行规则 2、3 |
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

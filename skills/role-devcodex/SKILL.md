@@ -1,7 +1,7 @@
 ---
 name: role-devcodex
 description: DevCodex 的做法：devcodex 项目重构中、暂不承担职责。被派到编码规范、技能内容、宿主投影或 devcodex 发版类任务时读，先停下转给用户。
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: devcodex
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-devcodex
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: devcodex
 updated: 2026-11-02
@@ -36,6 +36,10 @@ depends_on: 无
 - 依赖：无运行时 dependencies（dev 仅 `c8`）。
 - 发版：`publish.yml`（`v*` tag，支持手动 finalize-only 恢复）。
 
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

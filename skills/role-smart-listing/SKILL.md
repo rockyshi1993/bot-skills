@@ -1,7 +1,7 @@
 ---
 name: role-smart-listing
 description: Smart-listing 的专用做法：智能上架服务的主责范围、开口信号、协作接口与停止条件。接到 smart-listing-dev 类任务时读。
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: smart-listing
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-smart-listing
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: smart-listing
 updated: 2026-11-02
@@ -59,6 +59,10 @@ depends_on: 无
 | 产品同步 | lui-chat-agent（无对应 bot） | Smart-listing 调 agent | — | `capability-graph-client.ts:166-167` `/v1/product/sync` |
 | 读用户、企业组织、行程资料 | User（数据所有方） | Smart-listing 直连 Mongo 只读 user/trip 库 | 集合结构变化需通知 | `_internal/inquiry/collections.ts:2-8`（trip 库：user_travel_profiles、conversations、trips、trip_days；user 库：users、business_organizations、business_organization_members；`:9` itinerary_quotes 为本库）、库名 `_internal/persistence/smart-listing-repository.ts:449,455`（user/trip 库当前只有 find/findOne）；`_internal/merchant-user/` 即这套 Mongo 只读，调用点 `inquiry-message.ts:283,340,341`、`inquiry-project.ts:281,344` |
 | `internal/chat/conversations/:id/events` 的调用方 | 前端或同事服务等外部调用方 | 外部调 Smart-listing | 接口变更在回报里标出 | chat 仓库未搜到调用 |
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

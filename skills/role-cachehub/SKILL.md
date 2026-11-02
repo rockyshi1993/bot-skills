@@ -1,7 +1,7 @@
 ---
 name: role-cachehub
 description: CacheHub 的做法：cache-hub 包的主责范围、开口信号、上下游通知。接到缓存/LRU/多级缓存/Redis 租约/限流原语或 cache-hub 发版类任务时读。
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: cachehub
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-cachehub
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: cachehub
 updated: 2026-11-02
@@ -51,6 +51,10 @@ LRU/TTL、多级缓存、Redis 适配/租约、read-through 回源、函数缓�
 - 下游发现 cache-hub 问题时直接私信 CacheHub，附复现、版本号、失败测试。
 - 版本落后：response-cache-kit 锁 2.2.0、monsqlize/schema-dsl/flex-rate-limit 锁 2.2.4，本地已是 2.2.5；推动下游升级由下游各自决定，CacheHub 只负责告知。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

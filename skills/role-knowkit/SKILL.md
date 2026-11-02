@@ -1,7 +1,7 @@
 ---
 name: role-knowkit
 description: Knowkit 的做法：知识检索运行时（仅文档包）主责范围与协作。接到 RAG/Embedding/索引代际/知识 ACL/混合检索类任务时读。
-version: 0.3.3
+version: 0.3.4
 applies_to: 0.2.0
 owner_bot: knowkit
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-knowkit
-version: 0.3.3
+version: 0.3.4
 applies_to: 0.2.0
 owner_bot: knowkit
 updated: 2026-11-02
@@ -39,6 +39,10 @@ depends_on: 无
 - README 列出的相邻模块（Intent-runtime、Skill-runtime 等，本模块不依赖它们）只是文档描述；Agent 运行时链（Intent-runtime、Capability-graph、Flowkit、Skill-runtime、Knowkit）之间的协作关系：Flowkit、Skill-runtime、Knowkit 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
 - 以后引入工作区依赖时再补上下游（分工表由自我进化改，属跨 bot 交接时抄送管理员）。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

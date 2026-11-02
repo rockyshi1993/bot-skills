@@ -1,7 +1,7 @@
 ---
 name: role-api-connectors
 description: Api-connectors 的专用做法：第三方 API 聚合（结构化抽取、OCR、翻译、地点、语种识别）的主责范围、开口信号、协作接口与停止条件。接到 api-connectors-dev 类任务时读。
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: api-connectors
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-api-connectors
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: api-connectors
 updated: 2026-11-02
@@ -46,6 +46,10 @@ depends_on: 无
 | 新文件类型 | Resource | 并行协作 | 类型说明 | 无直接调用，依据为 division 表 |
 | 抽取运行时库 | Extraction-runtime（维护 @devcodex/extraction-runtime） | Api-connectors 只负责使用，锁 1.0.2；收到发版通知后自行决定是否升级（改影诺仓库仍需用户的需求） | 复现、版本号、失败用例 | `package.json:23`、`src/services/document-structured-extraction.ts` |
 | 服务规范同步 | Docs | 本服务自己同步更新 docs，Docs 维护站点结构、导航并核验冲突 | 受影响页面 | `AGENTS.md` 执行规则 2 |
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

@@ -1,7 +1,7 @@
 ---
 name: role-user
 description: User 的专用做法：账号、登录、权益积分、社区与企业入驻服务的主责范围、开口信号、协作接口与停止条件。接到 user-dev 类任务时读。
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: user
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-user
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: user
 updated: 2026-11-02
@@ -53,6 +53,10 @@ depends_on: 无
 | 邮件 send_by_key、短信 send/send_by_key、邮件 send | Push | User 调 Push | 模板 key、收件人 | `app/service/PushService.ts:58,87,123,160`（`microservices.push`） |
 | 搜索服务查当前权益 | Search（调用方） | Search 调 User | 权益接口变更通知 Search | Search `app/service/UserPrivilegeService.ts:19` `/open/privilege/get_current_privilege` → 本仓库 `app/routes/open/privilege.ts:21` |
 | captcha 服务 | 同事负责的外部服务 | User 调 captcha | 出问题给证据交用户对接，不碰不追 | `app/service/CaptchaService.ts` |
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。

@@ -1,7 +1,7 @@
 ---
 name: role-flex-rate-limit
 description: Flex-rate-limit 的做法：限流库主责范围、开口信号与上下游。接到限流算法/存储后端/中间件或本包发版类任务时读。
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: flex-rate-limit
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-flex-rate-limit
-version: 0.2.4
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: flex-rate-limit
 updated: 2026-11-02
@@ -41,6 +41,10 @@ depends_on: 无
 - 下游：VextJS（dependencies `flex-rate-limit 2.2.5`，2 处 import）。发版/改 API 前私信 VextJS。
 - 旧版消费方（影诺服务，仅记录，不主动推动升级；影诺仓库无用户需求不动）：User dependencies `flex-rate-limit ^1.0.3`（`user/app/middleware/flexRateLimit.ts`）。破坏性变更时在回报里注明。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
+
+## 送审节点
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
 只在三种情况抄送：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。其他事不抄送。
