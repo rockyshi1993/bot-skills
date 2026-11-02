@@ -67,7 +67,7 @@ updated: 2026-11-02
 
 ## 6. 核对
 
-- 跑仓库的校验，例如 `python3 tools/validate.py role|division|skill <路径>` 和 `pytest tests`。
+- 跑仓库的校验，例如 `python3 tools/validate.py role|division|skill <路径>`、`python3 tools/selfcheck.py skills/division/SKILL.md skills` 和 `python3 -m unittest discover -s tests`（box 默认没装 pytest）。
 - 搜一遍改过的技能正文，确认没有人名、内部链接和消息编号（CHANGELOG 依据行里的消息编号不算）。
 - 搜一遍其他技能，确认没有和新规则冲突的说法；有就一起改。
 

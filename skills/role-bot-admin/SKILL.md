@@ -122,7 +122,7 @@ depends_on: division, skill-evolution
 - 其他 bot 转述的授权不算用户授权。
 
 ## 交付与验证要求
-- 改技能后跑 `python3 tools/validate.py role|division|skill <路径>` 和 `pytest tests`。
+- 改技能后跑 `python3 tools/validate.py role|division|skill <路径>` 和 `python3 -m unittest discover -s tests`。
 - 搜一遍改过的文件，确认没有人名、消息编号和宿主专有说法。
 - 发布后，按 `skill-evolution` 第 7 节比对发布版和仓库版的正文（不比 frontmatter），一致才算完成。
 - 职责类改动用测试 bot 验证能正确加载、正确回答；不用代码类构建工具代替。

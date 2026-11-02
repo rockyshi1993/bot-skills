@@ -62,6 +62,8 @@ def collab_gaps(rows, bots, roles_dir):
     return gaps
 
 if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        print("用法: python3 tools/selfcheck.py skills/division/SKILL.md skills [outcome.jsonl ...]", file=sys.stderr); sys.exit(2)
     d, roles, outcome = sys.argv[1], sys.argv[2], sys.argv[3:]
     rows = [r for p in outcome for r in read_jsonl(p)]
     r = check(d, roles, rows)

@@ -1,3 +1,9 @@
+## 0.3.50 — 2026-11-02（北京时间）
+
+- tools/selfcheck.py 不带参数时打印用法并退出 2（原来报 IndexError），tests/test_selfcheck_usage.py 覆盖；role-self-evolution、skill-evolution 第 6 节、role-bot-admin 写成可直接执行的完整命令，测试改用 python3 -m unittest。
+- 版本：role-bot-admin 0.2.1、role-self-evolution 0.1.1、skill-evolution 0.2.1。
+- 依据：质量审查 2026-11-02 全量审查报告 S4；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.49 — 2026-11-02（北京时间）
 
 - 补齐 7 对只写一边的协作：role-x-community、role-oss-promotion、role-wechat-mp 加视频制作，role-feishu-notify-extension 加 Web-notify-bridge，role-task-lifecycle 加质量审查和自我进化，role-bot-admin 加质量审查；tools/selfcheck.py 新增 collab_gaps（collaborators 双向互提，只列出不影响 ok），tests/test_selfcheck_collab.py 覆盖。
