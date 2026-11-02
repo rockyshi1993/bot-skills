@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.13 — 2026-11-02（北京时间）
+
+- knowledge-runtime 改名 knowkit：role-knowledge-runtime 改名 role-knowkit 0.3.0（仓库 devcodex-labs/knowkit、本地 /workspace/knowkit、npm @devcodex/knowkit、task_type knowkit-dev）；division 0.2.11；role-intent-runtime 0.2.4、role-capability-graph 0.2.4、role-skill-runtime 0.2.5 的引用改为 Knowkit。
+- role-workflow-runtime 0.2.6：npm 包名定为 @devcodex/flowkit。
+
 ## 0.3.12 — 2026-11-02（北京时间）
 
 - division 0.2.10、role-workflow-runtime 0.2.5：workflow-runtime 改名 flowkit，仓库 devcodex-labs/flowkit、本地 /workspace/flowkit、流程记录 /workspace/.task-lifecycle/flowkit；npm 包名待定（先试 flowkit，被拒用 @devcodex/flowkit）。bot 名和 task_type 暂不变。

@@ -1,13 +1,13 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有管理员能改。
-version: 0.2.10
+version: 0.2.11
 applies_to: 0.2.0
 updated: 2026-11-02
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.10
+version: 0.2.11
 applies_to: 0.2.0
 updated: 2026-11-02
 -->
@@ -45,7 +45,7 @@ updated: 2026-11-02
 | capability-graph | github devcodex-labs/capability-graph | main | /workspace/capability-graph |
 | flowkit（原 workflow-runtime） | github devcodex-labs/flowkit | main | /workspace/flowkit |
 | skill-runtime | github devcodex-labs/skill-runtime | main | /workspace/skill-runtime |
-| knowledge-runtime | github devcodex-labs/knowledge-runtime | main | /workspace/knowledge-runtime |
+| knowkit（原 knowledge-runtime） | github devcodex-labs/knowkit | main | /workspace/knowkit |
 | vextjs | github devcodex-labs/vextjs | main | /workspace/vextjs |
 | monsqlize | github devcodex-labs/monSQLize | main | /workspace/monSQLize |
 | schema-dsl | github devcodex-labs/schema-dsl | main | /workspace/schema-dsl |
@@ -91,11 +91,11 @@ updated: 2026-11-02
 
 | task_type | trigger | primary | collaborators | note | status |
 |---|---|---|---|---|---|
-| intent-runtime-dev | 意图解析 Intent.parse MCP intent schema-dsl peer | intent-runtime | schema-dsl | 上游 schema-dsl；运行时链之间暂不预设协作，WorkFlow/Skill/Knowledge 开发完成后再定 | active |
+| intent-runtime-dev | 意图解析 Intent.parse MCP intent schema-dsl peer | intent-runtime | schema-dsl | 上游 schema-dsl；运行时链之间暂不预设协作，WorkFlow/Skill/Knowkit 开发完成后再定 | active |
 | capability-graph-dev | 能力图 Provider resolve/match 适用性 MCP tools | capability-graph | — | 运行时链之间暂不预设协作，开发完成后再定 | active |
 | workflow-runtime-dev | 工作流编排 超时预算 失败策略 RD-* 基线 | workflow-runtime | — | 尚未开发完成；运行时链协作开发完成后再定 | active |
 | skill-runtime-dev | Skill 包 版本 lockfile 隔离执行 调用协议 | skill-runtime | — | 尚未开发完成；运行时链协作开发完成后再定 | active |
-| knowledge-runtime-dev | RAG Embedding 索引代际 知识 ACL GridFS | knowledge-runtime | — | 尚未开发完成；运行时链协作开发完成后再定 | active |
+| knowkit-dev | RAG Embedding 索引代际 知识 ACL GridFS knowkit | knowkit | — | 尚未开发完成；运行时链协作开发完成后再定 | active |
 | vextjs-dev | 框架 适配器 SSR 契约/OpenAPI v2.x 发版 跟上 monsqlize/schema-dsl | vextjs | monsqlize, schema-dsl, route-core, cachehub, flex-rate-limit, response-cache-kit, permission-core | 只做消费侧升级验证，不改上游源码；Permission-core 适配 2.x 时提供接口变化说明 | active |
 | monsqlize-dev | MongoDB 数据层 Search/Vector 索引 GridFS writePathPolicy 本包发版 | monsqlize | cachehub, schema-dsl, vextjs, permission-core | 改 monSQLize 本体；发版后通知下游，下游自定是否升级 | active |
 | schema-dsl-dev | schema-dsl s()/DSL 规则 validate ValidationError i18n 导出器 子路径/插件 本包发版 上游影响 | schema-dsl | cachehub, monsqlize, vextjs, intent-runtime | 发版前讲清破坏性变更并通知下游（含 intent-runtime），下游自定是否升级 | active |
@@ -160,13 +160,13 @@ updated: 2026-11-02
 - 依赖声明：无
 - 对应路由表行：skill-runtime-dev
 
-### knowledge-runtime
+### knowkit
 - 状态：active
-- 显示名：Knowledge-runtime
+- 显示名：Knowkit
 - 类别：Agent 运行时
-- 职责范围：knowledge-runtime · 仅文档；尚无代码；V1 规格在仓外（入库切片、Embedding、索引代际、ACL、检索）
+- 职责范围：knowkit（原 knowledge-runtime，仓库 devcodex-labs/knowkit，本地 /workspace/knowkit，npm `@devcodex/knowkit`）· 仅文档；尚无代码；V1 规格在仓外（入库切片、Embedding、索引代际、ACL、检索）
 - 依赖声明：无
-- 对应路由表行：knowledge-runtime-dev
+- 对应路由表行：knowkit-dev
 
 ### vextjs
 - 状态：active

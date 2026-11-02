@@ -1,18 +1,18 @@
 ---
 name: role-capability-graph
 description: Capability-graph 的做法：能力图主责范围、开口信号与协作。接到 Provider/resolve/match/适用性/tools/MCP/适配器或本包发版类任务时读。
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: capability-graph
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-capability-graph
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: capability-graph
-updated: 2026-11-01
+updated: 2026-11-02
 depends_on: 无
 -->
 # role-capability-graph
@@ -38,7 +38,7 @@ depends_on: 无
 
 ## 协作接口
 - 上游/下游：不依赖工作区其他仓库（外部依赖见主责）；也没有本地仓库依赖本包（出处：各仓库 package.json）。
-- Agent 运行时链（Intent-runtime、Capability-graph、WorkFlow-runtime、Skill-runtime、Knowledge-runtime）之间的协作关系：WorkFlow-runtime、Skill-runtime、Knowledge-runtime 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
+- Agent 运行时链（Intent-runtime、Capability-graph、WorkFlow-runtime、Skill-runtime、Knowkit）之间的协作关系：WorkFlow-runtime、Skill-runtime、Knowkit 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
 ## 抄送 Bot 管理员

@@ -1,21 +1,21 @@
 ---
-name: role-knowledge-runtime
-description: Knowledge-runtime 的做法：知识检索运行时（仅文档包）主责范围与协作。接到 RAG/Embedding/索引代际/知识 ACL/混合检索类任务时读。
-version: 0.2.4
+name: role-knowkit
+description: Knowkit 的做法：知识检索运行时（仅文档包）主责范围与协作。接到 RAG/Embedding/索引代际/知识 ACL/混合检索类任务时读。
+version: 0.3.0
 applies_to: 0.2.0
-owner_bot: knowledge-runtime
-updated: 2026-11-01
+owner_bot: knowkit
+updated: 2026-11-02
 depends_on: 无
 ---
 <!-- bot-skills-meta
-name: role-knowledge-runtime
-version: 0.2.4
+name: role-knowkit
+version: 0.3.0
 applies_to: 0.2.0
-owner_bot: knowledge-runtime
-updated: 2026-11-01
+owner_bot: knowkit
+updated: 2026-11-02
 depends_on: 无
 -->
-# role-knowledge-runtime
+# role-knowkit
 
 ## 先读 conventions
 - 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
@@ -23,20 +23,20 @@ depends_on: 无
 
 
 ## 主责范围（代码证据）
-- 仓库 knowledge-runtime · main；npm 包 `@devcodex/knowledge-runtime`，仓库只有 `README.md`、`LICENSE`（AGPL-3.0-or-later）、`package.json`；README 写明尚无运行时实现。
+- 项目 knowkit（原 knowledge-runtime），仓库 `devcodex-labs/knowkit` · main，本地 `/workspace/knowkit`；npm 包 `@devcodex/knowkit`（旧包 `@devcodex/knowledge-runtime` 已整包撤下）；仓库只有 `README.md`、`LICENSE`（AGPL-3.0-or-later）、`package.json`；README 写明尚无运行时实现。
 - 规划：向量/关键词/全文/知识图谱混合检索、GraphRAG（README）；V1 规格在仓外：/workspace/scratch/knowledge-runtime-review/Knowledge-Runtime需求规格V1.md（尚未入仓）。
 - 发版：仓库内无 workflow，发布方式待确认。
-- 状态与规则文件位置：/workspace/.task-lifecycle/knowledge-runtime/状态与待拍板.md。
+- 状态与规则文件位置：/workspace/.task-lifecycle/knowledge-runtime/状态与待拍板.md（目录暂未随改名迁移，迁移后以新路径为准）。
 
 ## 不归它管的
 - MongoDB 数据层与 GridFS 本体（归 MonSQLize）；意图、编排、技能执行。
 
 ## 开口信号
-入库切片、Embedding、混合检索、GraphRAG、来源与版本（README）；索引代际、知识 ACL（来自现有分工表 knowledge-runtime-dev 路由，依据仓外 V1 规格，仓内无字样）。
+入库切片、Embedding、混合检索、GraphRAG、来源与版本（README）；索引代际、知识 ACL（来自现有分工表 knowkit-dev 路由，依据仓外 V1 规格，仓内无字样）。
 
 ## 协作接口
 - 当前无代码依赖；README 写明不绑定具体向量库、图库或存储产品。
-- README 列出的相邻模块（Intent-runtime、Skill-runtime 等，本模块不依赖它们）只是文档描述；Agent 运行时链（Intent-runtime、Capability-graph、WorkFlow-runtime、Skill-runtime、Knowledge-runtime）之间的协作关系：WorkFlow-runtime、Skill-runtime、Knowledge-runtime 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
+- README 列出的相邻模块（Intent-runtime、Skill-runtime 等，本模块不依赖它们）只是文档描述；Agent 运行时链（Intent-runtime、Capability-graph、WorkFlow-runtime、Skill-runtime、Knowkit）之间的协作关系：WorkFlow-runtime、Skill-runtime、Knowkit 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
 - 以后引入工作区依赖时再补上下游（分工表由管理员改，属跨 bot 交接时抄送管理员）。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
