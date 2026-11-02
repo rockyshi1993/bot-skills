@@ -1,7 +1,7 @@
 ---
 name: role-task-lifecycle
 description: Task-lifecycle 的做法：负责 task-lifecycle 流程本身（所有项目都走；以宿主全局技能库加载）。接到流程规则/技能/模板/CAND 候选/宿主同步/版本问题，或其他 bot 转来的流程问题时读。
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: task-lifecycle
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-task-lifecycle
-version: 0.2.5
+version: 0.2.6
 applies_to: 0.2.0
 owner_bot: task-lifecycle
 updated: 2026-11-02
@@ -38,7 +38,7 @@ depends_on: 无
 
 ## 协作接口
 - 所有 bot（都走 task-lifecycle）：遇到流程问题私信 Task-lifecycle，交问题原文、任务编号、证据；Task-lifecycle 给出解答或登记候选。
-- 规则变更或发版：交版本号/提交号、CHANGELOG 给管理员登记；全局技能库和其他宿主的同步由 Task-lifecycle 在用户本人明确同意后自己做。
+- 规则变更或发版：交版本号/提交号、CHANGELOG 给管理员，由管理员私信全部 bot 通报版本号和要点并收齐「已加载 <版本号>」回执；全局技能库和其他宿主的同步由 Task-lifecycle 在用户本人明确同意后自己做。
 - 定位：DevCodex 重构中、暂不承担职责；task-lifecycle 是过渡期替代 devcodex 的流程，所有项目都要走。以宿主全局技能库的 task-lifecycle 技能加载，各 bot 会话自动读到；仓库 README 里的插件安装方式是其他宿主的分发渠道。
 - 规则文件仍写明不得自动创建 DevCodex PR、改 DevCodex 源码需另开授权（`skills/task-lifecycle/references/rule-evolution.md`），照此执行。
 - CAND 候选升格需用户逐条批准；不升版、不打 tag，除非用户明确同意。

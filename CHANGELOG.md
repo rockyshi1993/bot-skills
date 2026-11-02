@@ -1,3 +1,9 @@
+## 0.3.38 — 2026-11-02（北京时间）
+
+- role-task-lifecycle 0.2.6：发版交接由「给管理员登记」改为交管理员通报并收回执，与 role-bot-admin「发版和流程通报」一致。
+- 版本：role-task-lifecycle 0.2.6。
+- 依据：质量审查 2026-11-02 全量审查报告 B2 补充（role-task-lifecycle:41）；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.37 — 2026-11-02（北京时间）
 
 - 维护者说法统一为自我进化（质量审查全量审查 B2）：28 个仓库 role 的「交付与验证要求」末条改为「职责范围有变化」私信自我进化、本技能由自我进化改；role-knowkit、role-skill-runtime、role-daily-qa（分工、编制仍归 Bot 管理员，技能维护归自我进化）、role-x-community、role-oss-promotion、role-feishu-assistant 中把规则或技能交 Bot 管理员的说法改为自我进化。协作秩序、催办、跨 bot 交接、回执、证据核对仍归 Bot 管理员，未改。
