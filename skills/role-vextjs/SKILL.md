@@ -1,7 +1,7 @@
 ---
 name: role-vextjs
 description: VextJS 的做法：vextjs 框架主责范围、上游包消费侧验证与对下游通知。接到框架/适配器/SSR 前端/CLI/MCP 或 vextjs 发版类任务时读。
-version: 0.2.6
+version: 0.2.7
 applies_to: 0.2.0
 owner_bot: vextjs
 updated: 2026-11-02
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-vextjs
-version: 0.2.6
+version: 0.2.7
 applies_to: 0.2.0
 owner_bot: vextjs
 updated: 2026-11-02
@@ -49,6 +49,7 @@ depends_on: 无
   发现上游 bug：私信对应上游 bot，交复现、版本号、失败测试。收到上游发版通知：做消费侧升级验证并回执。
 - 下游：Permission-core（可选 peer `vextjs ^1.0.1`，`peerDependenciesMeta.vextjs.optional=true`，devDependencies 钉 `1.0.1`；只覆盖 `./plugins/vext`；`src/plugins/vext/*` 8 处 import）。Permission-core 适配升级到 2.x，由 Permission-core 主责，VextJS 协作提供 1.x→2.x 接口变化说明并复核。改插件接口或发大版本前私信 Permission-core。
 - 旧版消费方（影诺服务，仅记录，不主动推动升级；影诺仓库无用户需求不动）：Smart-listing dependencies `vextjs 0.3.26`、Api-connectors `^0.3.8`（Smart-listing `src/plugins/otel.ts:6`、Api-connectors `src/plugins/otel.ts:1`），均锁在 0.3.x。
+- Docs（分工表 docs-dev 协作者，仅单向记录）：规范站 docs 仓库的 `vextjs/` 目录（如 `vextjs/10-速率限制规范.md`）是框架规范，由 Docs 主责；vextjs 仓库里未搜到对 docs 仓库的引用，双方协作约定待确认（role-docs 同样写了待确认）。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
 ## 送审节点

@@ -31,9 +31,11 @@ def check(division_path, roles_dir, outcome_rows):
         for t in own:
             if t not in v["text"]:
                 report["desc_mismatch"].append({"bot": b, "task_type": t})
-    # ④ collaborators 双向互提（I7）：primary 与每个协作者的 role 正文须互相提到对方显示名；只列出，不影响 ok
+    # ④ collaborators 双向互提（I7）：primary 与每个协作者的 role 正文须互相提到对方显示名；有缺口时 ok=false、status=warn，但不算失败（退出码 0）
     report["collab_gaps"] = collab_gaps(rows, bots, roles_dir)
-    report["ok"] = not any(report[k] for k in ("routing", "role_mismatch", "desc_mismatch"))
+    failed = any(report[k] for k in ("routing", "role_mismatch", "desc_mismatch"))
+    report["status"] = "fail" if failed else ("warn" if report["collab_gaps"] else "ok")
+    report["ok"] = report["status"] == "ok"
     return report
 
 def _display(v):
@@ -67,4 +69,4 @@ if __name__ == "__main__":
     d, roles, outcome = sys.argv[1], sys.argv[2], sys.argv[3:]
     rows = [r for p in outcome for r in read_jsonl(p)]
     r = check(d, roles, rows)
-    print(json.dumps(r, ensure_ascii=False, indent=1)); sys.exit(0 if r["ok"] else 1)
+    print(json.dumps(r, ensure_ascii=False, indent=1)); sys.exit(1 if r["status"] == "fail" else 0)

@@ -13,5 +13,12 @@ class CollabGaps(unittest.TestCase):
         bots = {"a": {"text": "- 显示名：甲"}, "b": {"text": "- 显示名：乙"}}
         self.assertEqual(selfcheck.collab_gaps(rows, bots, d), [{"task_type": "a-dev", "role": "role-b", "missing": "甲"}])
 
+    def test_collab_gap_makes_status_warn(self):
+        import tempfile, unittest.mock as m
+        with m.patch.object(selfcheck.V, "parse_division", return_value=(None, [], {})), \
+             m.patch.object(selfcheck, "collab_gaps", return_value=[{"task_type": "x", "role": "role-a", "missing": "乙"}]):
+            r = selfcheck.check("d", tempfile.mkdtemp(), [])
+        self.assertEqual(r["status"], "warn"); self.assertFalse(r["ok"])
+
 if __name__ == "__main__":
     unittest.main()
