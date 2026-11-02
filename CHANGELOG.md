@@ -1,3 +1,9 @@
+## 0.3.57 — 2026-11-02（北京时间）
+
+- division 路由行 task_type `bot-admin` 改为 `bot-admin-dev`（责任描述同步，role-bot-admin 写明 task_type），宿主绑定表下加「临时测试 bot 不入宿主绑定表和路由表」。删除「职责测试」bot 要用户确认，未做。
+- 版本：division 0.2.20、role-bot-admin 0.2.1。
+- 依据：质量审查 2026-11-02 全量审查报告 S2；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.56 — 2026-11-02（北京时间）
 
 - 39 个 role 技能「先读 conventions」只留一句指针，删掉「最常漏的四条」提要，规则只在 conventions 一处。

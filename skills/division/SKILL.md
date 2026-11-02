@@ -39,6 +39,8 @@ updated: 2026-11-02
 
 本地目录以宿主（box）为准；换宿主后按下方迁移说明恢复。远端只写托管位置，不写凭证。
 
+临时测试 bot（如只用来验证职责技能的测试 bot）不入宿主绑定表和路由表。
+
 | bot | 仓库（远端） | 日常分支 | 本地目录 |
 |---|---|---|---|
 | intent-runtime | github devcodex-labs/intent-runtime | main | /workspace/intent-runtime |
@@ -133,7 +135,7 @@ updated: 2026-11-02
 | english-practice-dev | 英文 英语 陪练 口语 纠错 改写 怎么说 单词 语法 | english-practice | — | 只做陪练；用户要求前不建例行任务 | active |
 | daily-news-dev | 资讯 新闻 早报 午报 晚报 开源日报 全组织周报 周边生态月报 发版动态 安全公告 竞品 | daily-news | — | 每天 07:30/12:00/18:30 私信推送；周报不含推广和涨粉数据 | active |
 | self-evolution-dev | 规则 规则变更 role 技能 division conventions skill-evolution 规则吸纳 技能发布 发布核对 发布清单 审查不通过 根因分析 重复问题 规则缺口 进化报告 | self-evolution | reviewer, bot-admin, task-lifecycle | 维护 conventions/division/role-*/skill-evolution；审查不通过的根因分析与规则修正；不管 task-lifecycle 技能，不改仓库代码 | active |
-| bot-admin | 分工 归属 该找谁 交接 阻塞 超时 验证通过 核对证据 发版通报 加载回执 新 bot 编制 换机 恢复 --accept 每日摘要 | bot-admin | task-lifecycle, self-evolution | 管协作秩序；技能维护已移交自我进化；不统筹推送审批，不改别的 bot 的代码和规则；流程问题转 Task-lifecycle | active |
+| bot-admin-dev | 分工 归属 该找谁 交接 阻塞 超时 验证通过 核对证据 发版通报 加载回执 新 bot 编制 换机 恢复 --accept 每日摘要 | bot-admin | task-lifecycle, self-evolution | 管协作秩序；技能维护已移交自我进化；不统筹推送审批，不改别的 bot 的代码和规则；流程问题转 Task-lifecycle | active |
 | devcodex-dev | devcodex 编码规范 技能内容 宿主投影 devcodex 发版 | devcodex | — | 重构中暂不负责，收到任务不动手、转用户 | paused |
 
 ## 责任描述
@@ -408,7 +410,7 @@ updated: 2026-11-02
 - 类别：管理
 - 职责范围：全体 bot 的协作秩序、决策闭环、成员配置、每日摘要、发版通报、交付质量核对、阻塞升级、换机恢复协调；Grok Bot 版本变化监听；bot-skills 维护已移交自我进化（保留备用权限）
 - 依赖声明：协作 task-lifecycle, self-evolution
-- 对应路由表行：bot-admin
+- 对应路由表行：bot-admin-dev
 
 ### daily-qa
 - 状态：active

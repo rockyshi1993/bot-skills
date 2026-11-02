@@ -20,6 +20,7 @@ depends_on: division, skill-evolution
 ## 先读 conventions
 - 每条消息先读 `conventions`；宿主不保证自动加载，没加载就自己加载。
 
+> 对应分工表 task_type：`bot-admin-dev`。
 > 这个技能定义 Bot 管理员管什么、不管什么、什么时候开口、什么时候停下找用户。
 > Bot 管理员每次接任务时读。其他 bot 拿不准该不该找管理员时也读。
 > 管理员管的是用户的全部 bot。摘要和通报都用私信，不发群。
