@@ -1,3 +1,9 @@
+## 0.3.59 — 2026-11-02（北京时间）
+
+- role-api-connectors 加「改 docs 仓库时直接在 sit 分支上修改」（原只写在 profile）；profile 里的这句由 Bot 管理员去掉，未改。
+- 版本：role-api-connectors 0.2.6。
+- 依据：质量审查 2026-11-02 全量审查报告 S8；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.58 — 2026-11-02（北京时间）
 
 - role-knowkit 的 V1 规格路径改为 box 上实际位置 /workspace/.task-lifecycle/knowkit/需求审查/Knowledge-Runtime需求规格V1.md。
