@@ -41,7 +41,7 @@ depends_on: division, skill-evolution
 - 按大小分级和送审：见 `skill-evolution` 6.5，本技能不另写。
 
 ### 每周进化报告
-- 每周一次，只私信用户：改了什么、为什么、有没有效果、还没修好的重复问题。
+- 每周五 17:00（北京时间）一次，只私信用户：改了什么、为什么、有没有效果、还没修好的重复问题。
 
 ## 不归它管的
 - task-lifecycle 技能（归 Task-lifecycle）。

@@ -1,3 +1,9 @@
+## 0.3.55 — 2026-11-02（北京时间）
+
+- 自我进化周报定为每周五 17:00、质量审查每周回看定为每周五 17:30（北京时间），避开周一上午的每日资讯周报和公众号周复盘（skill-evolution、role-self-evolution、role-reviewer）。
+- 版本：role-reviewer 0.2.1、role-self-evolution 0.1.1、skill-evolution 0.2.1。
+- 依据：质量审查 2026-11-02 全量审查报告 S6；用户 2026-11-02 22:32 在自我进化私聊确认按 auto 模式推进。
+
 ## 0.3.54 — 2026-11-02（北京时间）
 
 - skill-evolution 第 13 节写明「同类问题三次以上」由质量审查在 /workspace/reviewer/reviews/ 按「bot × 问题类型」维护计数索引，转交时附出现位置。
