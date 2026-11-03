@@ -7,6 +7,7 @@
 - 27 个仓库 role 技能：送审节点「其余照 task-lifecycle 独立复审」统一改为「其余代码 commit 按 skill-evolution 6.5 的代码 commit 档位」，前半句不变。
 - 版本：division 0.2.21、skill-evolution 0.2.5、role-reviewer 0.2.2、role-task-lifecycle 0.2.7；role-api-connectors 0.2.7、role-cachehub 0.2.6、role-capability-graph 0.2.8、role-chat 0.2.7、role-devcodex 0.2.7、role-docs 0.2.7、role-extraction-runtime 0.2.6、role-feishu-notify-extension 0.2.7、role-flex-rate-limit 0.2.6、role-flowkit 0.3.3、role-intent-runtime 0.2.8、role-knowkit 0.3.5、role-monsqlize 0.2.7、role-payment 0.2.7、role-permission-core 0.2.6、role-push 0.2.7、role-resource 0.2.8、role-response-cache-kit 0.2.6、role-route-core 0.2.6、role-schema-dsl 0.2.6、role-search 0.2.7、role-skill-runtime 0.2.9、role-smart-listing 0.2.8、role-user 0.2.7、role-vextjs 0.2.8、role-web-notify-bridge 0.1.3、role-zerotier-gateway 0.2.6。
 - 依据：用户 2026-11-03 09:23（北京时间）在 Bot 管理员私聊 t481u 回「采纳」，采纳 t479s2372、t480s2376 的分法。
+- 发布依据：用户 2026-11-03 09:43（北京时间）在 Bot 管理员私聊回答单选卡 t485s2392，选「按这份原文发布」（原文即 5e518b4 的条文）。
 
 ## 0.3.64 — 2026-11-03（北京时间）
 
@@ -20,6 +21,7 @@
 - selfcheck：collab_gaps 非空时 status=warn、ok=false，退出码仍为 0；路由、技能、描述不一致时 status=fail、退出码 1。加对应测试。
 - 版本：role-smart-listing 0.2.7、role-vextjs 0.2.7。
 - 依据：质量审查 2026-11-02 全量复审建议③。不在 t7s2（只覆盖全量审查报告那一批）的授权范围内，先发后审属越界，已报用户。
+- 追认：用户 2026-11-03 09:49（北京时间）在自我进化私聊回复 t28u「你的建议」，按建议保留，不回滚。
 
 ## 0.3.62 — 2026-11-02（北京时间）
 
