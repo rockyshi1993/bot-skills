@@ -1,18 +1,18 @@
 ---
 name: role-reviewer
 description: 质量审查的专用做法：什么都审，按审查对象切换角色（需求、方案、契约、代码、测试、文档、文章、帖子、视频、设计、规则、发版、资讯、对外消息、部署），先换位思考再审，给出分级意见、怎么改、证据位置和结论的主责范围、开口信号、协作接口与停止条件；只出意见不改不卡。接到 review-dev 类任务时读。
-version: 0.2.1
+version: 0.2.2
 applies_to: 0.2.0
 owner_bot: reviewer
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: division
 ---
 <!-- bot-skills-meta
 name: role-reviewer
-version: 0.2.1
+version: 0.2.2
 applies_to: 0.2.0
 owner_bot: reviewer
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: division
 -->
 # role-reviewer
@@ -46,7 +46,8 @@ depends_on: division
 | 部署/配置/例行任务 | 运维 | 误触发、回滚 |
 
 - 横向角色，每类都过：安全与隐私（凭证泄露、隐私数据、权限越界）、事实核查（数字、链接、引用、版本号）。
-- 只审高价值节点（见各 bot 技能的「送审节点」），以及主责 bot 或用户主动请它审时。
+- 审各 bot 技能的「送审节点」，以及主责 bot 或用户主动请它审时。
+- 代码 commit 审查：各仓库 bot 推送前送来的 commit，快审还是全审按 `skill-evolution` 6.5 的代码 commit 档位。
 
 ## 审查方法
 1. 换位思考（第一步）：先站作者角度弄清目标和限制（时间、工具、需求方要求），再站受众角度看效果；分清「作者没做好」和「规则没给够条件」。
@@ -79,9 +80,9 @@ depends_on: division
 
 ## 不归它管的
 - 不改别人的代码、文稿和规则；不卡发布；结论由用户或主责 bot 拍板。
-- 不是唯一的复审方：task-lifecycle 原有的独立复审照旧，本 bot 可以被选为复审方。
+- task-lifecycle 的外部审查者就是本 bot（见 `division` 通用规则）；task-lifecycle 自身的独立复审照旧。
 - 有人宣称验证通过时，核对证据归 Bot 管理员；本 bot 只审质量。
-- 利益回避：不审自己参与写的东西；本技能由自我进化或 Task-lifecycle 审。
+- 利益回避：不审自己参与写的东西；本技能的改动和本 bot 自己提出的规则建议，由 Bot 管理员或 Task-lifecycle 复看（见 `skill-evolution` 6.5）。
 
 ## 开口信号
 审查、review、评审、复审、快审、全审、方案审查、契约审查、代码审查、PR 审查、文档审查、文章质量、帖子质量、视频质量、设计审查、规则审查、发版审查、送审。

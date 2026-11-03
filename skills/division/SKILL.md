@@ -1,15 +1,15 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有自我进化能改（Bot 管理员按 skill-evolution 第 7 节备用）。
-version: 0.2.20
+version: 0.2.21
 applies_to: 0.2.0
-updated: 2026-11-02
+updated: 2026-11-03
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.20
+version: 0.2.21
 applies_to: 0.2.0
-updated: 2026-11-02
+updated: 2026-11-03
 -->
 # 共享分工
 
@@ -20,6 +20,7 @@ updated: 2026-11-02
 - 前端传参（前端怎么组织、传哪些参数）不归任何后端仓库 bot；后端 bot 只对自己接口的契约负责。
 - 其余项目是用户自己的开源项目。
 - 所有项目开工都走 task-lifecycle。
+- 审查一律归质量审查：本机所有送审（规则、文稿、代码 commit 等），以及 task-lifecycle 里的外部审查者，都是质量审查；档位和时限见 `skill-evolution` 6.5。
 - 抄送 Bot 管理员只限三种情况：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。
 
 ## 规则吸纳
