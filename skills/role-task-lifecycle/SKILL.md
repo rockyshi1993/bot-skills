@@ -45,7 +45,8 @@ depends_on: 无
 - CAND 候选升格需用户逐条批准；不升版、不打 tag，除非用户明确同意。
 
 ## 送审节点
-- 送审档位（含代码 commit 和过渡期做法）见 `skill-evolution` 6.5：配了外部审查者时，由质量审查按 6.5 的档位审，不再另做独立复审；没配置时照 task-lifecycle 独立复审；什么叫「配了外部审查者」以 Task-lifecycle 定稿的口子为准。
+- 代码 commit 的送审档位见 `skill-evolution` 6.5。
+- task-lifecycle 的独立复审节点（清单以 task-lifecycle 自己的文件为准）：外部审查者按 `division` 通用规则的明文指定，是质量审查；口子发版后这些节点由质量审查做，不再另做独立复审，发版前照 task-lifecycle 独立复审。
 - 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
