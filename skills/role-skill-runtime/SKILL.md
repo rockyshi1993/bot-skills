@@ -1,18 +1,18 @@
 ---
 name: role-skill-runtime
 description: Skill-runtime 的做法：Skill 包运行时（空仓）主责范围与协作。接到 Skill 包/版本/lockfile/隔离执行/调用协议类任务时读。
-version: 0.2.8
+version: 0.2.9
 applies_to: 0.2.0
 owner_bot: skill-runtime
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-skill-runtime
-version: 0.2.8
+version: 0.2.9
 applies_to: 0.2.0
 owner_bot: skill-runtime
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 -->
 # role-skill-runtime
@@ -41,7 +41,7 @@ Skill 包格式、版本与 lockfile、信任与隔离执行、调用协议、�
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
 ## 送审节点
-- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余代码 commit 按 `skill-evolution` 6.5 的代码 commit 档位。
 - 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员

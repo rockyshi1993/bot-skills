@@ -1,18 +1,18 @@
 ---
 name: role-knowkit
 description: Knowkit 的做法：知识检索运行时（仅文档包）主责范围与协作。接到 RAG/Embedding/索引代际/知识 ACL/混合检索类任务时读。
-version: 0.3.4
+version: 0.3.5
 applies_to: 0.2.0
 owner_bot: knowkit
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-knowkit
-version: 0.3.4
+version: 0.3.5
 applies_to: 0.2.0
 owner_bot: knowkit
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 -->
 # role-knowkit
@@ -40,7 +40,7 @@ depends_on: 无
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
 ## 送审节点
-- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余代码 commit 按 `skill-evolution` 6.5 的代码 commit 档位。
 - 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员

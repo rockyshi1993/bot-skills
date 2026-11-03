@@ -4,7 +4,10 @@
 - skill-evolution 6.5：加代码 commit 档位（普通 commit 自查后推送前快审；发版、接口契约、跨仓库、数据库写操作全审）；质量审查不审自己，role-reviewer 改动和它提的规则建议由 Bot 管理员或 Task-lifecycle 复看。
 - role-reviewer：主责加代码 commit 审查；「只审高价值节点」改为审送审节点；外部审查者表述（配了外部审查者时由本 bot 复审，不再另做一轮独立复审）和利益回避复看方与新规则对齐。
 - role-task-lifecycle：协作接口里质量审查一条改为本机外部审查者就是质量审查（见 division 通用规则），流程本身的通用口子归 Task-lifecycle；送审节点「其余」改为配了外部审查者时由质量审查复审、不再另做独立复审，没配置时照独立复审，「配了」以 Task-lifecycle 定稿的口子为准。
-- 版本：division 0.2.21、skill-evolution 0.2.5、role-reviewer 0.2.2、role-task-lifecycle 0.2.7。
+- 按质量审查 cab5c80 审查整改：6.5 代码 commit 句改为先列全审四类，其余为普通 commit，一次推送多个 commit 合成一单快审（S2）；加过渡期做法：口子发版前同一 commit 只做一种审查，task-lifecycle 管的 commit 照走独立复审，全审四类仍送质量审查全审并代替那次独立复审（I3）；「质量审查不审自己」默认由 Bot 管理员复看，优先于「由质量审查审」（S3）。
+- division：通用规则补质量审查自己的技能和建议除外（S1）；路由表 review-dev 行补含代码 commit（S4）；reviewer 职责改为本机 task-lifecycle 的外部审查者并补代码 commit 审查（I4）。
+- role-task-lifecycle 送审节点改为直接引用 6.5 档位（I3）；27 个仓库 role 技能送审节点「其余照 task-lifecycle 独立复审」统一改为「其余代码 commit 按 skill-evolution 6.5 的代码 commit 档位」（I2）。
+- 版本：division 0.2.21、skill-evolution 0.2.5、role-reviewer 0.2.2、role-task-lifecycle 0.2.7；role-api-connectors 0.2.7、role-cachehub 0.2.6、role-capability-graph 0.2.8、role-chat 0.2.7、role-devcodex 0.2.7、role-docs 0.2.7、role-extraction-runtime 0.2.6、role-feishu-notify-extension 0.2.7、role-flex-rate-limit 0.2.6、role-flowkit 0.3.3、role-intent-runtime 0.2.8、role-knowkit 0.3.5、role-monsqlize 0.2.7、role-payment 0.2.7、role-permission-core 0.2.6、role-push 0.2.7、role-resource 0.2.8、role-response-cache-kit 0.2.6、role-route-core 0.2.6、role-schema-dsl 0.2.6、role-search 0.2.7、role-skill-runtime 0.2.9、role-smart-listing 0.2.8、role-user 0.2.7、role-vextjs 0.2.8、role-web-notify-bridge 0.1.3、role-zerotier-gateway 0.2.6。
 - 依据：用户 2026-11-03 09:23（北京时间）在 Bot 管理员私聊 t481u 回「采纳」，采纳 t479s2372、t480s2376 的分法。
 
 ## 0.3.64 — 2026-11-03（北京时间）

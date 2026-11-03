@@ -1,18 +1,18 @@
 ---
 name: role-smart-listing
 description: Smart-listing 的专用做法：智能上架服务的主责范围、开口信号、协作接口与停止条件。接到 smart-listing-dev 类任务时读。
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 owner_bot: smart-listing
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-smart-listing
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 owner_bot: smart-listing
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 -->
 # role-smart-listing
@@ -61,7 +61,7 @@ depends_on: 无
 | 与 Chat（分工表互列协作者） | Chat | 仅单向记录，目前无代码依赖 | — | smart-listing 的 `chat/conversations/*` 用本库 `chat_conversations` 集合（`src/types/chat.ts:3`、`_internal/chat/conversation-repository.ts:118`）；chat 仓库 `src/` 未搜到对 smart-listing 的调用或该集合 |
 
 ## 送审节点
-- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余代码 commit 按 `skill-evolution` 6.5 的代码 commit 档位。
 - 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员

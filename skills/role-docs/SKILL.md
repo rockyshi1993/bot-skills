@@ -1,18 +1,18 @@
 ---
 name: role-docs
 description: Docs 的专用做法：共享开发规范站（rspress）的主责范围、开口信号、协作接口与停止条件。接到 docs-dev 类任务，或涉及规范站结构、导航、冲突核验时读。
-version: 0.2.6
+version: 0.2.7
 applies_to: 0.2.0
 owner_bot: docs
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-docs
-version: 0.2.6
+version: 0.2.7
 applies_to: 0.2.0
 owner_bot: docs
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 -->
 # role-docs
@@ -45,7 +45,7 @@ depends_on: 无
 - Docs 发现源码与文档冲突时，先核验源码事实再改文档，并把结论回给对应服务 bot。
 
 ## 送审节点
-- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余代码 commit 按 `skill-evolution` 6.5 的代码 commit 档位。
 - 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员

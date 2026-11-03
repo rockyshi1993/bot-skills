@@ -1,18 +1,18 @@
 ---
 name: role-flowkit
 description: Flowkit 的做法：工作流编排运行时（空仓）主责范围与协作。接到工作流编排/超时预算/失败策略/RD-* 基线类任务时读。
-version: 0.3.2
+version: 0.3.3
 applies_to: 0.2.0
 owner_bot: flowkit
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-flowkit
-version: 0.3.2
+version: 0.3.3
 applies_to: 0.2.0
 owner_bot: flowkit
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 -->
 # role-flowkit
@@ -41,7 +41,7 @@ depends_on: 无
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
 ## 送审节点
-- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余代码 commit 按 `skill-evolution` 6.5 的代码 commit 档位。
 - 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员

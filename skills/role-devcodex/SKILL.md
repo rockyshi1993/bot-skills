@@ -1,18 +1,18 @@
 ---
 name: role-devcodex
 description: DevCodex 的做法：devcodex 项目重构中、暂不承担职责。被派到编码规范、技能内容、宿主投影或 devcodex 发版类任务时读，先停下转给用户。
-version: 0.2.6
+version: 0.2.7
 applies_to: 0.2.0
 owner_bot: devcodex
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-devcodex
-version: 0.2.6
+version: 0.2.7
 applies_to: 0.2.0
 owner_bot: devcodex
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 -->
 # role-devcodex
@@ -37,7 +37,7 @@ depends_on: 无
 
 
 ## 送审节点
-- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余代码 commit 按 `skill-evolution` 6.5 的代码 commit 档位。
 - 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员

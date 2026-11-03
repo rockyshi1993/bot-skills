@@ -1,18 +1,18 @@
 ---
 name: role-resource
 description: Resource 的专用做法：上传、OSS、资源类型与 Smart Listing 资源服务的主责范围、开口信号、协作接口与停止条件。接到 resource-dev 类任务时读。
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 owner_bot: resource
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-resource
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 owner_bot: resource
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 -->
 # role-resource
@@ -51,7 +51,7 @@ depends_on: 无
 | 服务规范同步 | Docs | 本服务自己同步更新 docs，Docs 维护站点结构、导航并核验冲突 | 受影响页面 | `AGENTS.md` 执行规则 2 |
 
 ## 送审节点
-- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余代码 commit 按 `skill-evolution` 6.5 的代码 commit 档位。
 - 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员

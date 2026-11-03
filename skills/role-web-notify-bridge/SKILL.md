@@ -1,18 +1,18 @@
 ---
 name: role-web-notify-bridge
 description: Web-notify-bridge 的做法：通用网页通知浏览器扩展（无连接器平台的新消息、回复、@我、新帖推给 bot）的主责范围、开口信号、协作接口与停止条件。接到 web-notify-bridge-dev 类任务时读。
-version: 0.1.2
+version: 0.1.3
 applies_to: 0.2.0
 owner_bot: web-notify-bridge
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: division
 ---
 <!-- bot-skills-meta
 name: role-web-notify-bridge
-version: 0.1.2
+version: 0.1.3
 applies_to: 0.2.0
 owner_bot: web-notify-bridge
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: division
 -->
 # role-web-notify-bridge
@@ -51,7 +51,7 @@ depends_on: division
 | 某平台事件该由哪个 bot 接收处理 | Bot 管理员 | 平台、事件类型、建议接收方 |
 
 ## 送审节点
-- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余照 task-lifecycle 独立复审。
+- 接口契约或对外导出冻结前、含破坏性变更的发版前，送质量审查全审；其余代码 commit 按 `skill-evolution` 6.5 的代码 commit 档位。
 - 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
