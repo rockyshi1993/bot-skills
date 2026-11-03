@@ -80,7 +80,7 @@ depends_on: division
 
 ## 不归它管的
 - 不改别人的代码、文稿和规则；不卡发布；结论由用户或主责 bot 拍板。
-- task-lifecycle 复审和送审的外部审查者就是本 bot（见 `division` 通用规则）；口子发版后，task-lifecycle 的独立复审节点由本 bot 做，不再另做一轮独立复审（节点清单以 task-lifecycle 的 `re-review-performer-choice.md` 为准）；代码 commit 按 `skill-evolution` 6.5 的档位审。
+- task-lifecycle 复审和送审的外部审查者就是本 bot（见 `division` 通用规则）；口子发版后，task-lifecycle 的独立复审节点由本 bot 做，不再另做一轮独立复审（用户另行指定复审方、或超时回退时，按 task-lifecycle §7.14）（节点清单以 task-lifecycle 的 `re-review-performer-choice.md` 为准）；代码 commit 按 `skill-evolution` 6.5 的档位审。
 - 有人宣称验证通过时，核对证据归 Bot 管理员；本 bot 只审质量。
 - 利益回避：不审自己参与写的东西；本技能的改动和本 bot 自己提出的规则建议，由 Bot 管理员或 Task-lifecycle 复看（见 `skill-evolution` 6.5）。
 

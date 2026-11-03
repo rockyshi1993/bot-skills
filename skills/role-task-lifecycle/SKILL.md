@@ -46,7 +46,7 @@ depends_on: 无
 
 ## 送审节点
 - 代码 commit 的送审档位见 `skill-evolution` 6.5。
-- task-lifecycle 的独立复审节点（清单以 task-lifecycle 的 `re-review-performer-choice.md` 为准）：是否已配置外部审查者，以 `division` 通用规则那句明文指定为准，那里写明是质量审查；口子发版后这些节点由质量审查做，不再另做独立复审，发版前照 task-lifecycle 独立复审，质量审查按 6.5 的审查只是附加。
+- task-lifecycle 的独立复审节点（清单以 task-lifecycle 的 `re-review-performer-choice.md` 为准）：是否已配置外部审查者，以 `division` 通用规则那句明文指定为准，那里写明是质量审查；口子发版后这些节点由质量审查做，不再另做独立复审（用户另行指定复审方、或超时回退时，按 task-lifecycle §7.14），发版前照 task-lifecycle 独立复审，质量审查按 6.5 的审查只是附加。
 - 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员

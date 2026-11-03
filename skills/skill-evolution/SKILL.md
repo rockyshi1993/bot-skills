@@ -87,7 +87,7 @@ updated: 2026-11-03
 - 超时继续时，在交付记录写「未经审查（送审时间 hh:mm）」；质量审查事后补审，补审有阻塞项按复审处理。超时后迟到的审查结论算补审，不算重复审查；配了外部审查者时，task-lifecycle 独立复审节点的超时和回退以 task-lifecycle §7.14 为准。
 - 同一版本已经做过的审查，档位不低于这个节点的要求（全审可以顶快审，快审不能顶全审），才算已审，不用再送。
 - 代码 commit：发版、接口契约改动、跨仓库改动、数据库写操作这四类走全审；其余都算普通 commit，由仓库 bot 自己检查，推送前送质量审查快审，一次推送的多个 commit 合成一单快审。时限和超时继续按上面两条。
-- 代码 commit 的档位从本批发布起生效，和 task-lifecycle 的外部审查者口子是否发版无关。口子只管 task-lifecycle 的独立复审节点（节点清单以 task-lifecycle 的 `re-review-performer-choice.md` 为准），不含 commit 和代码审查：口子发版后，这些节点由质量审查做，不再另做独立复审；发版前照 task-lifecycle 现有的独立复审，质量审查按本节做的审查只是附加，不顶替独立复审。
+- 代码 commit 的档位从本批发布起生效，和 task-lifecycle 的外部审查者口子是否发版无关。口子只管 task-lifecycle 的独立复审节点（节点清单以 task-lifecycle 的 `re-review-performer-choice.md` 为准），不含 commit 和代码审查：口子发版后，这些节点由质量审查做，不再另做独立复审（用户另行指定复审方、或超时回退时，按 task-lifecycle §7.14）；发版前照 task-lifecycle 现有的独立复审，质量审查按本节做的审查只是附加，不顶替独立复审。
 - 自我进化的技能由质量审查审，不自审。
 - 质量审查不审自己：`role-reviewer` 的改动，以及质量审查自己提出的规则建议，默认由 Bot 管理员复看，Bot 管理员不可用时由 Task-lifecycle 复看；这条优先于上面「自我进化的技能由质量审查审」那条。
 - 改 `skill-evolution`、`role-self-evolution` 一律全审；超时不能自己继续，等审查结论或用户拍板（用户本人亲口定的规则仍按上表第三行）。
