@@ -3,7 +3,8 @@
 - division 通用规则：本机所有送审和 task-lifecycle 的外部审查者都是质量审查。
 - skill-evolution 6.5：加代码 commit 档位（普通 commit 自查后推送前快审；发版、接口契约、跨仓库、数据库写操作全审）；质量审查不审自己，role-reviewer 改动和它提的规则建议由 Bot 管理员或 Task-lifecycle 复看。
 - role-reviewer：主责加代码 commit 审查；「只审高价值节点」改为审送审节点；外部审查者表述和利益回避复看方与新规则对齐。
-- 版本：division 0.2.21、skill-evolution 0.2.5、role-reviewer 0.2.2。
+- role-task-lifecycle：协作接口里质量审查一条改为本机外部审查者就是质量审查（见 division 通用规则），流程本身的通用口子归 Task-lifecycle；送审节点「其余」改为没配置外部审查者时照独立复审。
+- 版本：division 0.2.21、skill-evolution 0.2.5、role-reviewer 0.2.2、role-task-lifecycle 0.2.7。
 - 依据：用户 2026-11-03 09:23（北京时间）在 Bot 管理员私聊 t481u 回「采纳」，采纳 t479s2372、t480s2376 的分法。
 
 ## 0.3.64 — 2026-11-03（北京时间）
