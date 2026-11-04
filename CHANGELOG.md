@@ -1,4 +1,4 @@
-## 0.3.71 — 2026-11-04（北京时间）（待发布）
+## 0.3.71 — 2026-11-04（北京时间）（Codex 本机已部署；远端未发布）
 
 - Version recurring procedures as role-attached references with stable owner.task keys; separate private mappings, accounts, run state and receipts from distributed sources.
 - Add personal-assistant for the existing daily morning brief, calendar/mail reads and Gmail additive labels only; preserve existing task IDs and prohibit inferred mail/calendar writes.
