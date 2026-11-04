@@ -22,7 +22,11 @@
         "object",
         "null"
       ],
-      "properties": {"complete": {"type": "boolean"}}
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        }
+      }
     },
     "entries": {
       "type": "array",
@@ -62,8 +66,328 @@
               "send-unknown"
             ]
           },
-          "artifactHash": {"type": ["string", "null"]},
-          "receipt": {"type": ["string", "null"]}
+          "artifactHash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "receipt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "CandidateEvidenceBase": {
+      "type": "object",
+      "required": [
+        "platform",
+        "postId",
+        "account",
+        "observedAt",
+        "sourceRef"
+      ],
+      "properties": {
+        "platform": {
+          "const": "x"
+        },
+        "postId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "account": {
+          "type": "string",
+          "pattern": "^@?[a-zA-Z0-9_]{1,15}$"
+        },
+        "observedAt": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Epoch milliseconds; runtime requires current evidence within 15 minutes."
+        },
+        "sourceRef": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Actual readable tool or file receipt; whitespace is rejected by runtime."
+        }
+      }
+    },
+    "CandidateEligibility": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CandidateEvidenceBase"
+        },
+        {
+          "type": "object",
+          "required": [
+            "explicitRecommendation",
+            "matchesOwnedProject",
+            "ownedProject",
+            "projectId",
+            "projectRef"
+          ],
+          "properties": {
+            "explicitRecommendation": {
+              "type": "boolean"
+            },
+            "matchesOwnedProject": {
+              "type": "boolean"
+            },
+            "ownedProject": {
+              "type": "boolean"
+            },
+            "projectId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "projectRef": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "CandidateIdentity": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CandidateEvidenceBase"
+        },
+        {
+          "type": "object",
+          "required": [
+            "verified",
+            "provider",
+            "tabId",
+            "url"
+          ],
+          "properties": {
+            "verified": {
+              "type": "boolean"
+            },
+            "provider": {
+              "const": "codex-embedded"
+            },
+            "tabId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      ]
+    },
+    "CandidateThread": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CandidateEvidenceBase"
+        },
+        {
+          "type": "object",
+          "required": [
+            "tabId",
+            "readStatus",
+            "complete",
+            "allRepliesExpanded",
+            "hasHiddenReplies",
+            "truncated",
+            "ownReplyFound",
+            "ownReplyIds"
+          ],
+          "properties": {
+            "complete": {
+              "type": "boolean"
+            },
+            "allRepliesExpanded": {
+              "type": "boolean"
+            },
+            "hasHiddenReplies": {
+              "type": "boolean"
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "ownReplyFound": {
+              "type": "boolean"
+            },
+            "tabId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "readStatus": {
+              "enum": [
+                "ok",
+                "failed",
+                "unknown"
+              ]
+            },
+            "ownReplyIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CandidateConversation": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CandidateEvidenceBase"
+        },
+        {
+          "type": "object",
+          "required": [
+            "tabId",
+            "readStatus",
+            "complete",
+            "truncated",
+            "result",
+            "ownReplyFound",
+            "query"
+          ],
+          "properties": {
+            "complete": {
+              "type": "boolean"
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "ownReplyFound": {
+              "type": "boolean"
+            },
+            "tabId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "readStatus": {
+              "enum": [
+                "ok",
+                "failed",
+                "unknown"
+              ]
+            },
+            "result": {
+              "enum": [
+                "none",
+                "own-reply",
+                "unknown"
+              ]
+            },
+            "query": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "CandidateLedgerCheck": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/CandidateEvidenceBase"
+        },
+        {
+          "type": "object",
+          "required": [
+            "owner",
+            "readStatus",
+            "ownershipKnown",
+            "result",
+            "ledgerDigest"
+          ],
+          "properties": {
+            "owner": {
+              "enum": [
+                "oss-promotion",
+                "x-community"
+              ]
+            },
+            "readStatus": {
+              "enum": [
+                "ok",
+                "failed",
+                "unknown"
+              ]
+            },
+            "ownershipKnown": {
+              "type": "boolean"
+            },
+            "result": {
+              "enum": [
+                "absent",
+                "candidate",
+                "conflict",
+                "unknown"
+              ]
+            },
+            "ledgerDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "description": "SHA256 of JSON.stringify of the exact parsed ledger snapshot."
+            }
+          }
+        }
+      ]
+    },
+    "CandidateProofV1": {
+      "type": "object",
+      "description": "One X post only; does not upgrade global history or authorize publishing. Validate with this fragment, not the enclosing legacy ledger.",
+      "required": [
+        "schemaVersion",
+        "platform",
+        "postId",
+        "account",
+        "eligibility",
+        "identity",
+        "thread",
+        "conversation",
+        "ledgerChecks"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "platform": {
+          "const": "x"
+        },
+        "postId": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "account": {
+          "type": "string",
+          "pattern": "^@?[a-zA-Z0-9_]{1,15}$"
+        },
+        "eligibility": {
+          "$ref": "#/$defs/CandidateEligibility"
+        },
+        "identity": {
+          "$ref": "#/$defs/CandidateIdentity"
+        },
+        "thread": {
+          "$ref": "#/$defs/CandidateThread"
+        },
+        "conversation": {
+          "$ref": "#/$defs/CandidateConversation"
+        },
+        "ledgerChecks": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/CandidateLedgerCheck"
+          },
+          "description": "Exactly one current snapshot receipt for each owner; runtime checks unique ownership, matching scope, time and digest."
         }
       }
     }

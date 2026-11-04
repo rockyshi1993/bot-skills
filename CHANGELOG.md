@@ -1,3 +1,10 @@
+## 0.3.73 — 2026-11-04（北京时间）（待发布）
+
+- Add draft-only candidate-scoped reply checks using both ledger snapshots, current account identity, complete original-thread reads and account-conversation evidence; keep known conflicts ahead of unknown historical coverage.
+- Preserve legacy global dedup behavior and global coverage fields; add read-only evidence validation, schema, and positive/negative tests to the main test entry point.
+- Clarify that Open Source Promotion does not manage X Community operations, schedules, runtime repairs, ledgers, or rules. Keep production schedules and the existing 0.3.71 installation unchanged.
+- 依据：用户消息 01a1a43d-c4b3-7241-8907-e11a99e148b2 要求同步逐候选原帖查重、明确不代管X社区、排期不变且只写稿不发布；01a1a43e-bd42-7240-8b9b-93b15f320e8f 授权联系维护者并跟进。
+
 ## 0.3.72 — 2026-11-04（北京时间）（职责源码发布；Codex 本机保留 0.3.71）
 
 - Restrict X Community to the current chat's embedded X tab API; prohibit native desktop takeover, getApp, global mouse/keyboard control, cross-window/chat switching, and automatic fallback.

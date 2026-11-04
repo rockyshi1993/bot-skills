@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceVersion": "0.3.71",
+  "sourceVersion": "0.3.73",
   "tasks": [
     {
       "taskKey": "daily-news.morning-news",
