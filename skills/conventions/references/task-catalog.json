@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceVersion": "0.3.76",
+  "sourceVersion": "0.3.77",
   "tasks": [
     {
       "taskKey": "daily-news.morning-news",
@@ -96,6 +96,7 @@
         "conventions/references/routines-common.md",
         "conventions/references/run.schema.json",
         "role-wechat-mp/references/routines/execution-contract.md",
+        "role-wechat-mp/references/routines/editorial.md",
         "role-wechat-mp/references/scripts/routine-state.cjs"
       ]
     },
@@ -107,6 +108,7 @@
         "conventions/references/routines-common.md",
         "conventions/references/run.schema.json",
         "role-wechat-mp/references/routines/execution-contract.md",
+        "role-wechat-mp/references/routines/editorial.md",
         "role-wechat-mp/references/scripts/routine-state.cjs"
       ]
     },
@@ -118,6 +120,7 @@
         "conventions/references/routines-common.md",
         "conventions/references/run.schema.json",
         "role-wechat-mp/references/routines/execution-contract.md",
+        "role-wechat-mp/references/routines/editorial.md",
         "role-wechat-mp/references/scripts/routine-state.cjs"
       ]
     },
@@ -129,6 +132,7 @@
         "conventions/references/routines-common.md",
         "conventions/references/run.schema.json",
         "role-wechat-mp/references/routines/execution-contract.md",
+        "role-wechat-mp/references/routines/editorial.md",
         "role-wechat-mp/references/scripts/routine-state.cjs"
       ]
     },

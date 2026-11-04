@@ -21,7 +21,9 @@
 
 日报：前一个完整北京时间自然日[昨日00:00,今日00:00)，并附前7个完整自然日[今日-7日00:00,今日00:00)。周报：周一运行时前7个完整北京时间自然日，同样半开区间；延迟恢复仍使用原计划日期窗口，不能悄然滚动窗口。
 
-每次记录windowStart/windowEnd/timezone、平台统计时区、截止时间、数据延迟说明、账号和来源；逐页保存page/cursor、实际文章ID、返回数、下一页及终止证据。只有读到明确终页并覆盖窗口才记coverage=complete，否则partial/unknown并列缺口。重复文章按账号原始ID+文章ID去重，统计所有实际文章，不限定7篇或假定35篇；平台与本地manifest不一致按平台证据标注差异。缺字段为unknown，不能填零；分母为零写不适用。平台无有界读取/分页能力时明确限制，不以首页冒充完整七日数据。
+每次记录windowStart/windowEnd/timezone、平台统计时区、截止时间、数据延迟说明、账号和来源；逐页保存page/cursor、实际文章ID、返回数、下一页及终止证据。只有读到明确终页并覆盖窗口才记coverage=complete，否则partial/unknown并列缺口。重复文章按账号原始ID+文章ID去重，统计所有实际文章，不限定7篇或假定28/35篇；平台与本地manifest不一致按平台证据标注差异。缺字段为unknown，不能填零；分母为零写不适用。平台无有界读取/分页能力时明确限制，不以首页冒充完整七日数据。
+
+编辑与可比快照完整口径见[editorial.md](editorial.md)。原09:00日报采集D+1/D+7（北京时间发表日期加1/7天09:00），分别记录发表、计划/实际采集、统计截止/覆盖和延迟；采集年龄不证明数据覆盖。自然日发生数与发表组累计快照分开，实际序位/有效年龄/读者任务分组，未知覆盖不进同龄结论，晚到分列。分享与阅读只取同窗口双字段完备文章，显示有效/缺失数，不混分子分母、不倒推旧快照。
 
 ## 运行状态与恢复
 
@@ -35,7 +37,7 @@
 
 指定稿索引留data/specified-manuscripts.json：每项sourcePath、内容sha256、issueDate、status（available/reserved/used）、reservedBy、usedAt及关联manifest。源文件不存在写missing；使用前核对版本。领取后先reserved，不能因已读就used；只有对应后台草稿已回读验证、版本一致时记used。只完成本地稿件保留reserved并记录本地完成，失败重用同版本，不重复创建期次。
 
-manifest记录期次、文章顺序、每份正文/媒体sha256、整体artifactHash、templateVersion、sourceVersion、来源证据和声明/音频/标签状态。送审包使用该不可变版本；审查请求记录reviewId、requestedAt、档位、材料哈希、结果及receiptPath。改正文、媒体、数据或结构使原回执失效，重新送审。
+manifest记录期次、四篇顺序、每份正文/媒体sha256、整体artifactHash、templateVersion、sourceVersion、选题卡/来源证据和声明/标签/合集状态。单独配音制作、上传和审核已取消，不作为存稿/定时前置；原生听读未核验则记录未知，不伪造音频已验。送审包使用该不可变版本；审查请求记录reviewId、requestedAt、档位、材料哈希、结果及receiptPath。改正文、媒体、数据或结构使原回执失效，重新送审。
 
 文章按role-wechat-mp送质量审查；周复盘首期/结构或来源变化全审，稳定结构按skill-evolution §6.5执行；日报按交付自查。允许必要送审和升级跨聊天，最终用户交付仍在当前聊天。通道未验证记not-submitted，不能冒充超时；实际送审后快审15分钟/全审2小时的超时处理严格引用共享技能，记录“未经审查（送审时间 hh:mm）”，不得将实施批准当作文章auto发布免审。
 

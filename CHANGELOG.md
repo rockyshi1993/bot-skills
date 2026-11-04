@@ -1,3 +1,10 @@
+## 0.3.77 — 2026-11-04（北京时间）（待发布）
+
+- Adopt four daily WeChat articles, relevant-hotspot-first research, evidence-based headline selection and cross-day research reserves.
+- Remove separately produced narration as a draft or schedule prerequisite; retain review, account, scan, duplicate-send and privacy boundaries.
+- Replace rigid length and layout rules with editorial guidance; synchronize paired-sample metrics, comparable snapshots and action-oriented weekly review across all four routine dependencies.
+- 依据：用户消息01a1a515-e8ab-71f2-8b01-b36e20d09fa4采纳完整方案，01a1a574-c1bb-7eb0-bfad-4f9d403abd21要求继续实施并送质量审查；旧发布及私有任务映射保留。
+
 ## 0.3.76 — 2026-11-04（北京时间）（待发布）
 
 - Add Bot-skills as the repository and shared-rule maintainer; make Self-evolution a repository-free research role with direct engineering handoffs and effect verification.
