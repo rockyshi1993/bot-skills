@@ -1,3 +1,9 @@
+## 0.3.72 — 2026-11-04（北京时间）（职责源码发布；Codex 本机保留 0.3.71）
+
+- Restrict X Community to the current chat's embedded X tab API; prohibit native desktop takeover, getApp, global mouse/keyboard control, cross-window/chat switching, and automatic fallback.
+- Require current tab/account read evidence; keep unavailable persistent profile identity and future scheduled execution unverified.
+- 依据：用户消息 01a1a42e-9924-7fa2-a80a-01e1f6c41fb2 明确只连接当前Codex内置X标签页、禁止桌面控制并写入职责。
+
 ## 0.3.71 — 2026-11-04（北京时间）（源码已同步，Codex 本机已部署）
 
 - Version recurring procedures as role-attached references with stable owner.task keys; separate private mappings, accounts, run state and receipts from distributed sources.

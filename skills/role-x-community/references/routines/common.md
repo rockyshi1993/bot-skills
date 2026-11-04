@@ -1,7 +1,7 @@
 # 常规任务执行约定
 
 1. 核对固定bot=x-community及当前Hook项目根。读本轮技能、当前已发布角色附属执行定义、routines/reliability.md及本次逻辑key说明；以reliability.md的新运行契约为准，旧检查器不再执行永久占位逻辑。
-2. 仅用当前聊天Codex内置浏览器维护x.com，同一tab/profile、账号、读取回执均须验证；禁止外部窗口、Playwright独立context、系统/CLI浏览器降级。queued仅证明打开请求，能力缺失保存blocked；不误报已登录或无新互动。
+2. 按role-x-community的「Codex 内置 X 标签页」边界，只通过当前聊天内置X标签页专用接口读取，核对同一tab、URL、账号和真实回执；禁止原生桌面接管/getApp/全局鼠标键盘、切换其他窗口或聊天，以及外部浏览器、独立context、系统/CLI浏览器降级。queued仅证明连接请求；接口不可用即blocked，不自动换工具降级。未暴露的持久profile标识如实未知，不把临时binding ID当profile；不误报已登录或无新互动。
 3. 用routines-runtime.cjs并显式传--runtime-root绝对路径先plan，处理alerts及受控换季，再逐项claim。<physical-id>和<physical-id>物理唤醒都可分派五逻辑key；三项合并ID保持PAUSED，逻辑职责继续执行。busy/空触发静默，时区/状态异常独立报告一次。
 4. 新统一状态data/runtime-v2.json单写、原子提交，保留null历史与旧文件。互动按真实cursor合并逾期区间；未知首次只建基线。实际内嵌读取后platform-observe登记身份/覆盖，并最多每日保存一次带日期的真实快照，保留跨周序列。
 5. claim租约30分钟，运行期间可renew，超时后新attempt续跑且旧token失效。周报/长帖24小时内允许一次延迟执行，互动合并，超过截止记missed；不回放旧宿主历史。blocked每attempt单独保存，冷却后受控续跑，失败不算业务成功。

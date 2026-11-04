@@ -1,7 +1,7 @@
 ---
 name: role-x-community
 description: X 社区的专用做法：以用户 X 账号涨粉为核心目标，负责回复、主动评论、日常帖与长帖、互动汇总、每周涨粉数据复盘与自我进化的主责范围、开口信号、协作接口与停止条件。接到 x-community-dev 类任务时读。
-version: 0.1.8
+version: 0.1.9
 applies_to: 0.2.0
 owner_bot: x-community
 updated: 2026-11-04
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-x-community
-version: 0.1.8
+version: 0.1.9
 applies_to: 0.2.0
 owner_bot: x-community
 updated: 2026-11-04
@@ -43,7 +43,15 @@ depends_on: division, skill-evolution
 - [x-community.growth-weekly](references/routines/growth-weekly.md)。
 - 本机ID、聊天、账号、运行态和日志留私有映射；附属资源经发布核验后才切引用。
 
-- 只管用户本人X账号；Codex中仅使用内置浏览器，核验同一内嵌页和身份，不外部开窗或独立context降级；边界见conventions。
+- 只管用户本人X账号；Codex中的标签页操作边界见下节，并遵守conventions。
+
+### Codex 内置 X 标签页
+- 只通过当前聊天内置浏览器的标签页专用接口连接现有 X 标签页；核对同一 tab、x.com URL、预期账号及本轮真实读取回执。
+- 不使用原生桌面接管、getApp、全局鼠标键盘，也不切换其他窗口或聊天；仅在 Codex 窗口中点击不代表符合标签页专用接口要求。
+- 标签页连接或读取不可用时记录 blocked，保留已取得的证据；不自动降级到桌面控制、外部浏览器或独立 context。
+- 宿主未暴露持久 profile 标识时如实记录未知；临时 browser binding ID 不作持久 profile 证据。同轮重连成功不外推为未来定时任务或冷恢复已验证。
+
+### 内容与互动
 - 回复：别人对用户帖子、评论的回复和追问，含开源推广发出的推广帖下面的回复；按规则文件分成直接回、给草稿、不回三类。
 - 主动评论：在相关英文技术帖下留有实质内容的评论，目的是让对口的人看到并关注；不附链接、不推广项目。
 - 日常帖和长帖：技术观点帖，不点名、不暗示用户的项目，不附链接。
