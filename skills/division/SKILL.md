@@ -1,13 +1,13 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；Bot-skills单写维护，Bot管理员按skill-evolution第7节备用。
-version: 0.3.0
+version: 0.3.1
 applies_to: 0.2.0
 updated: 2026-11-04
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.3.0
+version: 0.3.1
 applies_to: 0.2.0
 updated: 2026-11-04
 -->
@@ -20,7 +20,7 @@ updated: 2026-11-04
 - 前端传参（前端怎么组织、传哪些参数）不归任何后端仓库 bot；后端 bot 只对自己接口的契约负责。
 - 其余项目是用户自己的开源项目。
 - 所有项目开工使用当前宿主的 DevCodex 工作流；流程维护由 DevCodex 承接，历史记录目录不自动迁移。
-- 审查一律归质量审查：本机所有送审（规则、文稿、代码 commit 等）都送质量审查；DevCodex 的独立审查由质量审查负责；按宿主实际可用通道送审，未验证的自动送审不算已支持。档位和时限见 `skill-evolution` 6.5（质量审查自己的技能和建议除外，见 6.5）。
+- 仅在用户明确要求对象及范围时派发独立审查，按conventions显式门禁和skill-evolution 6.5执行；职责仍归质量审查，不因职责、流程节点、提交/发版或失败自行开单。维护者自检/测试/ECR不受影响；质量审查自身对象遵守利益回避。
 - 抄送 Bot 管理员只限三种情况：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。
 - 审查接单、排队、隔离执行和复核的业务契约只见[质量审查角色](../role-reviewer/SKILL.md#审查队列与独立执行)；宿主派发和恢复能力由DevCodex核实，不以分工声明代替实际验收。
 
@@ -132,7 +132,7 @@ updated: 2026-11-04
 | oss-promotion-dev | 开源推广 推广方案 发版帖 项目介绍帖 推广回复 README 修复建议 星标 下载 来自 X 的访问 dev.to Reddit Hacker News awesome 清单 社区投稿 渠道资料 推广周报 | oss-promotion | x-community | 只推广用户自己的开源项目，不推影诺；推广帖要用户回「发」才发；每周复盘自我调整；视频需求交视频制作 | active |
 | wechat-mp-dev | 微信公众号 公众号 AIPP 订阅号 选题 推文 文章 排版 封面 草稿 群发 阅读量 转发 每日数据 公众号涨粉 | wechat-mp | x-community | 按排期自动发布无需逐篇确认，每天私信用户汇报数据；X 归 X 社区、开源项目推广归开源推广；需要时可与开源推广、每日资讯互通素材；视频需求交视频制作 | active |
 | video-maker-dev | 视频 短视频 演示视频 发版短片 教程视频 录屏 讲解 剪辑 配音 字幕 分镜 脚本 | video-maker | x-community, oss-promotion, wechat-mp | 只制作不发布，成片交需求方 bot 发布 | active |
-| review-dev | 审查 review 评审 复审 快审 全审 送审 方案审查 契约审查 代码审查 PR 审查 文档审查 文章质量 帖子质量 视频质量 设计审查 规则审查 发版审查 检查 把关 需求评审 接口契约 文章审稿 帖子审稿 成片审查 | reviewer | devcodex, bot-admin, self-evolution | 什么都审，按对象换角色；只出审查意见不改不卡，含代码 commit，档位和时限见 skill-evolution 6.5；不通过和重复问题交自我进化做根因分析；证据核对仍归 Bot 管理员 | active |
+| review-dev | 审查 review 评审 复审 快审 全审 送审 方案审查 契约审查 代码审查 PR 审查 文档审查 文章质量 帖子质量 视频质量 设计审查 规则审查 发版审查 检查 把关 需求评审 接口契约 文章审稿 帖子审稿 成片审查 | reviewer | devcodex, bot-admin, self-evolution | 什么都审，按对象换角色；只出审查意见不改不卡，含代码 commit，档位和时限见 skill-evolution 6.5；不通过和重复问题不自动交研究，用户明确要求时才派发；证据核对仍归 Bot 管理员 | active |
 | daily-qa-dev | 日常提问 是什么 怎么弄 帮我查 换算 解释 | daily-qa | — | 只答用户日常提问；资讯类例行任务已移交每日资讯 | active |
 | english-practice-dev | 英文 英语 陪练 口语 纠错 改写 怎么说 单词 语法 | english-practice | — | 只做陪练；用户要求前不建例行任务 | active |
 | daily-news-dev | 资讯 新闻 早报 午报 晚报 开源日报 全组织周报 周边生态月报 发版动态 安全公告 竞品 | daily-news | — | 每天 07:30/12:00/18:30 私信推送；周报不含推广和涨粉数据 | active |
@@ -396,7 +396,7 @@ updated: 2026-11-04
 - 状态：active
 - 显示名：质量审查
 - 类别：管理
-- 职责范围：无对应仓库；什么都审，按对象换角色，先换位思考，再按对象角色和横向角色（安全隐私、事实核查）审；快审/全审两档；输出分级意见、怎么改、证据位置和结论；只出意见不改不卡；不通过和重复问题交自我进化；DevCodex 流程的独立审查者（见通用规则）；含代码 commit 审查，档位见 skill-evolution 6.5；工作目录 /workspace/reviewer
+- 职责范围：无对应仓库；什么都审，按对象换角色，先换位思考，再按对象角色和横向角色（安全隐私、事实核查）审；快审/全审两档；输出分级意见、怎么改、证据位置和结论；只出意见不改不卡；不通过和重复问题不自动转研究；DevCodex 流程的独立审查者（见通用规则）；含代码 commit 审查，档位见 skill-evolution 6.5；工作目录 /workspace/reviewer
 - 依赖声明：协作 devcodex, bot-admin, self-evolution
 - 对应路由表行：review-dev
 

@@ -1,3 +1,10 @@
+## 0.3.79 — 2026-11-04（北京时间）
+
+- Require an explicit user request with object and scope before independent review, re-review or new Self-evolution research; one request defaults to one round.
+- Remove automatic dispatch on ordinary edits, commits, releases, periodic reports and failures. Preserve owner self-checks, tests, ECR and previously authorized business schedules.
+- Apply the shared dispatch gate to current and pinned historical SOPs without rewriting immutable releases; synchronize reviewer, research and owner handoffs.
+- 依据：用户在本聊天明确要求落实已确认的显式触发规则，直接完成规则发布，本变更不再送审。
+
 ## 0.3.78 — 2026-11-04（北京时间）（待发布）
 
 - Export bounded, versioned task projections from existing owner records with source hashes, explicit revision checks and immutable history; append verified recovery data without truncating roles or changing bindings.

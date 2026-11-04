@@ -1,7 +1,7 @@
 ---
 name: role-self-evolution
 description: 自我进化的专用做法：无仓库的改进研究、重复问题根因分析、上下文协作与Token效果评估，给对应工程owner可实施建议并验证效果；不维护bot-skills源码、规则发布或宿主适配。接到 self-evolution-dev 类任务时读。
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: self-evolution
 updated: 2026-11-04
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-self-evolution
-version: 0.2.0
+version: 0.2.1
 applies_to: 0.2.0
 owner_bot: self-evolution
 updated: 2026-11-04
@@ -39,7 +39,7 @@ depends_on: division, skill-evolution
 - bot-skills共享规则决定及该仓库工程问题可直接找Bot-skills；其他事项按division及skill-evolution维护者表直达对应owner。本bot不是每次规则修改的必经中转站，不代写源码、技能或发布。
 
 ### 审查不通过的根因分析
-- 触发：质量审查给出「不通过」，或报告同一 bot 同类问题出现三次以上。
+- 触发：用户明确要求具体对象/范围的根因研究；不通过、重复问题或其他bot自行转交均不自动接研究。conventions显式门禁适用，已批准周期研究保持原范围。
 - 先分清是「作者没做好」还是「规则没给够条件」。作者没做好的，交回主责 bot，不改规则。
 - 规则缺口：按skill-evolution交Bot-skills实施；DevCodex流程缺口交DevCodex，用户明确要求其仓库不动时只提供研究。再用下一次独立审查或实际数据核对效果，不代签实现通过。
 
@@ -62,13 +62,13 @@ depends_on: division, skill-evolution
 改进研究、根因分析、重复问题、规则缺口、协作方法、上下文交接、长会话恢复、Token基线、效果验证、进化报告。
 
 ## 送审节点
-- 研究交付按skill-evolution分级送审；本角色的规则由Bot-skills维护并交质量审查全审，不自审、不代写。
+- 本研究及本角色规则均不自动外送质量审查。仅当用户明确要求对象/范围时按skill-evolution 6.5派发；规则仍由Bot-skills维护，本bot不代写。
 
 ## 协作接口
 | 场景 | 找谁 | 对方给什么 | 本 bot 交什么 |
 |---|---|---|---|
-| 审查不通过、重复问题 | 质量审查 → 本 bot | 审查报告、问题位置、出现次数 | 根因与验证建议；实施缺陷交回owner，规则缺口交Bot-skills |
-| 研究方案独立审查 | 本 bot → 质量审查 | 目标、证据、权衡、预期效果 | 按意见修研究，不替工程签通过 |
+| 用户明确请求的失败或重复问题研究 | 质量审查或用户 → 本 bot | 原话依据、范围、审查报告、问题位置、出现次数 | 根因与验证建议；实施缺陷交回owner，规则缺口交Bot-skills |
+| 用户明确请求的研究方案独立审查 | 本 bot → 质量审查 | 原话依据、目标、证据、权衡、预期效果 | 本次按意见修研究，不自动复审、不替工程签通过 |
 | 工程实施单 | 本 bot → 对应owner，规则工程交Bot-skills | 最小范围、证据/版本、验收与效果指标 | 实现回执及后续效果核对，不接管源码 |
 | 流程类规则 | DevCodex | — | 转交，不自己修改 DevCodex 流程规范与技能 |
 | 新bot或职责规则 | 管理员/业务bot → Bot-skills | 用户决定、边界和依据 | 直接工程交接，需要研究时本bot补证 |
