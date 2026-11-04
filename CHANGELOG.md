@@ -1,4 +1,4 @@
-## 0.3.73 — 2026-11-04（北京时间）（待发布）
+## 0.3.73 — 2026-11-04（北京时间）（职责源码发布；本机保留 0.3.71，生产引用未切换）
 
 - Add draft-only candidate-scoped reply checks using both ledger snapshots, current account identity, complete original-thread reads and account-conversation evidence; keep known conflicts ahead of unknown historical coverage.
 - Preserve legacy global dedup behavior and global coverage fields; add read-only evidence validation, schema, and positive/negative tests to the main test entry point.
