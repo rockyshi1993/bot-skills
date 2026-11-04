@@ -1,18 +1,18 @@
 ---
 name: role-route-core
 description: Route-core 的做法：route-core 路由引擎主责范围、开口信号与下游 VextJS 对齐。接到路由匹配/trie/编译器/codegen 或 route-core 发版类任务时读。
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 owner_bot: route-core
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-route-core
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 owner_bot: route-core
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: 无
 -->
 # role-route-core
@@ -60,4 +60,4 @@ depends_on: 无
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
 - 开工使用当前宿主的 DevCodex 工作流；流程本身的问题转 DevCodex。
-- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并直接交Bot-skills，附改动点和代码证据；普通功能迭代不用。本技能由Bot-skills维护，本 bot 不自己改。

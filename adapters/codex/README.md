@@ -28,11 +28,12 @@ Codex 使用安装缓存，修改源码不等于运行中的插件已更新。�
 
 ## 绑定、查看与换绑
 
-下面的 `<会话ID>` 必须替换。也可以告诉已启用本插件的 Codex：“将本会话绑定为 self-evolution，项目目录 D:\Worker\bot-skills”，由它用 hook 提供的 ID 执行同一命令。
+下面的会话ID必须使用当前宿主实际值。Bot-skills负责现有仓库，自我进化使用独立研究目录；两者都保留在Worker项目。先完成资料清单/资源和单写交接核验，再由已授权的宿主操作者创建/换绑，不从标题或角色定义推断已部署。
 
 ```powershell
 node D:\Worker\bot-skills\adapters\codex\binding.cjs roles
-node D:\Worker\bot-skills\adapters\codex\binding.cjs bind --session "<会话ID>" --bot self-evolution --workspace-root "D:\Worker" --project-root "D:\Worker\bot-skills"
+node D:\Worker\bot-skills\adapters\codex\binding.cjs bind --session "<工程会话ID>" --bot bot-skills --workspace-root "D:\Worker" --project-root "D:\Worker\bot-skills"
+node D:\Worker\bot-skills\adapters\codex\binding.cjs bind --session "<研究会话ID>" --bot self-evolution --workspace-root "D:\Worker" --project-root "D:\Worker\.devcodex\bot\self-evolution" --replace
 node D:\Worker\bot-skills\adapters\codex\binding.cjs show --session "<会话ID>"
 ```
 
@@ -67,7 +68,9 @@ node D:\Worker\bot-skills\adapters\codex\binding.cjs unbind --session "<会话ID
 
 仅根 `plugin.json` 的 `extensions.com.openai.hooks` 引用此目录，没有顶层 `hooks` 或默认 `hooks/hooks.json`，也不向 Cursor 入口添加 hooks。共享 `skills/`、平台发布清单和 Grok 发布调用保持原样。
 
-本地路径通过绑定记录解释，原技能里的 `/workspace/...` 不替换。self-evolution维护角色的`/workspace/bot-skills`指向其projectRoot，避免维护安装缓存；其他角色默认指向插件安装目录供读取技能。其他`/workspace/<项目名>`可用重复`--map`配置。路径映射不授予跨项目操作权限；历史职责描述仍须用项目事实核对。
+本地路径通过绑定记录解释，原技能里的`/workspace/...`不替换。Bot-skills的`/workspace/bot-skills`指向其projectRoot；self-evolution只默认映射`/workspace/self-evolution`到研究根，不注入源码别名，也不自动迁移旧projectRoot。其他角色保留插件根的只读解释。其他别名可用--map配置；映射不授予跨项目权限，历史路径仍须核实。
+
+完整conventions/division/当前role仍随会话加载；本次拆分不截断职责或授权正文。新chat/session不会继承旧绑定，压缩/恢复事件仅重读现有绑定；真实宿主冷恢复必须单独验，单元测试不是自动触发证据。
 
 `SendToAgent` 保留原宿主语义；此适配层不提供替代消息服务。需要跨会话交接时，按当前 Codex 可用工具和用户授权处理；没有通信通道时应交付交接内容，不能声称已发送。DevCodex 工作流需按当前宿主配置并验证；角色说明不会自动安装流程或接通独立送审。
 

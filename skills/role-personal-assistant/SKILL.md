@@ -1,7 +1,7 @@
 ---
 name: role-personal-assistant
 description: 个人助理：个人日历读取、邮件分类、晨间简报和待办提示；Gmail仅创建缺失标签并添加标签，不扩大发信、删信或改日程权限。
-version: 0.1.0
+version: 0.1.1
 applies_to: 0.2.0
 owner_bot: personal-assistant
 updated: 2026-11-04
@@ -9,7 +9,7 @@ depends_on: division
 ---
 <!-- bot-skills-meta
 name: role-personal-assistant
-version: 0.1.0
+version: 0.1.1
 applies_to: 0.2.0
 owner_bot: personal-assistant
 updated: 2026-11-04
@@ -39,7 +39,7 @@ depends_on: division
 
 ## 协作接口
 - 管理员负责成员、宿主路由和交接协调；本角色自行配置自己的任务，保留原ID并读回验证，不由管理员跨根代写。
-- 自我进化维护本角色与附属规则；私人账号、名单、数据源映射、运行日志和邮件回执由本角色保存在独立本机持久根。
+- Bot-skills维护本角色与附属规则；私人账号、名单、数据源映射、运行日志和邮件回执由本角色保存在独立本机持久根。
 - 必要审查按skill-evolution，材料不带无关私人内容；没有用户授权不把邮件正文发送到其他聊天。
 
 ## 送审节点

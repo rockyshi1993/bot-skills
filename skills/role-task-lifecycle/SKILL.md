@@ -1,18 +1,18 @@
 ---
 name: role-task-lifecycle
 description: Task-lifecycle 的历史资料与兼容说明；流程维护已由 DevCodex 承接，本角色暂停，当前流程问题转 DevCodex。
-version: 0.2.8
+version: 0.2.9
 applies_to: 0.2.0
 owner_bot: task-lifecycle
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-task-lifecycle
-version: 0.2.8
+version: 0.2.9
 applies_to: 0.2.0
 owner_bot: task-lifecycle
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: 无
 -->
 # role-task-lifecycle
@@ -45,7 +45,7 @@ depends_on: 无
 - 定位：DevCodex 已恢复职责，承接流程维护；本角色保留历史资料，不再要求各项目加载 task-lifecycle。旧插件安装方式不作为当前宿主加载证据。
 - 旧流程规则只用于历史定位；不能据此替代当前 DevCodex 的授权或阶段要求。
 - 质量审查：当前独立审查与复核归质量审查；节点与能力按 DevCodex 当前契约及实际证据核对。
-- 自我进化维护 bot-skills；流程类规则交 DevCodex，非流程共享规则交自我进化。
+- Bot-skills维护bot-skills；流程类规则交 DevCodex，非流程共享规则交Bot-skills。
 - 历史候选只作资料，不自动升格、升版或打 tag。
 
 ## 送审节点
@@ -68,4 +68,4 @@ depends_on: 无
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
 - 如用户明确要求处理历史兼容事项，使用当前宿主的 DevCodex 工作流；流程问题转 DevCodex。
-- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并直接交Bot-skills，附改动点和代码证据；普通功能迭代不用。本技能由Bot-skills维护，本 bot 不自己改。

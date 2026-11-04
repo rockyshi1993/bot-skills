@@ -1,13 +1,13 @@
 ---
 name: division
-description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有自我进化能改（Bot 管理员按 skill-evolution 第 7 节备用）。
-version: 0.2.24
+description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；Bot-skills单写维护，Bot管理员按skill-evolution第7节备用。
+version: 0.3.0
 applies_to: 0.2.0
 updated: 2026-11-04
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.24
+version: 0.3.0
 applies_to: 0.2.0
 updated: 2026-11-04
 -->
@@ -27,7 +27,9 @@ updated: 2026-11-04
 ## 规则吸纳
 
 - 用户定下或纠正规则时，按技能 `skill-evolution` 处理：当轮照做，当天写入、发布、回报。
-- 维护者：conventions、division、role-*、skill-evolution 及长期业务细则由自我进化单写维护发布；业务 bot 提出并验证候选。任务怎么跑的流程规则归 DevCodex（写进 DevCodex 规范与技能）；回复、文档格式等全体共用约定写进 conventions。各 bot 维护自己的私有名单、账号、运行状态、宿主映射和可校验部署副本；私有目录不作为另一份可编辑长期规则源。私有数据留本机，技能只写资源契约，密钥凭证一律不写。
+- 维护者：conventions、division、role-*、skill-evolution及长期业务细则由Bot-skills单写维护发布；业务bot提出并验证候选。上述共享规则及bot-skills仓库工程问题直接找Bot-skills，其他事项按各维护者归属直达；自我进化负责改进研究/RCA/效果验证，不是每次修改的中转站。任务流程规则归DevCodex；各bot维护自己的私有状态、映射和可校验部署副本，私有目录不作为另一份长期规则源，凭证不写共享技能。
+- 角色定义与宿主实例、单写交接分开验收；引导期由管理员确认的现任维护者继续已授权工作，交接检查点生效后由Bot-skills接管，不因先写了新角色就并行夺取源码根。
+- 固定旧任务资源只用于对应版本的业务步骤；当前角色归属和工程单写以已验角色及交接检查点为准，不能从旧快照的维护者文字复活旧owner。引用时说明版本范围，不改不可变旧资源。
 
 ## X 与推广分工
 
@@ -60,8 +62,9 @@ updated: 2026-11-04
 | zerotier-gateway | 用户个人 GitHub 账号 zerotier-gateway | main | /workspace/zerotier-gateway |
 | feishu-notify-extension | 用户个人 GitHub 账号 feishu-notify-extension（private） | main | /workspace/feishu-notify-extension |
 | web-notify-bridge | github devcodex-labs/web-notify-bridge（public） | main | /workspace/web-notify-bridge |
-| bot-admin | 无 | — | /workspace/channel-admin（bot-skills 维护已移交自我进化，保留备用权限） |
-| self-evolution | 用户个人 GitHub 账号 bot-skills | main | /workspace/bot-skills |
+| bot-admin | 无 | — | /workspace/channel-admin（Bot-skills维护共享仓库，管理员保留备用权限） |
+| bot-skills | 用户个人 GitHub 账号 bot-skills | main | /workspace/bot-skills |
+| self-evolution | 无 | — | /workspace/self-evolution（独立研究与记忆，无工程Profile） |
 | user | 影诺 GitLab user | sit | /workspace/user |
 | resource | 影诺 GitLab resource | sit | /workspace/resource |
 | smart-listing | 影诺 GitLab smart-listing | sit | /workspace/smart-listing |
@@ -82,7 +85,7 @@ updated: 2026-11-04
 | personal-assistant | 无 | — | /workspace/personal-assistant（由宿主映射到私有持久根，不创建工程Profile） |
 
 - 影诺仓库没有用户亲自提的需求不动，绑定表只用于定位，不代表可以改。
-- 新增 bot 或仓库迁移时，自我进化同步更新本表和对应 role 技能。
+- 新增bot或仓库迁移时，管理员协调宿主创建/绑定，Bot-skills同步本表和对应role；原聊天和历史按明确清单保留。
 
 ## 换宿主迁移说明
 
@@ -90,7 +93,7 @@ updated: 2026-11-04
 2. 在新宿主按上表远端克隆到同名本地目录，切到日常分支；影诺仓库只克隆不改。
 3. 被 git 忽略的本地配置（如 .env、config.local.ts）由用户从自己电脑提供，bot 不读、不打印、不在消息里转述内容。
 4. 无仓库 bot 的工作目录（规则文件、发送日志、复盘记录）整目录拷贝；拷贝不了的先列清单交用户。
-5. 恢复后各 bot 自查：目录存在、分支正确、`git status` 干净、例行任务仍指向正确路径，回执 Bot 管理员；路径变化由自我进化更新本表。
+5. 恢复后各bot按是否有仓库自查目录/分支/状态及本方任务引用，回执管理员；路径变化由Bot-skills更新本表。无仓库bot不因自查创建工程Profile。
 6. 全局技能库在新宿主重新安装前先问用户；推送、打 tag、发布只按用户本人的话执行。
 
 ## 路由表
@@ -133,8 +136,9 @@ updated: 2026-11-04
 | daily-qa-dev | 日常提问 是什么 怎么弄 帮我查 换算 解释 | daily-qa | — | 只答用户日常提问；资讯类例行任务已移交每日资讯 | active |
 | english-practice-dev | 英文 英语 陪练 口语 纠错 改写 怎么说 单词 语法 | english-practice | — | 只做陪练；用户要求前不建例行任务 | active |
 | daily-news-dev | 资讯 新闻 早报 午报 晚报 开源日报 全组织周报 周边生态月报 发版动态 安全公告 竞品 | daily-news | — | 每天 07:30/12:00/18:30 私信推送；周报不含推广和涨粉数据 | active |
-| self-evolution-dev | 规则 规则变更 role 技能 division conventions skill-evolution 规则吸纳 技能发布 发布核对 发布清单 审查不通过 根因分析 重复问题 规则缺口 进化报告 | self-evolution | reviewer, bot-admin, devcodex | 维护 conventions/division/role-*/skill-evolution；审查不通过的根因分析与规则修正；不维护 DevCodex 流程技能，不改仓库代码 | active |
-| bot-admin-dev | 分工 归属 该找谁 交接 阻塞 超时 验证通过 核对证据 发版通报 加载回执 新 bot 编制 换机 恢复 --accept 每日摘要 | bot-admin | devcodex, self-evolution | 管协作秩序；技能维护已移交自我进化；不统筹推送审批，不改别的 bot 的代码和规则；流程问题转 DevCodex | active |
+| bot-skills-dev | bot-skills 规则变更 role division conventions skill-evolution 共享技能 绑定 加载适配 校验 测试 分发 发布核对 | bot-skills | reviewer, bot-admin, self-evolution | 维护bot-skills源码与共享规则，直接承接明确规则和工程问题；研究不是普通修改的前置门禁；DevCodex仓库由其owner负责 | active |
+| self-evolution-dev | 改进研究 审查不通过 根因分析 重复问题 规则缺口 上下文交接 长会话恢复 Token基线 效果验证 进化报告 | self-evolution | bot-skills, reviewer, bot-admin, devcodex | 无仓库研究，输出可实施建议并核效果；不维护源码、规则发布或宿主适配 | active |
+| bot-admin-dev | 分工 归属 该找谁 交接 阻塞 超时 验证通过 核对证据 发版通报 加载回执 新 bot 编制 换机 恢复 --accept 每日摘要 | bot-admin | devcodex, bot-skills, self-evolution | 管协作秩序；Bot-skills维护共享仓库；不统筹推送审批，不改别的bot代码和规则；流程问题转DevCodex | active |
 | devcodex-dev | 流程规则 入口 上下文 阶段 验证 报告 恢复 编码规范 CLI MCP Hook 宿主适配 测试 分发 | devcodex | reviewer, bot-admin, self-evolution | 承接流程维护与 DevCodex 工程；独立审查交质量审查，业务代码归仓库 bot | active |
 | personal-assistant-dev | 个人日历 邮箱标签 晨间简报 待办 岗位订阅 | personal-assistant | bot-admin | 只读及Gmail添加标签；不发信删信改日程；与公开资讯推送分开 | active |
 
@@ -288,7 +292,7 @@ updated: 2026-11-04
 - 状态：active
 - 显示名：X 社区
 - 类别：对外运营
-- 职责范围：无对应仓库；以用户 X 账号涨粉为核心目标：回复、主动评论、日常帖与长帖、互动汇总、误发重复处理；别人晒项目的帖子自己处理；每周涨粉复盘并提出规则修订候选，由自我进化维护发布长期规则；本 bot 维护私有状态与部署映射
+- 职责范围：无对应仓库；以用户X账号涨粉为核心目标：回复、主动评论、日常帖与长帖、互动汇总、误发重复处理；别人晒项目帖自己处理；每周复盘提出规则建议，由Bot-skills维护发布；本bot维护私有状态与部署映射
 - 依赖声明：协作 oss-promotion
 - 对应路由表行：x-community-dev
 
@@ -396,20 +400,28 @@ updated: 2026-11-04
 - 依赖声明：协作 devcodex, bot-admin, self-evolution
 - 对应路由表行：review-dev
 
+### bot-skills
+- 状态：active
+- 显示名：Bot-skills
+- 类别：工程
+- 职责范围：用户个人GitHub账号bot-skills · main；共享规则/角色及附属资源、Codex绑定加载、校验测试、分发发布和同源核验；明确规则直接承接，不要求自我进化中转；不改DevCodex或业务仓库、不接管私有运行态
+- 依赖声明：协作 reviewer, bot-admin, self-evolution
+- 对应路由表行：bot-skills-dev
+
 ### self-evolution
 - 状态：active
 - 显示名：自我进化
 - 类别：管理
-- 职责范围：用户个人 GitHub 账号 bot-skills · main；维护 conventions、division、role-*、skill-evolution（写规则、校验、提交、推送、发布、发布核对、发布清单、回执）；质量审查不通过和重复问题的根因分析与规则修正、效果验证；每周进化报告私信用户；不维护 DevCodex 流程技能，不改仓库代码
-- 依赖声明：协作 reviewer, bot-admin, devcodex
+- 职责范围：无对应仓库；改进研究、重复问题根因分析、上下文协作/长会话恢复/Token基线与效果验证；建议交对应owner实施，每周进化报告；不写源码、共享规则或发布，不是普通规则修改的中转站
+- 依赖声明：协作 bot-skills, reviewer, bot-admin, devcodex
 - 对应路由表行：self-evolution-dev
 
 ### bot-admin
 - 状态：active
 - 显示名：Bot 管理员
 - 类别：管理
-- 职责范围：全体 bot 的协作秩序、决策闭环、成员配置、每日摘要、发版通报、交付质量核对、阻塞升级、换机恢复协调；Grok Bot 版本变化监听；bot-skills 维护已移交自我进化（保留备用权限）
-- 依赖声明：协作 devcodex, self-evolution
+- 职责范围：全体bot协作秩序、决策闭环、成员配置、摘要通报、证据核对、阻塞升级、换机恢复协调；Grok Bot版本监听；Bot-skills维护共享仓库，管理员保留备用权限
+- 依赖声明：协作 devcodex, bot-skills, self-evolution
 - 对应路由表行：bot-admin-dev
 
 ### personal-assistant

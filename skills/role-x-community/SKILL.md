@@ -1,7 +1,7 @@
 ---
 name: role-x-community
 description: X 社区的专用做法：以用户 X 账号涨粉为核心目标，负责回复、主动评论、日常帖与长帖、互动汇总、每周涨粉数据复盘与自我进化的主责范围、开口信号、协作接口与停止条件。接到 x-community-dev 类任务时读。
-version: 0.1.10
+version: 0.1.11
 applies_to: 0.2.0
 owner_bot: x-community
 updated: 2026-11-04
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-x-community
-version: 0.1.10
+version: 0.1.11
 applies_to: 0.2.0
 owner_bot: x-community
 updated: 2026-11-04
@@ -26,7 +26,7 @@ depends_on: division, skill-evolution
 ## 规则放在哪
 - 非私密长期任务规则以本角色附属references为唯一发布源；本机账号、名单、素材、发送日志和游标通过私有映射读取，不双写业务规则。
 - 每次执行读取已部署版本的角色及附属规则，核对任务key、源版本和私有状态映射。
-- 本bot提出调整并提供候选，自我进化单写共享源并审查发布；私人名单和运行态由本bot维护。
+- 本bot提出调整并提供候选，Bot-skills单写共享源并审查发布；私人名单和运行态由本bot维护。
 - 发送日志、互动汇总、周报数据只留 box，不进仓库、不外传。
 - 例行任务提示词只写「读本技能和规则文件」，不嵌规则。
 - 状态与规则文件位置：/workspace/x-community/state.md、/workspace/x-community/x-rules.md。
@@ -80,7 +80,7 @@ depends_on: division, skill-evolution
 - 每条原因都要能指到数据；数据量太少看不出时写「样本不足」，不硬下结论。
 
 ### 怎么换方法
-- 按数据提出下周方法调整，交自我进化更新共享源；未发布候选不改变生产任务，发送授权扩大仍按下条确认。
+- 按数据提出下周方法调整，直接交Bot-skills更新共享源；未发布候选不改变生产任务，发送授权扩大仍按下条确认。
 - 每次调整写清：改了什么、为什么（对应哪条数据）、下周看哪个指标判断有效。
 - 下周复盘先验证上周的调整：指标变好就保留；没效果就撤回或换另一个方法，不在同一个方法上反复加码。
 - 以下仍要用户先确认，确认前只写进周报的「建议」里：扩大对外发帖授权（新的自动发送类型、调高每日发送上限、放宽「只给草稿」的情况）、改账号主页资料或置顶、关注或取关、任何花钱的事（付费推广、会员升级）。

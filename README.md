@@ -29,6 +29,8 @@ SI-01 授权后由过程目录 staging/ 移入 /workspace/bot-skills（2026-10-3
 
 ## Codex 会话角色绑定
 
+Bot-skills owns this repository's rules, adapters, validation and releases. Self-evolution is a repository-free research role with its own persistent working root. Explicit rule decisions and repository issues go directly to Bot-skills; research is requested when needed. A role definition does not move a chat or transfer write ownership: complete the approved host binding and single-writer handoff separately. Keep immutable release resources and engineering records at their original paths.
+
 Codex 桌面端提供独立的会话绑定适配层，详见 [配置与命令](adapters/codex/README.md)。按会话 ID 绑定角色、宿主工作区、bot执行目录和路径映射；可以保持Worker一个项目下的多个聊天，每个会话分别担任开发、审查等角色，不必创建独立项目或移动聊天。适配层使用 Node.js 20+，无需运行 Python 工具。通过适配器的 `package --output <绝对新目录>` 生成仅包含技能和适配器的安装包，排除 facts、管理工具及运行状态。
 
 插件 hooks 只声明在 `extensions.com.openai`，需要安装/刷新本地插件并由用户审核信任后运行。共享技能文件及 Grok Bot 的平台发布方式保持原样。
@@ -36,6 +38,8 @@ Codex 桌面端提供独立的会话绑定适配层，详见 [配置与命令](a
 测试适配层：`node --test tests/test_codex_binding.cjs tests/test_codex_runtime.cjs`。Python 测试主入口在找到 Node 时也运行该套件；未找到 Node 时明确跳过，不能据此认定适配层通过。真实发现测试需显式设置 `BOT_SKILLS_CODEX_CLI` 为桌面实际CLI路径；未设置时跳过该探针。Codex 专用分发只保留同源生成的兼容 manifest，避免两个入口遮蔽 hooks；源码根 manifest 继续供原宿主使用。
 
 ## 版本一致性
+
+The root `.publish-manifest.json` remains the versioned receipt for the actually installed distribution. When source adds a role, do not rewrite that older receipt to imply installation; verify the newly generated package's complete inventory and bytes separately. Existing published snapshots remain immutable until their consumers explicitly switch references.
 
 根 `plugin.json`、`.cursor-plugin/plugin.json` 的版本必须精确等于 `CHANGELOG.md` 顶部版本，包含标记为“待发布”的版本。该版本描述当前仓库内容；“待发布”表示尚未完成平台发布核对。布局测试会检查三处是否一致。
 

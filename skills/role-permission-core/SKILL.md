@@ -1,18 +1,18 @@
 ---
 name: role-permission-core
 description: Permission-core 的做法：多租户 RBAC 授权核心主责范围、开口信号与上游依赖。接到权限/RBAC/策略/菜单/Vext 插件或本包发版类任务时读。
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 owner_bot: permission-core
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-permission-core
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 owner_bot: permission-core
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: 无
 -->
 # role-permission-core
@@ -61,4 +61,4 @@ RBAC、角色/权限计算、策略条件、数据范围、菜单权限、语义
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
 - 开工使用当前宿主的 DevCodex 工作流；流程本身的问题转 DevCodex。
-- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并直接交Bot-skills，附改动点和代码证据；普通功能迭代不用。本技能由Bot-skills维护，本 bot 不自己改。

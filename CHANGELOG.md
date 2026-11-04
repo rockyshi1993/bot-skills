@@ -1,3 +1,11 @@
+## 0.3.76 — 2026-11-04（北京时间）（待发布）
+
+- Add Bot-skills as the repository and shared-rule maintainer; make Self-evolution a repository-free research role with direct engineering handoffs and effect verification.
+- Synchronize ownership references and release review exceptions; keep ordinary rule changes from requiring a research-role intermediary.
+- Separate Codex engineering and research path mappings, retain full role loading, and require explicit rebinding without moving chats or rewriting historical bindings.
+- Verify source-package inventories separately from the retained installation receipt. Preserve existing immutable release snapshots; prepare owner-scoped memory migration and host-installation impact evidence.
+- 依据：用户消息 01a1a507-912e-7870-8c70-058f400bb495 批准创建Bot-skills、无仓库自我进化、保留聊天/历史并拆分职责；后续上下文与Token研究在交接后推进，DevCodex仓库不动。
+
 ## 0.3.75 — 2026-11-04（北京时间）（共享规则及独立资源发布；全局安装保留 0.3.71）
 
 - Define one persistent review intake with isolated per-review contexts, two active executors at most, and released capacity while waiting for author changes.

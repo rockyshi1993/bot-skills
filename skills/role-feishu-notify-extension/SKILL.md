@@ -1,18 +1,18 @@
 ---
 name: role-feishu-notify-extension
 description: Feishu-notify-extension 的做法：飞书通知浏览器扩展主责范围与协作。接到扩展过滤/合并/推送/选项页或打包类任务时读。
-version: 0.2.8
+version: 0.2.9
 applies_to: 0.2.0
 owner_bot: feishu-notify-extension
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-feishu-notify-extension
-version: 0.2.8
+version: 0.2.9
 applies_to: 0.2.0
 owner_bot: feishu-notify-extension
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: 无
 -->
 # role-feishu-notify-extension
@@ -60,7 +60,7 @@ depends_on: 无
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
 - 开工使用当前宿主的 DevCodex 工作流；流程本身的问题转 DevCodex。
-- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并直接交Bot-skills，附改动点和代码证据；普通功能迭代不用。本技能由Bot-skills维护，本 bot 不自己改。
 - 本仓 README 例外（不同于 conventions 的 README 约定）：README.md 用中文，英文放 README.en.md，不设 README.zh-CN.md；界面中文；MIT；代码注释和 commit 仍用英文。
 - box 上的 Chrome 插件构建，myName 保持为用户在飞书的显示名（见 facts）。
 - box 插件本地构建目录 /workspace/task-assistant/fn-box-build，扩展 ID lfidiljceafnhcpiciffenkbdhabmoed；构建时注入 endpointUrl/apiKey（取自 webhook 环境文件）、instanceName `box-chrome`、额外 host 权限 api2.cursor.sh、名字后缀 `(box)`。带密钥的构建不得提交；密钥文件不打印、不截图。

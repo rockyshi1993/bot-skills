@@ -129,6 +129,44 @@ test('legacy v1 bindings keep their original scope and migrate only on explicit 
   assert.equal(f.adapter.hook(f.payload()).decision, 'block');
 });
 
+test('engineering and research bindings load full independent roles from the installed skills root', t => {
+  const f = fixture(t);
+  for (const bot of ['bot-skills', 'self-evolution']) {
+    const dir = path.join(f.repo, 'skills', 'role-' + bot); fs.mkdirSync(dir);
+    fs.writeFileSync(path.join(dir, 'SKILL.md'), 'full-role-' + bot);
+  }
+  f.bind('engineering', 'bot-skills', { workspaceRoot: f.temp });
+  f.bind('research', 'self-evolution', { projectRoot: f.other, workspaceRoot: f.temp });
+  const restored = new Adapter({ repositoryRoot: f.repo, stateDir: f.stateDir });
+  for (const source of ['startup', 'resume', 'compact']) {
+    const options = { cwd: f.temp, hook_event_name: 'SessionStart', source };
+    const eng = restored.hook(f.payload('engineering', options)).hookSpecificOutput.additionalContext;
+    const research = restored.hook(f.payload('research', options)).hookSpecificOutput.additionalContext;
+    assert(eng.includes('full-role-bot-skills')); assert(!eng.includes('full-role-self-evolution'));
+    assert(eng.includes(`"/workspace/bot-skills":${JSON.stringify(f.project)}`));
+    for (const text of ['shared-conventions', 'shared-division', 'full-role-self-evolution']) assert(research.includes(text));
+    assert(research.includes(`"/workspace/self-evolution":${JSON.stringify(f.other)}`));
+    assert(!research.includes('"/workspace/bot-skills":'));
+  }
+  assert.equal(restored.hook(f.payload('research', { cwd: f.project })).decision, 'block');
+  assert.equal(restored.hook(f.payload('engineering', { cwd: f.other })).decision, 'block');
+});
+
+test('legacy self-evolution roots stay unchanged until explicit rebind and research has no engineering-root dependency', t => {
+  const f = fixture(t), dir = path.join(f.repo, 'skills/role-self-evolution'); fs.mkdirSync(dir);
+  fs.writeFileSync(path.join(dir, 'SKILL.md'), 'research-role');
+  f.bind('research', 'self-evolution', { workspaceRoot: f.temp, pathMap: { '/workspace/bot-skills': f.project } });
+  const file = f.adapter.file('research'), before = fs.readFileSync(file);
+  const context = f.adapter.hook(f.payload('research', { cwd: f.temp })).hookSpecificOutput.additionalContext;
+  assert(!context.includes('"/workspace/bot-skills":'));
+  assert.deepEqual(fs.readFileSync(file), before); assert.equal(f.adapter.show('research').projectRoot, f.project);
+  assert.throws(() => f.bind('research', 'self-evolution', { projectRoot: f.other, workspaceRoot: f.temp }), /--replace/);
+  f.bind('research', 'self-evolution', { projectRoot: f.other, workspaceRoot: f.temp, replace: true });
+  fs.rmdirSync(f.project);
+  assert.equal(f.adapter.show('research').projectRoot, f.other);
+  assert.match(f.adapter.hook(f.payload('research', { cwd: f.temp })).hookSpecificOutput.additionalContext, /research-role/);
+});
+
 test('missing or corrupt records and skills fail visibly without changing the role', t => {
   const f = fixture(t); f.bind();
   const role = path.join(f.repo, 'skills/role-one/SKILL.md'); fs.unlinkSync(role);
@@ -211,7 +249,8 @@ test('CLI persists across processes, rejects bad arguments, supports mapping and
     input: JSON.stringify({ session_id: 'cli-session', hook_event_name: 'SessionStart', source: 'resume', cwd: f.temp }),
   });
   assert.equal(hooked.status, 0, hooked.stderr);
-  assert.ok(JSON.parse(hooked.stdout).hookSpecificOutput.additionalContext.includes(`"/workspace/bot-skills":${JSON.stringify(f.project)}`));
+  assert.ok(JSON.parse(hooked.stdout).hookSpecificOutput.additionalContext.includes(`"/workspace/self-evolution":${JSON.stringify(f.project)}`));
+  assert.ok(!JSON.parse(hooked.stdout).hookSpecificOutput.additionalContext.includes('"/workspace/bot-skills":'));
   for (const args of [['show', '--session'], ['show', '--session', 'x', '--replace'], [...bind, '--typo', 'x'], [...bind, '--map', '/workspace/bot-skills=' + f.project]]) assert.notEqual(run(args).status, 0);
   assert.equal(run(['unbind', '--session', 'cli-session']).status, 0);
   assert.equal(JSON.parse(run(['show', '--session', 'cli-session']).stdout), null);

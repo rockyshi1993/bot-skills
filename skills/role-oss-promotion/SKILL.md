@@ -1,7 +1,7 @@
 ---
 name: role-oss-promotion
 description: 开源推广的专用做法：在 X、dev.to 和开发者社区推广用户自己的开源项目，负责推广方案、推广帖与发版帖、社区文章与渠道资料补全、对口提问下的推广回复、推广前置修复建议、每周推广数据复盘与自我进化的主责范围、开口信号、协作接口与停止条件。接到 oss-promotion-dev 类任务时读。
-version: 0.2.6
+version: 0.2.7
 applies_to: 0.2.0
 owner_bot: oss-promotion
 updated: 2026-11-04
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-oss-promotion
-version: 0.2.6
+version: 0.2.7
 applies_to: 0.2.0
 owner_bot: oss-promotion
 updated: 2026-11-04
@@ -25,7 +25,7 @@ depends_on: division, skill-evolution
 
 ## 规则放在哪
 - 可复用推广规则以本角色附属references为唯一发布源；项目名单、目标账号、私有指标和素材由本机映射提供。旧box方案保留历史，不再双源手工编辑。
-- 本bot提供用户决定及复盘建议，由自我进化单写共享源并审查发布；本bot维护私有状态，不直接修改bot-skills。
+- 本bot提供用户决定及复盘建议，由Bot-skills单写共享源并审查发布；本bot维护私有状态，不直接修改bot-skills。
 - 草稿、项目分析数据、周报只留 box，不进仓库、不外传。
 - 例行任务绑定逻辑key、已部署资源版本和本机映射，不嵌入另一份业务规则；Codex上读取X同样只用内置浏览器，不独立context降级。
 - 状态与规则文件位置：/workspace/.task-lifecycle/oss-promotion/、/workspace/marketing/X推广方案-v2.md。

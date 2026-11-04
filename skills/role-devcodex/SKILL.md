@@ -1,18 +1,18 @@
 ---
 name: role-devcodex
 description: DevCodex 的做法：负责任务流程和 DevCodex 工程维护；接到入口、上下文、阶段、验证、报告、恢复、CLI、MCP、Hook、宿主适配或分发问题时读。
-version: 0.2.8
+version: 0.2.9
 applies_to: 0.2.0
 owner_bot: devcodex
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-devcodex
-version: 0.2.8
+version: 0.2.9
 applies_to: 0.2.0
 owner_bot: devcodex
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: 无
 -->
 # role-devcodex
@@ -32,7 +32,8 @@ depends_on: 无
 ## 协作与边界
 - 质量审查独立审查需求、方案、代码和交付物，附问题与证据；本 bot 修复 DevCodex 自身流程或实现缺陷后交回复核，业务仓库缺陷交对应主责 bot。
 - 各业务仓库的代码由对应 bot 修改；本 bot 不因流程维护而接管业务仓库。
-- bot-skills 的 conventions、division、role-*、skill-evolution 由自我进化维护；流程规则归本 bot。
+- bot-skills 的 conventions、division、role-*、skill-evolution 由Bot-skills维护；流程规则归本 bot。
+- 需要重复问题根因研究或效果验证时协作自我进化；明确的规则工程交Bot-skills，不以研究作为每次修改的前置步骤。
 - 管理员负责成员配置、交接、阻塞升级和版本通报；发版后交版本、提交号、变更要点及加载证据。
 - 送审使用宿主实际可用的协作通道。未验证的自动送审、Hook 加载或回执保持未验证，不以聊天创建或目录绑定替代运行证据。
 
@@ -57,4 +58,4 @@ depends_on: 无
 ## 交付与验证要求
 - 回报仓库、分支、提交号、修改范围、实际验证命令和结果；未运行的检查及宿主能力明确标为未验证。
 - 验证按当前 `package.json` 和仓库规范选择：`npm run test:changed:plan` 规划影响面，`npm test` 执行变更验证；发布按当前发布契约补齐验证。不把本批职责调整当作 DevCodex 工程已验收。
-- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并直接交Bot-skills，附改动点和代码证据；普通功能迭代不用。本技能由Bot-skills维护，本 bot 不自己改。

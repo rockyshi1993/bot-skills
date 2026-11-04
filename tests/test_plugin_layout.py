@@ -43,9 +43,10 @@ class PluginLayout(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(ROOT, "roles")))
         self.assertFalse(os.path.exists(os.path.join(ROOT, "shared")))
 
-    def test_publish_manifest_covers_skills(self):
-        # .publish-manifest.json 记录的是平台副本的 sha（平台会规整 frontmatter），这里只核对技能清单一致
-        files = j(".publish-manifest.json")["files"]
+    def test_publish_manifest_inventory_is_version_scoped(self):
+        # The installed receipt is immutable when newer source adds resources.
+        manifest = j(".publish-manifest.json")
+        files = manifest["files"]
         base = os.path.join(ROOT, "skills")
         have = []
         for directory, dirs, names in os.walk(base):
@@ -53,7 +54,16 @@ class PluginLayout(unittest.TestCase):
             have.extend(os.path.relpath(os.path.join(directory, name), base).replace(os.sep, "/")
                         for name in names if not name.endswith(".pyc"))
         have.sort()
-        self.assertEqual(sorted(files), have)
+        installed = tuple(map(int, manifest["version"].split(".")))
+        source = tuple(map(int, j("plugin.json")["version"].split(".")))
+        self.assertLessEqual(installed, source, "Installed receipt cannot claim a future source release")
+        if installed == source:
+            self.assertEqual(sorted(files), have)
+        else:
+            self.assertTrue(set(files).issubset(have), "Retained installed resources must remain addressable")
+        for file, digest in files.items():
+            self.assertNotIn("..", file.split("/"))
+            self.assertRegex(digest, r"^[a-f0-9]{64}$")
 
 if __name__ == "__main__":
     unittest.main()

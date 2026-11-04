@@ -1,18 +1,18 @@
 ---
 name: role-api-connectors
 description: Api-connectors 的专用做法：第三方 API 聚合（结构化抽取、OCR、翻译、地点、语种识别）的主责范围、开口信号、协作接口与停止条件。接到 api-connectors-dev 类任务时读。
-version: 0.2.8
+version: 0.2.9
 applies_to: 0.2.0
 owner_bot: api-connectors
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-api-connectors
-version: 0.2.8
+version: 0.2.9
 applies_to: 0.2.0
 owner_bot: api-connectors
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: 无
 -->
 # role-api-connectors
@@ -67,5 +67,5 @@ depends_on: 无
 - 改 docs 仓库时直接在 sit 分支上修改。
 - 分支与合并：日常基线 sit；合并到 master 用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对），不用 squash；推送（sit、master）需用户本人授权。这是影诺仓库的本地约定，优先于流程中的默认合并做法。
 - 回报内容：改了什么（文件/接口）、对调用方的影响、验证证据、提交号、是否已推送（及授权来源）。
-- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并直接交Bot-skills，附改动点和代码证据；普通功能迭代不用。本技能由Bot-skills维护，本 bot 不自己改。
 - 本地起服务直接测、验证行为，不改成间接验证，也不为此去问用户；仍受「没需求不动」约束。

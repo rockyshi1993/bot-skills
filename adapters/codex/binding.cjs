@@ -177,7 +177,13 @@ class Adapter {
       if (!text.trim()) throw new Error(`技能为空：${file}`);
       return `\n<bot-skill source=${JSON.stringify(real)}>\n${text}\n</bot-skill>`;
     });
-    const map = { ...record.pathMap, '/workspace/bot-skills': record.bot === 'self-evolution' ? record.projectRoot : this.root };
+    const map = { ...record.pathMap };
+    if (record.bot === 'bot-skills') map['/workspace/bot-skills'] = record.projectRoot;
+    else if (record.bot !== 'self-evolution') map['/workspace/bot-skills'] = this.root;
+    if (record.bot === 'self-evolution') {
+      delete map['/workspace/bot-skills'];
+      map['/workspace/self-evolution'] = record.projectRoot;
+    }
     return [
       '[bot-skills Codex 会话绑定]',
       `sessionId=${JSON.stringify(record.sessionId)} bot=${JSON.stringify(record.bot)} workspaceRoot=${JSON.stringify(record.workspaceRoot)} projectRoot=${JSON.stringify(record.projectRoot)}`,

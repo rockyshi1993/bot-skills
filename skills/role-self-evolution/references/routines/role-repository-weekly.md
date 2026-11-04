@@ -1,6 +1,6 @@
 # 仓库职责范围周核对
 
-逻辑任务：self-evolution.role-repository-weekly。资源版本：0.3.71。主责：self-evolution。
+逻辑任务：self-evolution.role-repository-weekly。资源版本：0.3.76。主责：self-evolution。
 
 ## 目录
 - 入口与执行
@@ -15,7 +15,7 @@
 
 1. 读取division和本机仓库映射，逐项记录已检查/未克隆/不可访问；不按历史路径创建目录，不扩大到整个工作区。
 2. 只读比对package.json依赖与exports、对外入口、发布workflow及role/division，保留分支和代码证据；影诺只读，不修改业务仓库。
-3. 输出一致、差异及未覆盖清单，技能修正另按skill-evolution处理，不由周期任务自动发布。
+3. 输出一致、差异及未覆盖清单，技能修正直接交Bot-skills按skill-evolution实施；本bot仅研究，不由周期任务自动改源或发布。
 4. 本任务为职责一致性核对，不是全面规则体检；不恢复旧管理员重复周检、Task-lifecycle或DevCodex旧四项。管理员复用本结果。
 
 ## 结果与验收

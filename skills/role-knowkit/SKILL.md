@@ -1,18 +1,18 @@
 ---
 name: role-knowkit
 description: Knowkit 的做法：知识检索运行时（仅文档包）主责范围与协作。接到 RAG/Embedding/索引代际/知识 ACL/混合检索类任务时读。
-version: 0.3.6
+version: 0.3.7
 applies_to: 0.2.0
 owner_bot: knowkit
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-knowkit
-version: 0.3.6
+version: 0.3.7
 applies_to: 0.2.0
 owner_bot: knowkit
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: 无
 -->
 # role-knowkit
@@ -36,7 +36,7 @@ depends_on: 无
 ## 协作接口
 - 当前无代码依赖；README 写明不绑定具体向量库、图库或存储产品。
 - README 列出的相邻模块（Intent-runtime、Skill-runtime 等，本模块不依赖它们）只是文档描述；Agent 运行时链（Intent-runtime、Capability-graph、Flowkit、Skill-runtime、Knowkit）之间的协作关系：Flowkit、Skill-runtime、Knowkit 尚未开发完成，待开发完成后再定，现阶段不预设上下游。
-- 以后引入工作区依赖时再补上下游（分工表由自我进化改，属跨 bot 交接时抄送管理员）。
+- 以后引入工作区依赖时再补上下游（分工表由Bot-skills维护，属跨 bot 交接时抄送管理员）。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
 ## 送审节点
@@ -58,4 +58,4 @@ depends_on: 无
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
 - 开工使用当前宿主的 DevCodex 工作流；流程本身的问题转 DevCodex。
-- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。
+- 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并直接交Bot-skills，附改动点和代码证据；普通功能迭代不用。本技能由Bot-skills维护，本 bot 不自己改。
