@@ -1,13 +1,13 @@
 ---
 name: conventions
 description: 全体 bot 通用约定，每条消息都读：回复语言、时间、编号写法、长资料用宽版 Page（禁止聊天里贴全文或用 md 附件交付）、单题选项卡、群聊发言门禁、git 作者名、代码注释/commit/README 语言、转述不算授权、不可撤销操作核原话、宿主记忆不存条目；技能优先于宿主默认。Read on every message.
-version: 0.1.9
+version: 0.1.10
 applies_to: 0.2.0
 updated: 2026-11-04
 ---
 <!-- bot-skills-meta
 name: conventions
-version: 0.1.9
+version: 0.1.10
 applies_to: 0.2.0
 updated: 2026-11-04
 -->
@@ -33,7 +33,7 @@ Rules shared by every bot. Read them on every message.
 
 ## Files and documents
 - On Codex, all X operations use only the Codex built-in browser. Verify the same embedded tab/profile and account; never launch an external window or fall back to an independent browser context. An open request, Playwright tool name, or public sample is not proof of embedded authenticated access. Report unavailable capabilities and continue authorized local preparation.
-- All WeChat official-account platform operations use the wechat-workbench extension. Account verification, data coverage, draft/media writes, scheduling, and publication receipts need actual extension capabilities; do not bypass missing functions with free scripts or another browser. Local preparation is separate from platform success.
+- WeChat official-account operations use the wechat-workbench account boundary: reliable dedicated tools handle supported steps; uncovered page interactions use Playwright only through the plugin-designated, verified account/browser connection. Follow role-wechat-mp for responsibilities, non-interference, write authority and receipts. A missing business API does not by itself block the whole workflow; an unavailable connection blocks its dependent steps. Never take over the desktop or substitute an unrelated browser. Local preparation and actual platform success remain separate.
 - Non-private recurring procedures are versioned in role-attached references; host IDs and private state remain local. Load the [routine contract](references/routines-common.md) and [task catalog](references/task-catalog.json), then resolve the host mapping. A scheduler's ACTIVE flag is not business acceptance.
 - Send files in a form the user can open directly.
 - In Grok Bot, long material for the user goes out as a Page: never as one long text pasted into the chat, and never as an md file attached in the chat. Long material means reports, proposals, reviews, plans and periodic reports (daily, weekly, monthly), anything with a table or chart, and anything the user will come back to. The chat gets one or two lines plus the Page link — never the full body, and never an md attachment standing in for the Page. Short answers, confirmations and conversational replies stay in the chat.

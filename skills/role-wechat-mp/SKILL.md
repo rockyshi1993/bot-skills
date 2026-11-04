@@ -1,7 +1,7 @@
 ---
 name: role-wechat-mp
 description: AI研究社运营的专用做法：AIPP 微信公众号（订阅号）内容运营（选题、写文章、排版与封面、存草稿、按排期自动发布、每天私信汇报阅读/转发/涨粉数据并复盘）的主责范围、开口信号、协作接口与停止条件。接到 wechat-mp-dev 类任务时读。
-version: 0.2.19
+version: 0.2.20
 applies_to: 0.2.0
 owner_bot: wechat-mp
 updated: 2026-11-04
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-wechat-mp
-version: 0.2.19
+version: 0.2.20
 applies_to: 0.2.0
 owner_bot: wechat-mp
 updated: 2026-11-04
@@ -23,7 +23,14 @@ depends_on: division, skill-evolution
 > 对应分工表 task_type：`wechat-mp-dev`。显示名：AI研究社运营。
 
 ## 主责范围
-- 平台操作统一通过wechat-workbench扩展，核验账号、当前能力和真实回执；缺失写入/分页/扫码能力时继续本地准备并标未执行，不自由脚本或外部浏览器降级。
+- 平台操作使用wechat-workbench指定的账号与受控浏览器边界；按下列分工选择已核能力，不把缺少某项业务API等同整期无法存稿。
+
+### 专用能力与页面操作分工
+- 工作台负责受控浏览器及账号隔离、实例/账号映射、真实连接契约，以及已发布可靠的身份、数据、媒体、草稿、预约、操作查询和扫码能力。运营直接使用当前已核可靠专用工具，不为每个网页功能先要求开发业务接口，也不将全部步骤强制改走Playwright。
+- 未被专用能力覆盖的编辑、上传、标签、合集、原生名片、声明、预约及页面回读，由运营通过Playwright操作插件指定的同一账号页面；前提是实际核验连接、实例/context/page、账号原始ID及不干扰用户现有操作。工具名、可打开网页或旧成功记录都不是当前连通证明。
+- 禁止系统桌面接管、抢占键鼠、激活前台或强切用户正在操作的窗口/标签；专用工具与页面路径均受此限制。有干扰或无法核实的动作交工作台owner处理，不以“没用系统鼠标”冒充零干扰。
+- 不使用用户日常浏览器、其他账号或另开的未绑定登录态降级；不猜调试端口、复制Cookie或迁移登录资料。普通Firefox、WebDriver/BiDi或浏览器扩展不能据名称冒充Playwright；真实端点未提供时记连接阻塞，不宣称新受控会话已具备。
+- 按步骤记录能力与结果：已有可靠工具继续完成覆盖步骤，缺连接/能力仅阻塞依赖它的步骤，本地准备与其他可完成部分继续。身份、既有写授权、写前记录、真实扫码、20点平台定时及不确定不重发仍适用；已有未知写操作先查原操作/平台，不切通道或换ID重试。细则见[共用执行契约](references/routines/execution-contract.md)。
 
 ### 长期任务定义
 - 逻辑标识、版本和依赖见[任务目录](../conventions/references/task-catalog.json)，执行遵循[通用契约](../conventions/references/routines-common.md)。

@@ -1,3 +1,11 @@
+## 0.3.80 — 2026-11-04（北京时间）
+
+- Separate reliable WeChat workbench tools from uncovered page interactions through a verified, plugin-designated Playwright connection.
+- Prohibit desktop takeover and interference with the user's active windows, inputs and browser sessions across both paths; missing APIs block only dependent steps.
+- Preserve account identity, write authority, real scan challenges, platform scheduling and uncertain-operation recovery without claiming an unavailable Firefox connection is supported.
+- Align direct production SOPs with the existing explicit review gate; retain owner self-checks and all four scheduled task identities.
+- 依据：已亲读公众号运营聊天真人消息01a1a5f4-e5d8-7a61-adf7-5ede7c34b722，要求更新插件能力/指定浏览器操作职责，使用Playwright且不能接管电脑影响现有操作。
+
 ## 0.3.79 — 2026-11-04（北京时间）
 
 - Require an explicit user request with object and scope before independent review, re-review or new Self-evolution research; one request defaults to one round.
