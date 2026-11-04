@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Routine run record",
+  "type": "object",
+  "required": ["taskKey", "slotKey", "sourceVersion", "phase", "attemptId", "plannedAt"],
+  "properties": {
+    "taskKey": {"type": "string", "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"},
+    "slotKey": {"type": "string", "minLength": 1},
+    "sourceVersion": {"type": "string", "minLength": 1},
+    "phase": {"enum": ["collecting", "prepared", "review-pending", "delivery-pending", "delivered", "blocked", "failed", "no-change", "delivery-unknown", "missed"]},
+    "attemptId": {"type": "string", "minLength": 1},
+    "plannedAt": {"type": "string", "format": "date-time"},
+    "leaseUntil": {"type": ["string", "null"], "format": "date-time"},
+    "artifactHash": {"type": ["string", "null"]},
+    "reviewReceipt": {"type": ["object", "null"]},
+    "deliveryReceipt": {"type": ["object", "null"]},
+    "errorFingerprint": {"type": ["string", "null"]}
+  }
+}

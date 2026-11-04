@@ -37,13 +37,33 @@ def step0_failure_message(bad, diff):
             "draft": "发布前复核未通过，已停止本次发布。提交：" + ", ".join(b["sha"][:10] for b in bad)
                      + "；改动文件：" + "; ".join(diff.splitlines()[:20])}
 
+def skill_files(root, slug):
+    """Enumerate every distributed file in one skill, rejecting escaped paths."""
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+        raise ValueError("invalid skill slug")
+    base = os.path.realpath(root)
+    skill = os.path.join(base, slug)
+    if os.path.commonpath([base, os.path.realpath(skill)]) != base:
+        raise ValueError("skill escapes root")
+    files = []
+    for directory, dirs, names in os.walk(skill):
+        dirs[:] = [name for name in dirs if name != "__pycache__"]
+        for name in dirs + names:
+            if os.path.islink(os.path.join(directory, name)):
+                raise ValueError("skill resources must not be symlinks")
+        for name in names:
+            if name.endswith(".pyc"):
+                continue
+            files.append(os.path.relpath(os.path.join(directory, name), base).replace(os.sep, "/"))
+    return sorted(files)
+
 def manifest(platform_root, slugs):
-    """③：读平台目录文件 sha256，生成 .publish-manifest.json 内容。"""
+    """Hash skill entrypoints and all attached resources."""
     files = {}
     for s in slugs:
-        p = os.path.join(platform_root, s, "SKILL.md")
-        with open(p, "rb") as f:
-            files[f"{s}/SKILL.md"] = hashlib.sha256(f.read()).hexdigest()
+        for relative in skill_files(platform_root, s):
+            with open(os.path.join(platform_root, relative), "rb") as f:
+                files[relative] = hashlib.sha256(f.read()).hexdigest()
     return {"files": files}
 
 def body(text):
@@ -52,7 +72,7 @@ def body(text):
     return text[i:] if i >= 0 else text
 
 def verify(repo_skills, platform_root, slugs):
-    """比对仓库版与发布版正文，返回不一致或缺失的技能列表。"""
+    """Verify entrypoint bodies plus exact resource bytes and inventory."""
     bad = []
     for s in slugs:
         rp = os.path.join(repo_skills, s, "SKILL.md"); pp = os.path.join(platform_root, s, "SKILL.md")
@@ -62,6 +82,17 @@ def verify(repo_skills, platform_root, slugs):
         with open(pp, encoding="utf-8") as f: b = body(f.read())
         if a != b:
             bad.append({"skill": s, "why": "正文不一致"})
+        expected = set(skill_files(repo_skills, s)) - {f"{s}/SKILL.md"}
+        actual = set(skill_files(platform_root, s)) - {f"{s}/SKILL.md"}
+        for relative in sorted(expected - actual):
+            bad.append({"skill": s, "file": relative, "why": "资源缺失"})
+        for relative in sorted(actual - expected):
+            bad.append({"skill": s, "file": relative, "why": "非预期资源"})
+        for relative in sorted(expected & actual):
+            with open(os.path.join(repo_skills, relative), "rb") as f: expected_bytes = f.read()
+            with open(os.path.join(platform_root, relative), "rb") as f: actual_bytes = f.read()
+            if expected_bytes != actual_bytes:
+                bad.append({"skill": s, "file": relative, "why": "资源不一致"})
     return bad
 
 def next_tag(existing, date):
@@ -97,6 +128,8 @@ if __name__ == "__main__":
         bad = verify(a.skills, a.platform_root, a.slugs)
         print(json.dumps(bad, ensure_ascii=False, indent=1) if bad else f"MATCH {len(a.slugs)}"); sys.exit(1 if bad else 0)
     elif a.cmd == "check-msg":
-        miss = check_message(open(a.file, encoding="utf-8").read()); print(miss or "ok"); sys.exit(1 if miss else 0)
+        with open(a.file, encoding="utf-8") as f:
+            miss = check_message(f.read())
+        print(miss or "ok"); sys.exit(1 if miss else 0)
     else:
         print(json.dumps(plan(".", a.slugs, a.old_tag, a.new_tag), ensure_ascii=False, indent=1))

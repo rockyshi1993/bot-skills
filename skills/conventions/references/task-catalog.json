@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "sourceVersion": "0.3.71",
+  "tasks": [
+    {
+      "taskKey": "daily-news.morning-news",
+      "owner": "daily-news",
+      "resource": "role-daily-news/references/routines/morning-news.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-daily-news/references/execution.md"
+      ]
+    },
+    {
+      "taskKey": "daily-news.midday-news",
+      "owner": "daily-news",
+      "resource": "role-daily-news/references/routines/midday-news.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-daily-news/references/execution.md"
+      ]
+    },
+    {
+      "taskKey": "daily-news.evening-news",
+      "owner": "daily-news",
+      "resource": "role-daily-news/references/routines/evening-news.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-daily-news/references/execution.md"
+      ]
+    },
+    {
+      "taskKey": "daily-news.organization-weekly",
+      "owner": "daily-news",
+      "resource": "role-daily-news/references/routines/organization-weekly.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-daily-news/references/execution.md"
+      ]
+    },
+    {
+      "taskKey": "daily-news.ecosystem-monthly",
+      "owner": "daily-news",
+      "resource": "role-daily-news/references/routines/ecosystem-monthly.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-daily-news/references/execution.md"
+      ]
+    },
+    {
+      "taskKey": "oss-promotion.release-drafts",
+      "owner": "oss-promotion",
+      "resource": "role-oss-promotion/references/routines/release-drafts.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-oss-promotion/references/routines/sop.md",
+        "role-oss-promotion/references/routines/routine-state.cjs",
+        "role-oss-promotion/references/routines/post-ledger.schema.json"
+      ]
+    },
+    {
+      "taskKey": "oss-promotion.reply-drafts",
+      "owner": "oss-promotion",
+      "resource": "role-oss-promotion/references/routines/reply-drafts.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-oss-promotion/references/routines/sop.md",
+        "role-oss-promotion/references/routines/routine-state.cjs",
+        "role-oss-promotion/references/routines/post-ledger.schema.json"
+      ]
+    },
+    {
+      "taskKey": "oss-promotion.promotion-weekly",
+      "owner": "oss-promotion",
+      "resource": "role-oss-promotion/references/routines/promotion-weekly.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-oss-promotion/references/routines/sop.md",
+        "role-oss-promotion/references/routines/routine-state.cjs",
+        "role-oss-promotion/references/routines/post-ledger.schema.json"
+      ]
+    },
+    {
+      "taskKey": "wechat-mp.daily-prepare",
+      "owner": "wechat-mp",
+      "resource": "role-wechat-mp/references/routines/daily-prepare.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-wechat-mp/references/routines/execution-contract.md",
+        "role-wechat-mp/references/scripts/routine-state.cjs"
+      ]
+    },
+    {
+      "taskKey": "wechat-mp.daily-metrics",
+      "owner": "wechat-mp",
+      "resource": "role-wechat-mp/references/routines/daily-metrics.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-wechat-mp/references/routines/execution-contract.md",
+        "role-wechat-mp/references/scripts/routine-state.cjs"
+      ]
+    },
+    {
+      "taskKey": "wechat-mp.publication-check",
+      "owner": "wechat-mp",
+      "resource": "role-wechat-mp/references/routines/publication-check.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-wechat-mp/references/routines/execution-contract.md",
+        "role-wechat-mp/references/scripts/routine-state.cjs"
+      ]
+    },
+    {
+      "taskKey": "wechat-mp.weekly-review",
+      "owner": "wechat-mp",
+      "resource": "role-wechat-mp/references/routines/weekly-review.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-wechat-mp/references/routines/execution-contract.md",
+        "role-wechat-mp/references/scripts/routine-state.cjs"
+      ]
+    },
+    {
+      "taskKey": "x-community.news-digest",
+      "owner": "x-community",
+      "resource": "role-x-community/references/routines/news-digest.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-x-community/references/routines/common.md",
+        "role-x-community/references/routines/reliability.md",
+        "role-x-community/references/resources/routines-runtime.cjs",
+        "role-x-community/references/resources/runtime-store.cjs",
+        "role-x-community/references/resources/runtime-schedule.cjs",
+        "role-x-community/references/resources/post-dedup.cjs",
+        "role-x-community/references/resources/runtime-state.schema.json"
+      ]
+    },
+    {
+      "taskKey": "x-community.interaction-check",
+      "owner": "x-community",
+      "resource": "role-x-community/references/routines/interaction-check.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-x-community/references/routines/common.md",
+        "role-x-community/references/routines/reliability.md",
+        "role-x-community/references/resources/routines-runtime.cjs",
+        "role-x-community/references/resources/runtime-store.cjs",
+        "role-x-community/references/resources/runtime-schedule.cjs",
+        "role-x-community/references/resources/post-dedup.cjs",
+        "role-x-community/references/resources/runtime-state.schema.json"
+      ]
+    },
+    {
+      "taskKey": "x-community.daily-post-draft",
+      "owner": "x-community",
+      "resource": "role-x-community/references/routines/daily-post-draft.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-x-community/references/routines/common.md",
+        "role-x-community/references/routines/reliability.md",
+        "role-x-community/references/resources/routines-runtime.cjs",
+        "role-x-community/references/resources/runtime-store.cjs",
+        "role-x-community/references/resources/runtime-schedule.cjs",
+        "role-x-community/references/resources/post-dedup.cjs",
+        "role-x-community/references/resources/runtime-state.schema.json"
+      ]
+    },
+    {
+      "taskKey": "x-community.weekly-longpost-draft",
+      "owner": "x-community",
+      "resource": "role-x-community/references/routines/weekly-longpost-draft.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-x-community/references/routines/common.md",
+        "role-x-community/references/routines/reliability.md",
+        "role-x-community/references/resources/routines-runtime.cjs",
+        "role-x-community/references/resources/runtime-store.cjs",
+        "role-x-community/references/resources/runtime-schedule.cjs",
+        "role-x-community/references/resources/post-dedup.cjs",
+        "role-x-community/references/resources/runtime-state.schema.json"
+      ]
+    },
+    {
+      "taskKey": "x-community.growth-weekly",
+      "owner": "x-community",
+      "resource": "role-x-community/references/routines/growth-weekly.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-x-community/references/routines/common.md",
+        "role-x-community/references/routines/reliability.md",
+        "role-x-community/references/resources/routines-runtime.cjs",
+        "role-x-community/references/resources/runtime-store.cjs",
+        "role-x-community/references/resources/runtime-schedule.cjs",
+        "role-x-community/references/resources/post-dedup.cjs",
+        "role-x-community/references/resources/runtime-state.schema.json"
+      ]
+    },
+    {
+      "taskKey": "bot-admin.weekday-summary",
+      "owner": "bot-admin",
+      "resource": "role-bot-admin/references/routines/weekday-summary.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json"
+      ]
+    },
+    {
+      "taskKey": "bot-admin.grok-version-watch",
+      "owner": "bot-admin",
+      "resource": "role-bot-admin/references/routines/grok-version-watch.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json"
+      ]
+    },
+    {
+      "taskKey": "self-evolution.evolution-weekly",
+      "owner": "self-evolution",
+      "resource": "role-self-evolution/references/routines/evolution-weekly.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "conventions/references/scripts/run-state.cjs"
+      ]
+    },
+    {
+      "taskKey": "self-evolution.role-repository-weekly",
+      "owner": "self-evolution",
+      "resource": "role-self-evolution/references/routines/role-repository-weekly.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "conventions/references/scripts/run-state.cjs"
+      ]
+    },
+    {
+      "taskKey": "reviewer.quality-weekly",
+      "owner": "reviewer",
+      "resource": "role-reviewer/references/routines/quality-weekly.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json",
+        "role-reviewer/references/routines/quality-weekly/runtime.py"
+      ]
+    },
+    {
+      "taskKey": "personal-assistant.morning-brief",
+      "owner": "personal-assistant",
+      "resource": "role-personal-assistant/references/routines/morning-brief.md",
+      "dependencies": [
+        "conventions/references/routines-common.md",
+        "conventions/references/run.schema.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "title": "PromotionPostLedgerV1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "historyStatus",
+    "coverage",
+    "entries"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "historyStatus": {
+      "enum": [
+        "unknown",
+        "verified"
+      ]
+    },
+    "coverage": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {"complete": {"type": "boolean"}}
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "platform",
+          "postId",
+          "owner",
+          "stage",
+          "artifactHash",
+          "receipt"
+        ],
+        "properties": {
+          "platform": {
+            "const": "x"
+          },
+          "postId": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "owner": {
+            "enum": [
+              "oss-promotion",
+              "x-community"
+            ]
+          },
+          "stage": {
+            "enum": [
+              "candidate",
+              "draft",
+              "generated",
+              "review-pending",
+              "delivery-pending",
+              "delivered",
+              "sent",
+              "send-unknown"
+            ]
+          },
+          "artifactHash": {"type": ["string", "null"]},
+          "receipt": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReadDraftRoutineRuntimeV2",
+  "type": "object",
+  "required": ["schemaVersion", "revision", "cutoverAt", "scannedThrough", "config", "slots", "cursors", "snapshots", "signals", "active", "schedule", "platform", "events", "historicalSentIds"],
+  "properties": {
+    "schemaVersion": {"const": 2},
+    "revision": {"type": "integer", "minimum": 0},
+    "cutoverAt": {"type": "number"},
+    "scannedThrough": {"type": "number"},
+    "config": {"type": "object", "required": ["owner", "account", "threadId", "automationIds"]},
+    "slots": {"type": "object", "additionalProperties": {"type": "object", "required": ["id", "key", "slot", "at", "deadline", "phase", "attempts", "generated", "delivery"], "properties": {
+      "phase": {"enum": ["pending", "running", "blocked", "generated", "completed", "merged", "missed"]},
+      "attempts": {"type": "array", "maxItems": 5},
+      "delivery": {"type": "object", "required": ["state"], "properties": {"state": {"enum": ["not-started", "not-required", "sending", "acknowledged"]}}}
+    }}},
+    "cursors": {"type": "object"},
+    "snapshots": {"type": "object"},
+    "signals": {"type": "object"},
+    "active": {"type": ["object", "null"]},
+    "schedule": {"type": ["object", "null"]},
+    "platform": {"type": ["object", "null"]},
+    "events": {"type": "array", "maxItems": 500},
+    "historicalSentIds": {"type": ["array", "null"]}
+  },
+  "additionalProperties": true
+}

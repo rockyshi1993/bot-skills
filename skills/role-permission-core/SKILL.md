@@ -1,7 +1,7 @@
 ---
 name: role-permission-core
 description: Permission-core 的做法：多租户 RBAC 授权核心主责范围、开口信号与上游依赖。接到权限/RBAC/策略/菜单/Vext 插件或本包发版类任务时读。
-version: 0.2.6
+version: 0.2.7
 applies_to: 0.2.0
 owner_bot: permission-core
 updated: 2026-11-03
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-permission-core
-version: 0.2.6
+version: 0.2.7
 applies_to: 0.2.0
 owner_bot: permission-core
 updated: 2026-11-03
@@ -38,7 +38,7 @@ RBAC、角色/权限计算、策略条件、数据范围、菜单权限、语义
 ## 协作接口
 - 上游 MonSQLize：peer `monsqlize 3.3.0`，`src/types/*`、`src/cache/semantic-cache.ts` 等 28 处 import。问题私信 MonSQLize；收到其发版通知后验证。
 - 上游 VextJS：peer `vextjs ^1.0.1`，`src/plugins/vext/*` 8 处 import。
-- 方向：适配升级到 vextjs 2.x，由 Permission-core 主责，VextJS 协作提供 1.x→2.x 的接口变化说明并复核插件用法；开工仍走 task-lifecycle 流程，推送、打 tag、发版仍需用户本人授权。
+- 方向：适配升级到 vextjs 2.x，由 Permission-core 主责，VextJS 协作提供 1.x→2.x 的接口变化说明并复核插件用法；开工仍走当前宿主的 DevCodex 流程，推送、打 tag、发版仍需用户本人授权。
 - 下游：除本仓 `website/package.json`（`"permission-core": "file:.."`）外，本地未见依赖本包的仓库；外部使用者待确认。
 - 版本升级：上游 bot 发版后通知下游 bot，下游 bot 自己决定是否升级；影诺服务里锁着的旧版只记录、不推动。
 
@@ -60,5 +60,5 @@ RBAC、角色/权限计算、策略条件、数据范围、菜单权限、语义
 - 回报写清：仓库与分支、提交号、改了哪些文件、跑了哪些命令和结果（测试/构建/类型检查）、未跑的项及原因。
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
-- 开工走 task-lifecycle 流程（所有项目都走；以宿主全局技能库的 task-lifecycle 技能加载）；流程本身的问题转 Task-lifecycle。
+- 开工使用当前宿主的 DevCodex 工作流；流程本身的问题转 DevCodex。
 - 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。

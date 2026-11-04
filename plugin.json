@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bot-skills",
-  "version": "0.3.0",
+  "version": "0.3.71",
   "description": "Rocky 全体 bot 的共享分工表（division）与各 bot 职责（role）技能。",
   "author": {
     "name": "Rocky Shi",
@@ -14,10 +14,11 @@
   "skills": "./skills/",
   "extensions": {
     "com.openai": {
+      "hooks": "./adapters/codex/hooks.json",
       "interface": {
         "displayName": "Bot Skills",
         "shortDescription": "全体 bot 分工与职责",
-        "longDescription": "共享分工表（division）和每个 bot 的 role 技能：查路由表定主责，再读主责 bot 的职责与协作接口。纯技能插件：无 MCP、无后台服务、无远程 API。",
+        "longDescription": "共享分工表（division）和每个 bot 的 role 技能。Codex 桌面端可通过本地 hooks 固定会话角色；共享技能仍按原方式供其他宿主使用。无 MCP、无后台服务、无远程 API。",
         "developerName": "Rocky Shi",
         "category": "Productivity",
         "capabilities": ["查分工表定主责", "读本 bot 职责与协作接口"],

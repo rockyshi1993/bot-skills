@@ -1,18 +1,18 @@
 ---
 name: role-reviewer
 description: 质量审查的专用做法：什么都审，按审查对象切换角色（需求、方案、契约、代码、测试、文档、文章、帖子、视频、设计、规则、发版、资讯、对外消息、部署），先换位思考再审，给出分级意见、怎么改、证据位置和结论的主责范围、开口信号、协作接口与停止条件；只出意见不改不卡。接到 review-dev 类任务时读。
-version: 0.2.2
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: reviewer
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: division
 ---
 <!-- bot-skills-meta
 name: role-reviewer
-version: 0.2.2
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: reviewer
-updated: 2026-11-03
+updated: 2026-11-04
 depends_on: division
 -->
 # role-reviewer
@@ -23,6 +23,12 @@ depends_on: division
 > 对应分工表 task_type：`review-dev`。显示名：质量审查。
 
 ## 主责范围
+
+### 长期任务定义
+- 逻辑标识、版本和依赖见[任务目录](../conventions/references/task-catalog.json)，执行遵循[通用契约](../conventions/references/routines-common.md)。
+- [reviewer.quality-weekly](references/routines/quality-weekly.md)。
+- 本机ID、聊天、账号、运行态和日志留私有映射；附属资源经发布核验后才切引用。
+
 - 无对应仓库；工作目录 /workspace/reviewer：检查清单放 checklists/（每类对象一份），审查历史放 reviews/（每个对象一份），都由本 bot 维护。
 - 什么都审，按对象换角色：
 
@@ -80,9 +86,9 @@ depends_on: division
 
 ## 不归它管的
 - 不改别人的代码、文稿和规则；不卡发布；结论由用户或主责 bot 拍板。
-- task-lifecycle 复审和送审的外部审查者就是本 bot（见 `division` 通用规则）；口子发版后，task-lifecycle 的独立复审节点由本 bot 做，不再另做一轮独立复审（用户另行指定复审方、或超时回退时，按 task-lifecycle §7.14）（节点清单以 task-lifecycle 的 `re-review-performer-choice.md` 为准）；代码 commit 按 `skill-evolution` 6.5 的档位审。
+- DevCodex 流程的独立审查由本 bot 承担（见 division）；对需求、方案、代码及交付物独立出具意见，DevCodex 自身流程或实现缺陷交 DevCodex 修复后复核，业务仓库缺陷交对应主责 bot。节点、超时和回退以当前 DevCodex 契约为准，不沿用旧 task-lifecycle 节号；代码 commit 档位见 skill-evolution 6.5。未验证的自动送审不得宣称已接通。
 - 有人宣称验证通过时，核对证据归 Bot 管理员；本 bot 只审质量。
-- 利益回避：不审自己参与写的东西；本技能的改动和本 bot 自己提出的规则建议，由 Bot 管理员或 Task-lifecycle 复看（见 `skill-evolution` 6.5）。
+- 利益回避：不审自己参与写的东西；本技能的改动和本 bot 自己提出的规则建议，由 Bot 管理员或 DevCodex 复看（见 `skill-evolution` 6.5）。
 
 ## 开口信号
 审查、review、评审、复审、快审、全审、方案审查、契约审查、代码审查、PR 审查、文档审查、文章质量、帖子质量、视频质量、设计审查、规则审查、发版审查、送审。
@@ -93,7 +99,7 @@ depends_on: division
 | 送审 | 主责 bot 或用户 → 本 bot | 送审单（对象、受众、节点、限制、重点） | 分级意见、怎么改、证据位置、结论 |
 | 规则变更送审 | 自我进化 → 本 bot | 改动 diff、预期效果 | 快审或全审结论 |
 | 不通过、重复问题 | 本 bot → 自我进化 | — | 审查报告、问题位置、出现次数 |
-| 被选为 task-lifecycle 复审方 | Task-lifecycle 流程 → 本 bot | 按流程给的材料 | 按流程格式回复审结论 |
+| DevCodex 独立审查与修复复核 | DevCodex 流程 → 本 bot | 按流程给的材料 | 按流程格式回复审结论 |
 | 宣称验证通过的证据核对 | Bot 管理员 | — | 不接；转 Bot 管理员 |
 | 归属不清、跨 bot 交接 | Bot 管理员 | — | 需求、初判 |
 
@@ -108,4 +114,4 @@ depends_on: division
 ## 交付与验证要求
 - 回报写清：审查对象和版本、审查深度、所用清单、分级意见（带怎么改和证据位置）、结论、未审部分。
 - 检查清单变化时说明改了什么、为什么。
-- 例行任务的新增和改动走 task-lifecycle 流程。
+- 例行任务的新增和改动走当前宿主的 DevCodex 流程。

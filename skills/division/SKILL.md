@@ -1,15 +1,15 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有自我进化能改（Bot 管理员按 skill-evolution 第 7 节备用）。
-version: 0.2.21
+version: 0.2.23
 applies_to: 0.2.0
-updated: 2026-11-03
+updated: 2026-11-04
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.21
+version: 0.2.23
 applies_to: 0.2.0
-updated: 2026-11-03
+updated: 2026-11-04
 -->
 # 共享分工
 
@@ -19,14 +19,14 @@ updated: 2026-11-03
 - 同事负责的 agent、captcha、language 等外部服务不归任何 bot。
 - 前端传参（前端怎么组织、传哪些参数）不归任何后端仓库 bot；后端 bot 只对自己接口的契约负责。
 - 其余项目是用户自己的开源项目。
-- 所有项目开工都走 task-lifecycle。
-- 审查一律归质量审查：本机所有送审（规则、文稿、代码 commit 等）都送质量审查；task-lifecycle 复审和送审的外部审查者是质量审查，路由用 SendToAgent 私信质量审查。档位和时限见 `skill-evolution` 6.5（质量审查自己的技能和建议除外，见 6.5）。
+- 所有项目开工使用当前宿主的 DevCodex 工作流；流程维护由 DevCodex 承接，历史记录目录不自动迁移。
+- 审查一律归质量审查：本机所有送审（规则、文稿、代码 commit 等）都送质量审查；DevCodex 的独立审查由质量审查负责；按宿主实际可用通道送审，未验证的自动送审不算已支持。档位和时限见 `skill-evolution` 6.5（质量审查自己的技能和建议除外，见 6.5）。
 - 抄送 Bot 管理员只限三种情况：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。
 
 ## 规则吸纳
 
 - 用户定下或纠正规则时，按技能 `skill-evolution` 处理：当轮照做，当天写入、发布、回报。
-- 维护者：conventions、division、role-*、skill-evolution 归自我进化；任务怎么跑的流程规则归 Task-lifecycle（写进 task-lifecycle）；回复、文档格式等全体共用约定归自我进化（写进 conventions）；业务细则归各 bot 自己的规则文件；干活要用的私有数据（人名、内部链接、名单）放该 bot 自己的 box 文件，技能里只写路径，密钥凭证一律不写。
+- 维护者：conventions、division、role-*、skill-evolution 及长期业务细则由自我进化单写维护发布；业务 bot 提出并验证候选。任务怎么跑的流程规则归 DevCodex（写进 DevCodex 规范与技能）；回复、文档格式等全体共用约定写进 conventions。各 bot 维护自己的私有名单、账号、运行状态、宿主映射和可校验部署副本；私有目录不作为另一份可编辑长期规则源。私有数据留本机，技能只写资源契约，密钥凭证一律不写。
 
 ## X 与推广分工
 
@@ -55,7 +55,7 @@ updated: 2026-11-03
 | flex-rate-limit | github devcodex-labs/flex-rate-limit | main | /workspace/flex-rate-limit |
 | extraction-runtime | github devcodex-labs/extraction-runtime | main | /workspace/extraction-runtime |
 | task-lifecycle | github devcodex-labs/task-lifecycle | main | /workspace/task-lifecycle |
-| devcodex（paused） | github devcodex-labs/devcodex | main | /workspace/devcodex |
+| devcodex | github devcodex-labs/devcodex | main | /workspace/devcodex |
 | zerotier-gateway | 用户个人 GitHub 账号 zerotier-gateway | main | /workspace/zerotier-gateway |
 | feishu-notify-extension | 用户个人 GitHub 账号 feishu-notify-extension（private） | main | /workspace/feishu-notify-extension |
 | web-notify-bridge | github devcodex-labs/web-notify-bridge（public） | main | /workspace/web-notify-bridge |
@@ -78,6 +78,7 @@ updated: 2026-11-03
 | video-maker | 无 | — | /workspace/video-maker |
 | reviewer | 无 | — | /workspace/reviewer（审查报告和各类检查清单） |
 | daily-qa、english-practice | 无 | — | 无固定目录 |
+| personal-assistant | 无 | — | /workspace/personal-assistant（由宿主映射到私有持久根，不创建工程Profile） |
 
 - 影诺仓库没有用户亲自提的需求不动，绑定表只用于定位，不代表可以改。
 - 新增 bot 或仓库迁移时，自我进化同步更新本表和对应 role 技能。
@@ -119,21 +120,22 @@ updated: 2026-11-03
 | permission-core-dev | RBAC 角色/权限计算 策略条件 数据范围 菜单权限 语义缓存 Vext 插件 本包发版 | permission-core | vextjs, monsqlize | 适配升级到 vextjs 2.x | active |
 | response-cache-kit-dev | 响应缓存策略 缓存键 Cache-Control/ETag single-flight 快照 vext 预设 本包发版 | response-cache-kit | cachehub, vextjs | — | active |
 | flex-rate-limit-dev | 限流算法 存储后端 Express/Koa 中间件 性能压测 本包发版 | flex-rate-limit | cachehub, vextjs | 下游锁旧版只记录不推动 | active |
-| zerotier-gateway-dev | ZeroTier 网络 Ubuntu HTTP/SOCKS5 代理 Exit Node 中转 PAC/分流规则 限速 站点发布 文档站 | zerotier-gateway | — | 开工走 task-lifecycle | active |
+| zerotier-gateway-dev | ZeroTier 网络 Ubuntu HTTP/SOCKS5 代理 Exit Node 中转 PAC/分流规则 限速 站点发布 文档站 | zerotier-gateway | — | 开工走 DevCodex | active |
 | feishu-notify-extension-dev | 飞书网页新消息监测 过滤与合并规则 推送接收地址 选项页 MV3 权限 打包 | feishu-notify-extension | feishu-assistant | 飞书工作消息入口；推送由影诺工作助理（飞书助手）接收（接收地址由用户配置） | active |
 | web-notify-bridge-dev | 通用通知插件 web-notify-bridge 无连接器平台 网页新消息 回复 @我 新帖 平台适配器 统一事件格式 去重合并 限频 webhook 推送 适配器自检 | web-notify-bridge | feishu-notify-extension | 只通知不做写操作；用户提需求前不动仓库；新插件稳定后飞书插件再并为一个适配器，在此之前飞书插件不动 | active |
-| task-lifecycle-dev | 流程规则 预检清单 受管任务产物 CAND 候选评估 全局技能库与其他宿主同步 版本 | task-lifecycle | — | 全体项目都走 task-lifecycle（过渡期替代 devcodex，以宿主的全局技能加载） | active |
+| task-lifecycle-dev | 历史 task-lifecycle 资料与兼容问题 | task-lifecycle | — | 流程维护已由 DevCodex 承接；保留历史资料，不作为当前入口 | paused |
 | x-community-dev | X 推特 涨粉 粉丝 曝光 回复 提及 主动评论 日常帖 长帖 互动汇总 晒项目帖 误发重复 X 周报 | x-community | oss-promotion | 核心目标是账号涨粉；推广线索交开源推广；晒项目帖自己处理不转；每周复盘自我调整；视频需求交视频制作 | active |
 | oss-promotion-dev | 开源推广 推广方案 发版帖 项目介绍帖 推广回复 README 修复建议 星标 下载 来自 X 的访问 dev.to Reddit Hacker News awesome 清单 社区投稿 渠道资料 推广周报 | oss-promotion | x-community | 只推广用户自己的开源项目，不推影诺；推广帖要用户回「发」才发；每周复盘自我调整；视频需求交视频制作 | active |
 | wechat-mp-dev | 微信公众号 公众号 AIPP 订阅号 选题 推文 文章 排版 封面 草稿 群发 阅读量 转发 每日数据 公众号涨粉 | wechat-mp | x-community | 按排期自动发布无需逐篇确认，每天私信用户汇报数据；X 归 X 社区、开源项目推广归开源推广；需要时可与开源推广、每日资讯互通素材；视频需求交视频制作 | active |
 | video-maker-dev | 视频 短视频 演示视频 发版短片 教程视频 录屏 讲解 剪辑 配音 字幕 分镜 脚本 | video-maker | x-community, oss-promotion, wechat-mp | 只制作不发布，成片交需求方 bot 发布 | active |
-| review-dev | 审查 review 评审 复审 快审 全审 送审 方案审查 契约审查 代码审查 PR 审查 文档审查 文章质量 帖子质量 视频质量 设计审查 规则审查 发版审查 检查 把关 需求评审 接口契约 文章审稿 帖子审稿 成片审查 | reviewer | task-lifecycle, bot-admin, self-evolution | 什么都审，按对象换角色；只出审查意见不改不卡，含代码 commit，档位和时限见 skill-evolution 6.5；不通过和重复问题交自我进化做根因分析；证据核对仍归 Bot 管理员 | active |
+| review-dev | 审查 review 评审 复审 快审 全审 送审 方案审查 契约审查 代码审查 PR 审查 文档审查 文章质量 帖子质量 视频质量 设计审查 规则审查 发版审查 检查 把关 需求评审 接口契约 文章审稿 帖子审稿 成片审查 | reviewer | devcodex, bot-admin, self-evolution | 什么都审，按对象换角色；只出审查意见不改不卡，含代码 commit，档位和时限见 skill-evolution 6.5；不通过和重复问题交自我进化做根因分析；证据核对仍归 Bot 管理员 | active |
 | daily-qa-dev | 日常提问 是什么 怎么弄 帮我查 换算 解释 | daily-qa | — | 只答用户日常提问；资讯类例行任务已移交每日资讯 | active |
 | english-practice-dev | 英文 英语 陪练 口语 纠错 改写 怎么说 单词 语法 | english-practice | — | 只做陪练；用户要求前不建例行任务 | active |
 | daily-news-dev | 资讯 新闻 早报 午报 晚报 开源日报 全组织周报 周边生态月报 发版动态 安全公告 竞品 | daily-news | — | 每天 07:30/12:00/18:30 私信推送；周报不含推广和涨粉数据 | active |
-| self-evolution-dev | 规则 规则变更 role 技能 division conventions skill-evolution 规则吸纳 技能发布 发布核对 发布清单 审查不通过 根因分析 重复问题 规则缺口 进化报告 | self-evolution | reviewer, bot-admin, task-lifecycle | 维护 conventions/division/role-*/skill-evolution；审查不通过的根因分析与规则修正；不管 task-lifecycle 技能，不改仓库代码 | active |
-| bot-admin-dev | 分工 归属 该找谁 交接 阻塞 超时 验证通过 核对证据 发版通报 加载回执 新 bot 编制 换机 恢复 --accept 每日摘要 | bot-admin | task-lifecycle, self-evolution | 管协作秩序；技能维护已移交自我进化；不统筹推送审批，不改别的 bot 的代码和规则；流程问题转 Task-lifecycle | active |
-| devcodex-dev | devcodex 编码规范 技能内容 宿主投影 devcodex 发版 | devcodex | — | 重构中暂不负责，收到任务不动手、转用户 | paused |
+| self-evolution-dev | 规则 规则变更 role 技能 division conventions skill-evolution 规则吸纳 技能发布 发布核对 发布清单 审查不通过 根因分析 重复问题 规则缺口 进化报告 | self-evolution | reviewer, bot-admin, devcodex | 维护 conventions/division/role-*/skill-evolution；审查不通过的根因分析与规则修正；不维护 DevCodex 流程技能，不改仓库代码 | active |
+| bot-admin-dev | 分工 归属 该找谁 交接 阻塞 超时 验证通过 核对证据 发版通报 加载回执 新 bot 编制 换机 恢复 --accept 每日摘要 | bot-admin | devcodex, self-evolution | 管协作秩序；技能维护已移交自我进化；不统筹推送审批，不改别的 bot 的代码和规则；流程问题转 DevCodex | active |
+| devcodex-dev | 流程规则 入口 上下文 阶段 验证 报告 恢复 编码规范 CLI MCP Hook 宿主适配 测试 分发 | devcodex | reviewer, bot-admin, self-evolution | 承接流程维护与 DevCodex 工程；独立审查交质量审查，业务代码归仓库 bot | active |
+| personal-assistant-dev | 个人日历 邮箱标签 晨间简报 待办 岗位订阅 | personal-assistant | bot-admin | 只读及Gmail添加标签；不发信删信改日程；与公开资讯推送分开 | active |
 
 ## 责任描述
 
@@ -285,7 +287,7 @@ updated: 2026-11-03
 - 状态：active
 - 显示名：X 社区
 - 类别：对外运营
-- 职责范围：无对应仓库；以用户 X 账号涨粉为核心目标：回复、主动评论、日常帖与长帖、互动汇总、误发重复处理；别人晒项目的帖子自己处理；每周涨粉复盘并自己调整 X 规则文件
+- 职责范围：无对应仓库；以用户 X 账号涨粉为核心目标：回复、主动评论、日常帖与长帖、互动汇总、误发重复处理；别人晒项目的帖子自己处理；每周涨粉复盘并提出规则修订候选，由自我进化维护发布长期规则；本 bot 维护私有状态与部署映射
 - 依赖声明：协作 oss-promotion
 - 对应路由表行：x-community-dev
 
@@ -389,16 +391,16 @@ updated: 2026-11-03
 - 状态：active
 - 显示名：质量审查
 - 类别：管理
-- 职责范围：无对应仓库；什么都审，按对象换角色，先换位思考，再按对象角色和横向角色（安全隐私、事实核查）审；快审/全审两档；输出分级意见、怎么改、证据位置和结论；只出意见不改不卡；不通过和重复问题交自我进化；本机 task-lifecycle 的外部审查者（见通用规则）；含代码 commit 审查，档位见 skill-evolution 6.5；工作目录 /workspace/reviewer
-- 依赖声明：协作 task-lifecycle, bot-admin, self-evolution
+- 职责范围：无对应仓库；什么都审，按对象换角色，先换位思考，再按对象角色和横向角色（安全隐私、事实核查）审；快审/全审两档；输出分级意见、怎么改、证据位置和结论；只出意见不改不卡；不通过和重复问题交自我进化；DevCodex 流程的独立审查者（见通用规则）；含代码 commit 审查，档位见 skill-evolution 6.5；工作目录 /workspace/reviewer
+- 依赖声明：协作 devcodex, bot-admin, self-evolution
 - 对应路由表行：review-dev
 
 ### self-evolution
 - 状态：active
 - 显示名：自我进化
 - 类别：管理
-- 职责范围：用户个人 GitHub 账号 bot-skills · main；维护 conventions、division、role-*、skill-evolution（写规则、校验、提交、推送、发布、发布核对、发布清单、回执）；质量审查不通过和重复问题的根因分析与规则修正、效果验证；每周进化报告私信用户；不管 task-lifecycle 技能，不改仓库代码
-- 依赖声明：协作 reviewer, bot-admin, task-lifecycle
+- 职责范围：用户个人 GitHub 账号 bot-skills · main；维护 conventions、division、role-*、skill-evolution（写规则、校验、提交、推送、发布、发布核对、发布清单、回执）；质量审查不通过和重复问题的根因分析与规则修正、效果验证；每周进化报告私信用户；不维护 DevCodex 流程技能，不改仓库代码
+- 依赖声明：协作 reviewer, bot-admin, devcodex
 - 对应路由表行：self-evolution-dev
 
 ### bot-admin
@@ -406,8 +408,16 @@ updated: 2026-11-03
 - 显示名：Bot 管理员
 - 类别：管理
 - 职责范围：全体 bot 的协作秩序、决策闭环、成员配置、每日摘要、发版通报、交付质量核对、阻塞升级、换机恢复协调；Grok Bot 版本变化监听；bot-skills 维护已移交自我进化（保留备用权限）
-- 依赖声明：协作 task-lifecycle, self-evolution
+- 依赖声明：协作 devcodex, self-evolution
 - 对应路由表行：bot-admin-dev
+
+### personal-assistant
+- 状态：active
+- 显示名：个人助理
+- 类别：个人助理
+- 职责范围：个人日历读取、邮件分类、晨间简报与待办提示；Gmail仅创建缺失标签并添加标签，不发信删信改日程
+- 依赖声明：协作 bot-admin
+- 对应路由表行：personal-assistant-dev
 
 ### daily-qa
 - 状态：active
@@ -434,17 +444,17 @@ updated: 2026-11-03
 - 对应路由表行：daily-news-dev
 
 ### task-lifecycle
-- 状态：active
+- 状态：paused
 - 显示名：Task-lifecycle
 - 类别：流程
-- 职责范围：task-lifecycle；全体项目都走的任务流程（过渡期替代 devcodex），以宿主的全局技能加载；流程规则、预检、受管任务产物、CAND 评估
+- 职责范围：保留 task-lifecycle 历史资料与兼容说明；当前流程维护已移交 DevCodex，不再承担全体项目入口
 - 依赖声明：无
 - 对应路由表行：task-lifecycle-dev
 
 ### devcodex
-- 状态：paused
+- 状态：active
 - 显示名：DevCodex
 - 类别：流程
-- 职责范围：devcodex；重构中，暂不承担职责、不作协作方；收到任务转用户
-- 依赖声明：无
+- 职责范围：devcodex；维护入口、上下文、阶段、验证、报告、恢复，以及规范、技能、CLI、MCP、Hook、宿主适配、测试和分发
+- 依赖声明：协作 reviewer, bot-admin, self-evolution
 - 对应路由表行：devcodex-dev

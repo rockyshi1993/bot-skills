@@ -1,12 +1,21 @@
-import glob, json, os, unittest
+import glob, json, os, re, unittest
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 
 def j(p):
-    return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
+    with open(os.path.join(ROOT, p), encoding="utf-8") as f:
+        return json.load(f)
 
 class PluginLayout(unittest.TestCase):
-    def test_changelog_has_version(self):
-        self.assertIn("## " + j("plugin.json")["version"], open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8").read())
+    def test_manifests_match_latest_changelog_version(self):
+        with open(os.path.join(ROOT, "CHANGELOG.md"), encoding="utf-8") as f:
+            changelog = f.read()
+        # 顶部版本代表当前仓库内容；“待发布”只描述发布状态。
+        latest = re.search(r"^## (\d+\.\d+\.\d+)(?=\s|$)", changelog, re.M)
+        self.assertIsNotNone(latest, "CHANGELOG 缺少版本标题")
+        for path in ("plugin.json", ".cursor-plugin/plugin.json"):
+            with self.subTest(manifest=path):
+                self.assertEqual(j(path)["version"], latest.group(1),
+                                 f"{path} 必须与 CHANGELOG 顶部版本一致（含待发布版本）")
 
     def test_manifests_agree(self):
         c, g, m = j(".cursor-plugin/plugin.json"), j("plugin.json"), j(".agents/plugins/marketplace.json")
@@ -27,7 +36,9 @@ class PluginLayout(unittest.TestCase):
 
     def test_skills_root_only_skills(self):
         for d in os.listdir(os.path.join(ROOT, "skills")):
-            self.assertEqual(os.listdir(os.path.join(ROOT, "skills", d)), ["SKILL.md"], d)
+            directory = os.path.join(ROOT, "skills", d)
+            self.assertTrue(os.path.isfile(os.path.join(directory, "SKILL.md")), d)
+            self.assertTrue(set(os.listdir(directory)) <= {"SKILL.md", "references"}, d)
         self.assertFalse(os.path.exists(os.path.join(ROOT, "skills", "role-drill")))
         self.assertFalse(os.path.exists(os.path.join(ROOT, "roles")))
         self.assertFalse(os.path.exists(os.path.join(ROOT, "shared")))
@@ -35,7 +46,13 @@ class PluginLayout(unittest.TestCase):
     def test_publish_manifest_covers_skills(self):
         # .publish-manifest.json 记录的是平台副本的 sha（平台会规整 frontmatter），这里只核对技能清单一致
         files = j(".publish-manifest.json")["files"]
-        have = sorted(os.path.basename(os.path.dirname(p)) + "/SKILL.md" for p in glob.glob(os.path.join(ROOT, "skills", "*", "SKILL.md")))
+        base = os.path.join(ROOT, "skills")
+        have = []
+        for directory, dirs, names in os.walk(base):
+            dirs[:] = [name for name in dirs if name != "__pycache__"]
+            have.extend(os.path.relpath(os.path.join(directory, name), base).replace(os.sep, "/")
+                        for name in names if not name.endswith(".pyc"))
+        have.sort()
         self.assertEqual(sorted(files), have)
 
 if __name__ == "__main__":

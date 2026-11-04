@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "SessionStart": [{ "hooks": [{
+      "type": "command",
+      "command": "node -e \"process.stdout.write(JSON.stringify(require(require('node:path').join(process.env.PLUGIN_ROOT,'adapters/codex/binding.cjs')).main(['hook']))+'\\n')\"",
+      "additionalContextLimit": 0,
+      "timeout": 10,
+      "statusMessage": "加载 bot 会话绑定"
+    }] }],
+    "UserPromptSubmit": [{ "hooks": [{
+      "type": "command",
+      "command": "node -e \"process.stdout.write(JSON.stringify(require(require('node:path').join(process.env.PLUGIN_ROOT,'adapters/codex/binding.cjs')).main(['hook']))+'\\n')\"",
+      "additionalContextLimit": 0,
+      "timeout": 10,
+      "statusMessage": "加载 bot 会话绑定"
+    }] }]
+  }
+}

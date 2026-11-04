@@ -1,0 +1,82 @@
+# Codex 专用会话角色绑定
+
+这层适配以 `session_id` 为主键绑定 bot。两个会话即使使用同一项目目录，也可以绑定不同角色；恢复同一会话继续读取原绑定。新建或 fork 得到新 ID 时不会继承绑定。
+
+可以保持一个 Worker 项目及其下面的多个聊天。`workspaceRoot` 表示聊天所在的宿主工作区（例如 `D:\Worker`），`projectRoot` 表示这个 bot 执行文件和命令的目录（例如 `D:\Worker\bot-skills`）。绑定不改变项目归属、聊天组织或宿主的 @ 交互。
+
+## 安装与启用
+
+要求 Codex 桌面端支持插件 hooks，执行环境可运行 Node.js 20+。无需 Python、MCP 服务或后台进程。
+
+先生成 Codex 专用分发目录，再注册并安装。不要直接从源码根目录安装，以免把 `facts/` 和管理工具带入缓存。以下输出目录必须尚不存在，重复打包请使用新目录名：
+
+```powershell
+node D:\Worker\bot-skills\adapters\codex\binding.cjs package --output "D:\Worker\bot-skills\.scratch\codex-marketplace-0.3.69"
+codex plugin marketplace add "D:\Worker\bot-skills\.scratch\codex-marketplace-0.3.69"
+codex plugin add bot-skills@bot-skills-codex-local
+```
+
+打包只包含 Codex 兼容 manifest、LICENSE、共享技能及 Codex 适配器，不包含 facts、管理工具、测试、Git 和运行状态。保留已注册的分发目录，作为本地 marketplace 的来源。若此前已经注册/安装，请通过本机 CLI 的 marketplace 刷新及插件安装流程更新本地副本；此前直接从源码安装的 `bot-skills@bot-skills-local` 应停用，避免两个来源同时加载同一套 hooks。
+
+打包从源码根 manifest 同源生成 `.codex-plugin/plugin.json` 作为唯一 Codex 分发入口。部分桌面版本（实测0.166.0-alpha.5.1）在两个入口共存时会漏读 hooks，因此分发包不复制根 `plugin.json`。此方式同时支持实测CLI 0.145.0；源码根 manifest 和 Grok 发布方式不变。
+
+除单元测试外，可在 PowerShell 中设置 `$env:BOT_SKILLS_CODEX_CLI = '<桌面实际运行的codex.exe绝对路径>'` 后运行 `node --test tests/test_codex_binding.cjs tests/test_codex_runtime.cjs`。运行时测试在隔离CODEX_HOME下调用plugin/read，必须发现SessionStart和UserPromptSubmit；未指定CLI时明确跳过，不构成桌面验收。应以桌面进程的实际可执行文件和版本为准，不能默认PATH上的CLI相同。
+
+Codex 使用安装缓存，修改源码不等于运行中的插件已更新。随后重启应用或重新开启会话，并在宿主的 hook 审核界面审核、信任此插件的 hooks。安装并不自动信任 hooks；本仓库工具不会写入 trusted_hash 或修改用户的其他 hooks。
+
+首次提问时，未绑定提示会提供当前会话 ID。请使用 hook 实际给出的 ID，不能把聊天标题或另一个会话的 ID 当作当前 ID。没有出现 hook 信息时，先检查安装、启用和信任状态，不宣称绑定已自动生效。
+
+## 绑定、查看与换绑
+
+下面的 `<会话ID>` 必须替换。也可以告诉已启用本插件的 Codex：“将本会话绑定为 self-evolution，项目目录 D:\Worker\bot-skills”，由它用 hook 提供的 ID 执行同一命令。
+
+```powershell
+node D:\Worker\bot-skills\adapters\codex\binding.cjs roles
+node D:\Worker\bot-skills\adapters\codex\binding.cjs bind --session "<会话ID>" --bot self-evolution --workspace-root "D:\Worker" --project-root "D:\Worker\bot-skills"
+node D:\Worker\bot-skills\adapters\codex\binding.cjs show --session "<会话ID>"
+```
+
+绑定后下一次提问会注入角色；要求模型回报实际 sessionId、bot、projectRoot 和加载文件，可验证接入。CLI 的 `show` 只证明记录已保存，不能单独证明桌面端已经加载 hook。
+
+例如开发项目的绑定：
+
+```powershell
+node D:\Worker\bot-skills\adapters\codex\binding.cjs bind --session "<开发会话ID>" --bot flowkit --workspace-root "D:\Worker" --project-root "D:\Worker\flowkit" --map "/workspace/flowkit=D:\Worker\flowkit"
+```
+
+同一个会话重复相同绑定为幂等操作。角色、宿主工作区、执行目录或映射改变时，须由用户明确要求后加 `--replace`；不会根据消息关键词、任务类型、聊天标题或转述内容自行换绑。`--workspace-root` 省略时默认与 `--project-root` 相同。
+
+```powershell
+node D:\Worker\bot-skills\adapters\codex\binding.cjs bind --session "<会话ID>" --bot reviewer --workspace-root "D:\Worker" --project-root "D:\Worker\flowkit" --replace
+node D:\Worker\bot-skills\adapters\codex\binding.cjs unbind --session "<会话ID>"
+```
+
+解绑只删除指定会话的本地绑定。若绑定损坏或目录已经迁移，先核对再显式 `--replace`，或用 CLI 解绑；目录不符时用户提问会被拦下，所以需在外部终端修正记录。
+
+## 状态和生命周期契约
+
+- 默认状态目录：`$CODEX_HOME/bot-skills/bindings`；未设置 CODEX_HOME 时为 `~/.codex/bot-skills/bindings`。可通过 `BOT_SKILLS_CODEX_STATE_DIR` 指定绝对目录；CLI 与 hook 必须使用同一个值。状态不在插件缓存中，缓存刷新不会删除绑定。
+- 每个会话对应一个 SHA-256 文件名，新记录为 schemaVersion=2、sessionId、bot、workspaceRoot、projectRoot、pathMap、updatedAt。旧版1记录读取时按workspaceRoot=projectRoot解释，不自动扩大范围；显式换绑后写入2。不要提交或发布这些本机状态。
+- 变更使用会话独占锁和临时文件原子替换；并发写入者返回错误。异常退出留下的 `.lock` 不自动抢占，确认没有写入者后人工清理对应锁文件。
+- SessionStart（含 resume、compact）和 UserPromptSubmit 只读取状态，注入 `conventions`、`division`、当前 `role-*` 全文；其他关联技能按任务需要读取。`additionalContextLimit=0` 避免默认截断，因此完整分工表会增加上下文开销。
+- 绑定时验证角色存在、目录有效和技能可读，并要求projectRoot位于workspaceRoot内。加载时再次验证；cwd允许精确等于workspaceRoot，或位于projectRoot及其子目录；不能仅因兄弟目录也属于Worker就放行。坏JSON、会话ID不匹配和技能缺失均明确失败。带agent_id的子agent事件不继承主会话绑定。
+- 绑定是持久角色配置与指令加载，不是操作系统权限隔离。用户仍能显式修改记录；插件未安装、hooks 未获信任或运行时无法启动 Node 时，适配层无法保证执行，须检查宿主 hook 状态。
+- 不依赖或解析 Codex 私有 transcript 数据；只用官方 hook 输入的 session_id、cwd 和 hook_event_name。
+
+## 保持 Grok Bot 兼容
+
+仅根 `plugin.json` 的 `extensions.com.openai.hooks` 引用此目录，没有顶层 `hooks` 或默认 `hooks/hooks.json`，也不向 Cursor 入口添加 hooks。共享 `skills/`、平台发布清单和 Grok 发布调用保持原样。
+
+本地路径通过绑定记录解释，原技能里的 `/workspace/...` 不替换。self-evolution维护角色的`/workspace/bot-skills`指向其projectRoot，避免维护安装缓存；其他角色默认指向插件安装目录供读取技能。其他`/workspace/<项目名>`可用重复`--map`配置。路径映射不授予跨项目操作权限；历史职责描述仍须用项目事实核对。
+
+`SendToAgent` 保留原宿主语义；此适配层不提供替代消息服务。需要跨会话交接时，按当前 Codex 可用工具和用户授权处理；没有通信通道时应交付交接内容，不能声称已发送。DevCodex 工作流需按当前宿主配置并验证；角色说明不会自动安装流程或接通独立送审。
+
+## 验证
+
+```powershell
+node --test tests/test_codex_binding.cjs
+```
+
+覆盖持久恢复、同目录会话隔离、重复绑定与显式换绑、目录限制、损坏记录、未知角色、fork/子 agent 边界、写锁、共享技能字节保持、含空格安装目录以及真实 hook 命令的 stdin/stdout。
+
+官方接口：[Hooks](https://learn.chatgpt.com/docs/hooks)、[插件生命周期 hooks](https://developers.openai.com/plugins/build/plugins)。真实桌面加载与 Grok 实机验证需在各自宿主完成；本地进程测试不能替代该验收。

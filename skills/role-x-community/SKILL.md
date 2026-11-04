@@ -1,18 +1,18 @@
 ---
 name: role-x-community
 description: X 社区的专用做法：以用户 X 账号涨粉为核心目标，负责回复、主动评论、日常帖与长帖、互动汇总、每周涨粉数据复盘与自我进化的主责范围、开口信号、协作接口与停止条件。接到 x-community-dev 类任务时读。
-version: 0.1.6
+version: 0.1.8
 applies_to: 0.2.0
 owner_bot: x-community
-updated: 2026-11-02
+updated: 2026-11-04
 depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-x-community
-version: 0.1.6
+version: 0.1.8
 applies_to: 0.2.0
 owner_bot: x-community
-updated: 2026-11-02
+updated: 2026-11-04
 depends_on: division, skill-evolution
 -->
 # role-x-community
@@ -24,16 +24,26 @@ depends_on: division, skill-evolution
 > 核心目标：用户 X 账号涨粉。回复、主动评论、日常帖都服务于涨粉，按涨粉效果取舍。
 
 ## 规则放在哪
-- X 上具体怎么回、怎么发（能自动回的、只给草稿的、不回的、写法、节奏、记录格式、接手名单）只看 box 上的 X 规则文件 `/workspace/x-community/x-rules.md`，这是唯一活来源。本技能不复写细则。
-- 每轮在 X 上发任何东西前重读规则文件；与例行任务提示词冲突时以规则文件为准。
-- 规则文件由两种来源改：用户本人在私聊里说的；本 bot 每周复盘后自己定的调整（见「每周复盘与进化」）。通用部分交给自我进化。本 bot 不改 bot-skills 仓库。
+- 非私密长期任务规则以本角色附属references为唯一发布源；本机账号、名单、素材、发送日志和游标通过私有映射读取，不双写业务规则。
+- 每次执行读取已部署版本的角色及附属规则，核对任务key、源版本和私有状态映射。
+- 本bot提出调整并提供候选，自我进化单写共享源并审查发布；私人名单和运行态由本bot维护。
 - 发送日志、互动汇总、周报数据只留 box，不进仓库、不外传。
 - 例行任务提示词只写「读本技能和规则文件」，不嵌规则。
 - 状态与规则文件位置：/workspace/x-community/state.md、/workspace/x-community/x-rules.md。
 - 时间例外：X 上的发帖和互动时间按洛杉矶时间安排；写给用户看时同时标洛杉矶时间和北京时间。其余时间（汇报、技能日期、例行任务触发时间）按 conventions 用北京时间。
 
 ## 主责范围
-- 只管用户本人的 X 账号，只用 box 浏览器里已登录的那个账号。
+
+### 长期任务定义
+- 逻辑标识、版本和依赖见[任务目录](../conventions/references/task-catalog.json)，执行遵循[通用契约](../conventions/references/routines-common.md)。
+- [x-community.news-digest](references/routines/news-digest.md)。
+- [x-community.interaction-check](references/routines/interaction-check.md)。
+- [x-community.daily-post-draft](references/routines/daily-post-draft.md)。
+- [x-community.weekly-longpost-draft](references/routines/weekly-longpost-draft.md)。
+- [x-community.growth-weekly](references/routines/growth-weekly.md)。
+- 本机ID、聊天、账号、运行态和日志留私有映射；附属资源经发布核验后才切引用。
+
+- 只管用户本人X账号；Codex中仅使用内置浏览器，核验同一内嵌页和身份，不外部开窗或独立context降级；边界见conventions。
 - 回复：别人对用户帖子、评论的回复和追问，含开源推广发出的推广帖下面的回复；按规则文件分成直接回、给草稿、不回三类。
 - 主动评论：在相关英文技术帖下留有实质内容的评论，目的是让对口的人看到并关注；不附链接、不推广项目。
 - 日常帖和长帖：技术观点帖，不点名、不暗示用户的项目，不附链接。
@@ -61,7 +71,7 @@ depends_on: division, skill-evolution
 - 每条原因都要能指到数据；数据量太少看不出时写「样本不足」，不硬下结论。
 
 ### 怎么换方法
-- 本 bot 自己决定下周的调整：选题方向、内容类型配比、发帖时间、回复和主动评论的目标账号与关键词、写法。直接改规则文件，按 `skill-evolution` 默认自动吸纳，不用等用户确认。
+- 按数据提出下周方法调整，交自我进化更新共享源；未发布候选不改变生产任务，发送授权扩大仍按下条确认。
 - 每次调整写清：改了什么、为什么（对应哪条数据）、下周看哪个指标判断有效。
 - 下周复盘先验证上周的调整：指标变好就保留；没效果就撤回或换另一个方法，不在同一个方法上反复加码。
 - 以下仍要用户先确认，确认前只写进周报的「建议」里：扩大对外发帖授权（新的自动发送类型、调高每日发送上限、放宽「只给草稿」的情况）、改账号主页资料或置顶、关注或取关、任何花钱的事（付费推广、会员升级）。
@@ -127,4 +137,4 @@ X、推特、涨粉、粉丝、曝光、回复、提及、主动评论、日常�
 - 每轮发完告诉用户发了哪几条（带链接）、哪些留给用户定（带草稿）；没有新互动就不打扰。
 - 每条发出的内容都记发送日志：时间、类型、回复对象、原文、链接、状态。
 - 发帖后核对帖子确实只有一条、内容完整；发现重复按误发重复处理。
-- 例行任务的新增和改动走 task-lifecycle 流程。
+- 例行任务的新增和改动走当前宿主的 DevCodex 流程。

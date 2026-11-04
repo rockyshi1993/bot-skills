@@ -1,7 +1,7 @@
 ---
 name: role-smart-listing
 description: Smart-listing 的专用做法：智能上架服务的主责范围、开口信号、协作接口与停止条件。接到 smart-listing-dev 类任务时读。
-version: 0.2.8
+version: 0.2.9
 applies_to: 0.2.0
 owner_bot: smart-listing
 updated: 2026-11-03
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-smart-listing
-version: 0.2.8
+version: 0.2.9
 applies_to: 0.2.0
 owner_bot: smart-listing
 updated: 2026-11-03
@@ -74,11 +74,11 @@ depends_on: 无
 - 跨服务接口契约（路径、字段、错误码）要改，先列出受影响的调用方并经用户确认。
 - 发现仓库内硬编码凭证或配置泄露：只报告「存在于文件 X」，不复述内容，交用户处理。
 ## 交付与验证要求
-- 开工走 task-lifecycle 流程（宿主全局技能库的 task-lifecycle 技能；宿主不保证自动加载，没加载就自己加载）。
+- 开工使用当前宿主的 DevCodex 工作流。
 - 改动前先读 `AGENTS.md` 指向的服务规范（docs 仓库对应目录）与框架规范。
 - 验证命令（来自仓库 `AGENTS.md`）：`npm run format:check`、`npm run typecheck`、`npm run test`、`npm run build`、`npm run migration:status`、`npm run migration:check`；报告贴命令与结果，未跑的写明原因。
 - 改动契约时同批更新 `contracts/BE-OPENAPI-v1` 并跑 `npm run contract:check`（只覆盖 BE-OPENAPI-v1）；服务事实、接口、错误码、配置等变化时，由改动本服务的人同批更新服务规范 docs/services/smart-listing/（依据：仓库 AGENTS.md:15 执行规则第 2 条）；改完告知 Docs 核对导航与冲突。
-- 分支与合并：日常基线 sit；合并到 master 用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对），不用 squash；推送（sit、master）需用户本人授权。这是影诺仓库的本地约定，优先于 task-lifecycle 里默认的 squash 合并做法。
+- 分支与合并：日常基线 sit；合并到 master 用 cherry-pick，只挑用户本人提交的 commit（按 git Author 核对），不用 squash；推送（sit、master）需用户本人授权。这是影诺仓库的本地约定，优先于流程中的默认合并做法。
 - 回报内容：改了什么（文件/接口）、对调用方的影响、验证证据、提交号、是否已推送（及授权来源）。
 - 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。
 - 调试先只读排查，定位出问题的那一层，再只在本地启动那一个服务，用仓库里的 `.http` 文件验证，不把所有服务都启动。

@@ -1,5 +1,49 @@
+## 0.3.71 — 2026-11-04（北京时间）（待发布）
+
+- Version recurring procedures as role-attached references with stable owner.task keys; separate private mappings, accounts, run state and receipts from distributed sources.
+- Add personal-assistant for the existing daily morning brief, calendar/mail reads and Gmail additive labels only; preserve existing task IDs and prohibit inferred mail/calendar writes.
+- Require the Codex built-in browser for X and wechat-workbench for official-account operations; no external browser/context fallback.
+- Include documents, scripts, schemas and dependency inventories in publication verification, with negative resource-drift tests and isolated private-state probes.
+- Add self-evolution Friday 17:00 reports and Thursday 16:00 repository-role checks, retaining independent review and avoiding old duplicate scans.
+- 依据：用户消息 01a1a3c9-185d-79d0-bb0b-26caaa97ecf7 批准方案实施、规则迁移和角色创建。
+
+## 0.3.70 — 2026-11-03（北京时间）（待发布）
+
+- DevCodex 恢复 active，承接流程维护及规范、技能、CLI、MCP、Hook、宿主适配、测试和分发；业务仓库仍归各自 bot。
+- 同步 division、质量审查、管理员、自我进化、规则演进及其他角色中的直接流程引用。Task-lifecycle 暂停承接，保留历史资料和记录路径；独立审查归质量审查，不宣称未验证的自动送审已支持。
+- 依据：管理员聊天用户消息 01a1a19f-e744-75a3-b158-c461e4a3f784、01a1a1a2-6b93-7fb0-977c-d51556e38ab1。
+
+## 0.3.69 — 2026-11-03（北京时间）（待发布）
+
+- Codex 专用分发改为仅生成 `.codex-plugin/plugin.json`，不复制共享根 manifest，避免桌面 0.166.0-alpha.5.1 优先读取 portable 入口后漏掉 hooks；源码中的 Grok 入口和共享技能不变。
+- 新增可指定实际 CLI 的运行时发现测试，防止只在另一版本上验证就宣称桌面可加载。真实 CLI 0.145.0 与桌面版本分别验收。
+- 依据：本次用户授权的桌面 Hook 审核中发现目标条目缺失，已纳入安装验收修复。
+
+## 0.3.68 — 2026-11-03（北京时间）（待发布）
+
+- Codex 绑定区分宿主 workspaceRoot 与 bot 执行 projectRoot，支持 Worker 一个项目下多个聊天各自固定角色和执行目录，无需创建独立项目或移动聊天。
+- schemaVersion=2，兼容读取旧版1记录；显式换绑才能登记更宽的宿主入口。允许精确宿主根或 bot 执行目录及其子目录加载，其他兄弟目录不自动放行。
+- self-evolution 的 `/workspace/bot-skills` 本机映射指向执行目录，避免误把安装缓存当作源码维护目录；新增共享工作区、旧记录迁移和负向测试。
+- 依据：用户要求保持当前 Worker 项目组织方式及聊天间互相 @ 的用法。
+
+## 0.3.67 — 2026-11-03（北京时间）（待发布）
+
+- Codex 实际安装核查发现 CLI 0.145.0 未能从 portable 入口发现本插件 hooks；Codex 专用分发包新增 `.codex-plugin/plugin.json` 兼容入口，同源生成身份、版本、界面及 hook 引用，共享源码根目录和 Grok 发布入口不增加该兼容文件。
+- 绑定记录格式及共享技能保持不变；增加分发兼容入口的一致性测试。
+- 依据：用户授权安装当前 Codex、绑定 self-evolution 并验证会话恢复加载。
+
+## 0.3.66 — 2026-11-03（北京时间）（待发布）
+
+- 新增 Codex 专用会话绑定适配层：按会话 ID 保存 bot 角色、项目根目录与本机路径映射，支持绑定、查看、显式换绑和解绑。
+- 仅在根 manifest 的 `extensions.com.openai` 接入 SessionStart/UserPromptSubmit hooks，启动、恢复、压缩恢复及每次提问重新注入角色规则；未知角色、损坏记录或越出绑定目录时明确失败。需手动安装并由用户审核信任 hooks 后启用。
+- 共享 `skills/`、平台发布清单及 Grok Bot 发布调用保持原样；新增适配测试与使用说明。双 manifest 版本同步为 0.3.66。
+- Codex 专用 `package` 命令采用白名单打包，排除 facts、测试、管理工具和运行状态，使用独立的 bot-skills-codex-local 本地 marketplace，避免与原始源码安装来源混用。
+- 依据：用户在当前会话明确要求增加 Codex 专用绑定，同时保留 Grok Bot 现有使用方式。
+
 ## 0.3.65 — 2026-11-03（北京时间）（待发布）
 
+- 修复插件版本漂移：根 `plugin.json` 与 `.cursor-plugin/plugin.json` 同步为 0.3.65；布局测试精确核对两个 manifest 与 CHANGELOG 顶部版本（包含待发布版本），历史版本记录不再使过时版本通过。
+- 后续修复：工具和测试的文件读写显式关闭资源，消除未关闭文件的 ResourceWarning；README 补充版本契约、Linux/WSL 运行方法与外部集成验收边界。
 - division：通用规则新增「审查一律归质量审查」，本机所有送审都送质量审查；task-lifecycle 复审和送审的外部审查者是质量审查，路由用 SendToAgent 私信；质量审查自己的技能和建议除外。路由表 review-dev 行补含代码 commit；reviewer 职责改为本机 task-lifecycle 的外部审查者，并补代码 commit 审查。
 - skill-evolution 6.5：代码 commit 档位，发版、接口契约改动、跨仓库改动、数据库写操作走全审，其余都算普通 commit，自查后推送前快审，一次推送的多个 commit 合成一单快审。commit 档位从本批发布起生效，和口子是否发版无关；口子只管 task-lifecycle 的独立复审节点（清单以 re-review-performer-choice.md 为准），发版后由质量审查做，用户另行指定复审方或超时回退时按 task-lifecycle §7.14；发版前照独立复审，质量审查的审查只作附加不顶替。超时后迟到的结论算补审，不算重复审查；配了外部审查者时，独立复审节点的超时和回退以 §7.14 为准。同一版本已做审查档位不低于节点要求才算已审。质量审查不审自己：role-reviewer 改动和它提的规则建议默认由 Bot 管理员复看，不可用时由 Task-lifecycle 复看，优先于「自我进化的技能由质量审查审」。
 - role-reviewer：主责加代码 commit 审查（档位见 6.5）；「只审高价值节点」改为审送审节点；外部审查者一句改为：task-lifecycle 复审和送审的外部审查者就是本 bot，口子发版后独立复审节点由本 bot 做（另行指定或超时回退按 §7.14），代码 commit 按 6.5 档位；利益回避改为本技能和本 bot 的规则建议由 Bot 管理员或 Task-lifecycle 复看。

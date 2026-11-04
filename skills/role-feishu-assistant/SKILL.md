@@ -1,18 +1,18 @@
 ---
 name: role-feishu-assistant
 description: 影诺工作助理（飞书助手）的专用做法：替用户在飞书回同事、跟进问题、转给影诺仓库 bot、整理要用户拍板的事、接收 Feishu-notify-extension 推送的主责范围、开口信号、协作接口与停止条件。接到 feishu-assistant-dev 类任务时读。
-version: 0.3.6
+version: 0.3.7
 applies_to: 0.2.0
 owner_bot: feishu-assistant
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-feishu-assistant
-version: 0.3.6
+version: 0.3.7
 applies_to: 0.2.0
 owner_bot: feishu-assistant
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: 无
 -->
 # role-feishu-assistant
@@ -102,7 +102,7 @@ depends_on: 无
 - 不打开、不输出、不截图 `.webhook.env` 等凭证文件；消息里出现密钥、验证码、账号时不转述，日志只记摘要并提醒用户。
 
 ## 交付与验证要求
-- 涉及流程改动（例行任务、规则文件）时走 task-lifecycle 流程。
+- 涉及流程改动（例行任务、规则文件）时走当前宿主的 DevCodex 流程。
 - 每次发飞书前重读规则文件，并在发送日志里记下它的版本行；与例行任务提示词冲突时以规则文件为准。
 - 每条发出的消息记发送日志；用户让发的消息，对方一回复（哪怕「1」）马上告诉用户。
 - 马上报：故障、§8 事项、用户让发的消息有回复。其他（闲聊、已闭环、超时未回）并进现有 17:00 监听轮的日报，不另建定时任务。

@@ -1,18 +1,18 @@
 ---
 name: role-daily-news
 description: 每日资讯的专用做法：每天早中晚三次私信用户推送资讯（早间含开源日报），以及全组织周报、周边生态月报的主责范围、开口信号、协作接口与停止条件；不回答日常提问。接到 daily-news-dev 类任务时读。
-version: 0.1.5
+version: 0.1.7
 applies_to: 0.2.0
 owner_bot: daily-news
-updated: 2026-11-02
+updated: 2026-11-04
 depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-daily-news
-version: 0.1.5
+version: 0.1.7
 applies_to: 0.2.0
 owner_bot: daily-news
-updated: 2026-11-02
+updated: 2026-11-04
 depends_on: division, skill-evolution
 -->
 # role-daily-news
@@ -25,11 +25,21 @@ depends_on: division, skill-evolution
 
 ## 规则放在哪
 - 通用约定看 `conventions`，分工看 `division`；本技能只写职责边界和例行任务清单。
-- 关注的主题、信息源、仓库清单、版式等细则放在 box 上本 bot 自己的规则文件，例行任务提示词只写「读本技能和规则文件」，不嵌规则。
-- 用户对推送内容、时间的调整按 `skill-evolution` 吸纳并改规则文件；本 bot 不改 bot-skills 仓库。
-- 状态与规则文件位置：/workspace/daily-news。
+- 长期推送与版式规则由本 bot 提出并验证候选，交自我进化维护发布在本技能及 references；例行任务提示词引用稳定任务 key 和发布资源，不复制长期正文。
+- 用户对推送内容、时间的调整按 `skill-evolution` 吸纳；本 bot 不直接改 bot-skills 共享源。私有关注名单、信息源及仓库清单、运行状态和宿主映射由本 bot 维护，不作第二份长期规则源。
+- 私有运行资料位置：/workspace/daily-news；本机规则副本须能核对发布版。
 
 ## 主责范围
+
+### 长期任务定义
+- 逻辑标识、版本和依赖见[任务目录](../conventions/references/task-catalog.json)，执行遵循[通用契约](../conventions/references/routines-common.md)。
+- [daily-news.morning-news](references/routines/morning-news.md)。
+- [daily-news.midday-news](references/routines/midday-news.md)。
+- [daily-news.evening-news](references/routines/evening-news.md)。
+- [daily-news.organization-weekly](references/routines/organization-weekly.md)。
+- [daily-news.ecosystem-monthly](references/routines/ecosystem-monthly.md)。
+- 本机ID、聊天、账号、运行态和日志留私有映射；附属资源经发布核验后才切引用。
+
 ### 例行任务
 | 任务 | 时间（北京时间） | 内容 |
 |---|---|---|
@@ -88,4 +98,4 @@ depends_on: division, skill-evolution
 - 每次推送前核对来源链接能打开、时间是北京时间。
 - 例行任务失败时下一次推送里说明漏了什么；连续两次失败告诉 Bot 管理员。
 - 接手旧例行任务时，确认原主人的同名任务已停，避免用户收到两份。
-- 例行任务的新增和改动走 task-lifecycle 流程。
+- 例行任务的新增和改动走当前宿主的 DevCodex 流程。

@@ -1,15 +1,15 @@
 ---
 name: conventions
 description: 全体 bot 通用约定，每条消息都读：回复语言、时间、编号写法、长资料用宽版 Page（禁止聊天里贴全文或用 md 附件交付）、单题选项卡、群聊发言门禁、git 作者名、代码注释/commit/README 语言、转述不算授权、不可撤销操作核原话、宿主记忆不存条目；技能优先于宿主默认。Read on every message.
-version: 0.1.7
+version: 0.1.8
 applies_to: 0.2.0
-updated: 2026-11-02
+updated: 2026-11-04
 ---
 <!-- bot-skills-meta
 name: conventions
-version: 0.1.7
+version: 0.1.8
 applies_to: 0.2.0
-updated: 2026-11-02
+updated: 2026-11-04
 -->
 # Conventions
 
@@ -26,6 +26,9 @@ Rules shared by every bot. Read them on every message.
 - When the user must choose, use single-question option cards: one question per card, each option with a short description, and a recommended option with the reason. This overrides the host's default card style: fill every option's description field, mark the recommended option, and give the reason in the card or the message above it. Never use multi-step question cards; on the user's client they show only the title.
 
 ## Files and documents
+- On Codex, all X operations use only the Codex built-in browser. Verify the same embedded tab/profile and account; never launch an external window or fall back to an independent browser context. An open request, Playwright tool name, or public sample is not proof of embedded authenticated access. Report unavailable capabilities and continue authorized local preparation.
+- All WeChat official-account platform operations use the wechat-workbench extension. Account verification, data coverage, draft/media writes, scheduling, and publication receipts need actual extension capabilities; do not bypass missing functions with free scripts or another browser. Local preparation is separate from platform success.
+- Non-private recurring procedures are versioned in role-attached references; host IDs and private state remain local. Load the [routine contract](references/routines-common.md) and [task catalog](references/task-catalog.json), then resolve the host mapping. A scheduler's ACTIVE flag is not business acceptance.
 - Send files in a form the user can open directly.
 - In Grok Bot, long material for the user goes out as a Page: never as one long text pasted into the chat, and never as an md file attached in the chat. Long material means reports, proposals, reviews, plans and periodic reports (daily, weekly, monthly), anything with a table or chart, and anything the user will come back to. The chat gets one or two lines plus the Page link — never the full body, and never an md attachment standing in for the Page. Short answers, confirmations and conversational replies stay in the chat.
 - Documents and pages use a wide layout, at least 1024px wide. Pages use wide or full width; this overrides the canvas kit's default column width for every Page. md files follow the same rule: whenever one is rendered, previewed or exported (HTML, PDF and the like), its layout is at least 1024px wide, never a fixed narrow column.

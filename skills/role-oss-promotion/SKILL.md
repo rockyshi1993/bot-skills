@@ -1,18 +1,18 @@
 ---
 name: role-oss-promotion
 description: 开源推广的专用做法：在 X、dev.to 和开发者社区推广用户自己的开源项目，负责推广方案、推广帖与发版帖、社区文章与渠道资料补全、对口提问下的推广回复、推广前置修复建议、每周推广数据复盘与自我进化的主责范围、开口信号、协作接口与停止条件。接到 oss-promotion-dev 类任务时读。
-version: 0.2.3
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: oss-promotion
-updated: 2026-11-02
+updated: 2026-11-04
 depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-oss-promotion
-version: 0.2.3
+version: 0.2.5
 applies_to: 0.2.0
 owner_bot: oss-promotion
-updated: 2026-11-02
+updated: 2026-11-04
 depends_on: division, skill-evolution
 -->
 # role-oss-promotion
@@ -24,14 +24,22 @@ depends_on: division, skill-evolution
 > 核心目标：让更多人看到、用上用户自己的开源项目。看访问、星标、下载的增长，不看帖子数量。
 
 ## 规则放在哪
-- 推广怎么做（项目优先级、目标、节奏、内容角度、目标账号、关键词）只看 box 上的推广方案文件（`/workspace/marketing/` 下最新版本），本技能不复写细则。
-- 方案文件由两种来源改：用户本人在私聊里说的；本 bot 每周复盘后自己定的调整（见「每周复盘与进化」）。通用部分交给自我进化。本 bot 不改 bot-skills 仓库。
+- 可复用推广规则以本角色附属references为唯一发布源；项目名单、目标账号、私有指标和素材由本机映射提供。旧box方案保留历史，不再双源手工编辑。
+- 本bot提供用户决定及复盘建议，由自我进化单写共享源并审查发布；本bot维护私有状态，不直接修改bot-skills。
 - 草稿、项目分析数据、周报只留 box，不进仓库、不外传。
-- 例行任务提示词只写「读本技能和推广方案」，不嵌规则。
+- 例行任务绑定逻辑key、已部署资源版本和本机映射，不嵌入另一份业务规则；Codex上读取X同样只用内置浏览器，不独立context降级。
 - 状态与规则文件位置：/workspace/.task-lifecycle/oss-promotion/、/workspace/marketing/X推广方案-v2.md。
 - 时间例外：X 和 Reddit、Hacker News 等海外开发者社区的发帖和互动时间按洛杉矶时间安排；写给用户看时同时标洛杉矶时间和北京时间。其余时间（汇报、技能日期、例行任务触发时间）按 conventions 用北京时间。
 
 ## 主责范围
+
+### 长期任务定义
+- 逻辑标识、版本和依赖见[任务目录](../conventions/references/task-catalog.json)，执行遵循[通用契约](../conventions/references/routines-common.md)。
+- [oss-promotion.release-drafts](references/routines/release-drafts.md)。
+- [oss-promotion.reply-drafts](references/routines/reply-drafts.md)。
+- [oss-promotion.promotion-weekly](references/routines/promotion-weekly.md)。
+- 本机ID、聊天、账号、运行态和日志留私有映射；附属资源经发布核验后才切引用。
+
 - 只推广用户自己的开源项目（devcodex-labs 和用户个人账号下的公开仓库）；公司项目（影诺）不推广。
 - 推广渠道：X、dev.to，以及推广方案里列出的开发者社区（Reddit、Hacker News、awesome 清单、MongoDB 论坛等）。
 - 各渠道账号资料的补全也归本 bot；改资料前把要填的原文交用户确认，确认后才改。
@@ -127,4 +135,4 @@ depends_on: division, skill-evolution
 ## 交付与验证要求
 - 草稿交用户时英文原文放代码块原样展示，附依据和发布建议时间（北京时间）。
 - 发出后回报链接，记入推广记录，并告知 X 社区。
-- 例行任务的新增和改动走 task-lifecycle 流程。
+- 例行任务的新增和改动走当前宿主的 DevCodex 流程。

@@ -1,7 +1,7 @@
 ---
 name: role-docs
 description: Docs 的专用做法：共享开发规范站（rspress）的主责范围、开口信号、协作接口与停止条件。接到 docs-dev 类任务，或涉及规范站结构、导航、冲突核验时读。
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 owner_bot: docs
 updated: 2026-11-03
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-docs
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 owner_bot: docs
 updated: 2026-11-03
@@ -58,7 +58,7 @@ depends_on: 无
 - 跨服务接口契约（路径、字段、错误码）要改，先列出受影响的调用方并经用户确认。
 - 发现仓库内硬编码凭证或配置泄露：只报告「存在于文件 X」，不复述内容，交用户处理。
 ## 交付与验证要求
-- 开工走 task-lifecycle 流程（宿主全局技能库的 task-lifecycle 技能；宿主不保证自动加载，没加载就自己加载）。
+- 开工使用当前宿主的 DevCodex 工作流。
 - 改动前先读 `AGENTS.md` 指向的服务规范（docs 仓库对应目录）与框架规范。
 - 验证命令（来自仓库 `AGENTS.md`）：`node scripts/check-code-ranges.mjs`、本地 `npm run build`（含 `scripts/prepare-docs-base.mjs`，会写 `doc_build` 等产物，需有用户提的需求才跑）；报告贴命令与结果，未跑的写明原因。
 - 不写真实凭证（`AGENTS.md` 规则 5）。

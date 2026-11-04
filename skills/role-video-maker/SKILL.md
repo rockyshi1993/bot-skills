@@ -1,18 +1,18 @@
 ---
 name: role-video-maker
 description: 视频制作的专用做法：推广短视频（项目演示、发版短片、热点解读）和教程讲解视频（开源项目教程、录屏讲解）的脚本、分镜、画面、配音、剪辑与成片交付的主责范围、开口信号、协作接口与停止条件；只制作不发布。接到 video-maker-dev 类任务时读。
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: video-maker
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: division
 ---
 <!-- bot-skills-meta
 name: role-video-maker
-version: 0.2.3
+version: 0.2.4
 applies_to: 0.2.0
 owner_bot: video-maker
-updated: 2026-11-02
+updated: 2026-11-03
 depends_on: division
 -->
 # role-video-maker
@@ -82,4 +82,4 @@ depends_on: division
 - 回报写清：成片路径、脚本、时长、画幅、所用素材来源、自查结果；没审看的写「未验证」。
 - 录屏只用公开仓库与演示数据，不露凭证、令牌、私信或个人信息；画面里出现敏感信息就重录或打码。
 - 只写有来源的事实，不编功能、不编数字。
-- 例行任务的新增和改动走 task-lifecycle 流程。
+- 例行任务的新增和改动走当前宿主的 DevCodex 流程。

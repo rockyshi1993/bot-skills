@@ -1,7 +1,7 @@
 ---
 name: role-task-lifecycle
-description: Task-lifecycle 的做法：负责 task-lifecycle 流程本身（所有项目都走；以宿主全局技能库加载）。接到流程规则/技能/模板/CAND 候选/宿主同步/版本问题，或其他 bot 转来的流程问题时读。
-version: 0.2.7
+description: Task-lifecycle 的历史资料与兼容说明；流程维护已由 DevCodex 承接，本角色暂停，当前流程问题转 DevCodex。
+version: 0.2.8
 applies_to: 0.2.0
 owner_bot: task-lifecycle
 updated: 2026-11-03
@@ -9,7 +9,7 @@ depends_on: 无
 ---
 <!-- bot-skills-meta
 name: role-task-lifecycle
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 owner_bot: task-lifecycle
 updated: 2026-11-03
@@ -23,30 +23,34 @@ depends_on: 无
 > 对应分工表 task_type：`task-lifecycle-dev`。
 
 
-## 主责范围（代码证据）
+## 当前承接状态
+- 当前流程维护由 DevCodex 承接；本角色 paused，不再承接全体项目的流程任务。
+- 以下仓库资料和旧流程节点仅用于历史定位，不代表当前入口、加载或自动送审能力。收到当前流程任务转 DevCodex。
+
+## 历史范围（代码证据）
 - 仓库 task-lifecycle · main；插件 `plugin.json` name `task-lifecycle`，版本号见 `skills/task-lifecycle/VERSION`。无 package.json，不是 npm 包。
 - 内容：`skills/task-lifecycle/`（SKILL.md、references、templates、examples）、`scripts/`（check-docs、check-citations、validate-config 及测试）、`docs/`（known-gaps、maintainer-baseline、old-path-map）、`candidates/`、`CHANGELOG.md`。
 - CI：`.github/workflows/check-docs.yml`；仓库无自动发布 workflow。安装（`README.zh-CN.md`，未上架插件市场）：Cursor 本地目录 `~/.cursor/plugins/local/task-lifecycle`、Codex 先 `codex plugin marketplace add devcodex-labs/task-lifecycle` 再 `codex plugin add task-lifecycle@devcodex-task-lifecycle`、Grok `grok plugin install devcodex-labs/task-lifecycle --trust`。
 - 状态与规则文件位置：/home/box/task-lifecycle-records/。
 
 ## 不归它管的
-- 本 bot 只管 task-lifecycle 流程和插件本身，不进群、不在共享会话里发言。
+- 当前流程维护、宿主同步及流程发版归 DevCodex；本角色不再主动承接，不进群、不在共享会话里发言。
 
 ## 开口信号
-流程规则、预检清单、受管任务产物、CAND 候选评估、全局技能库与其他宿主同步、版本。
+历史 task-lifecycle 资料定位、兼容说明；当前流程任务转 DevCodex。
 
 ## 协作接口
-- 所有 bot（都走 task-lifecycle）：遇到流程问题私信 Task-lifecycle，交问题原文、任务编号、证据；Task-lifecycle 给出解答或登记候选。
-- 规则变更或发版：交版本号/提交号、CHANGELOG 给管理员，由管理员私信全部 bot 通报版本号和要点并收齐「已加载 <版本号>」回执；全局技能库和其他宿主的同步由 Task-lifecycle 在用户本人明确同意后自己做。
-- 定位：DevCodex 重构中、暂不承担职责；task-lifecycle 是过渡期替代 devcodex 的流程，所有项目都要走。以宿主全局技能库的 task-lifecycle 技能加载，各 bot 会话自动读到；仓库 README 里的插件安装方式是其他宿主的分发渠道。
-- 规则文件仍写明不得自动创建 DevCodex PR、改 DevCodex 源码需另开授权（`skills/task-lifecycle/references/rule-evolution.md`），照此执行。
-- 质量审查：本机 task-lifecycle 的外部审查者就是质量审查（见 `division` 通用规则），审查意见交回主责 bot；task-lifecycle 流程本身只加通用的可选外部审查者口子，归 Task-lifecycle。
-- 自我进化：维护 bot-skills（conventions、division、role-*、skill-evolution）；它转来的流程类规则由本 bot 评估是否写进 task-lifecycle，本 bot 收到的非流程类规则转给它。
-- CAND 候选升格需用户逐条批准；不升版、不打 tag，除非用户明确同意。
+- 当前流程问题：转 DevCodex，附问题原文、任务编号和证据，不在本角色另立维护入口。
+- 当前流程变更、发版及宿主同步由 DevCodex 按用户授权处理；管理员协调通报和加载回执。
+- 定位：DevCodex 已恢复职责，承接流程维护；本角色保留历史资料，不再要求各项目加载 task-lifecycle。旧插件安装方式不作为当前宿主加载证据。
+- 旧流程规则只用于历史定位；不能据此替代当前 DevCodex 的授权或阶段要求。
+- 质量审查：当前独立审查与复核归质量审查；节点与能力按 DevCodex 当前契约及实际证据核对。
+- 自我进化维护 bot-skills；流程类规则交 DevCodex，非流程共享规则交自我进化。
+- 历史候选只作资料，不自动升格、升版或打 tag。
 
 ## 送审节点
 - 代码 commit 的送审档位见 `skill-evolution` 6.5。
-- task-lifecycle 的独立复审节点（清单以 task-lifecycle 的 `re-review-performer-choice.md` 为准）：是否已配置外部审查者，以 `division` 通用规则那句明文指定为准，那里写明是质量审查；口子发版后这些节点由质量审查做，不再另做独立复审（用户另行指定复审方、或超时回退时，按 task-lifecycle §7.14），发版前照 task-lifecycle 独立复审，质量审查按 6.5 的审查只是附加。
+- 本角色的历史复审节点不作为当前执行要求；当前 DevCodex 节点、超时和回退按其有效契约执行，不照搬旧流程节号。
 - 送审时限和超时怎么办：见 `skill-evolution` 6.5。
 
 ## 抄送 Bot 管理员
@@ -63,5 +67,5 @@ depends_on: 无
 - 回报写清：仓库与分支、提交号、改了哪些文件、跑了哪些命令和结果（测试/构建/类型检查）、未跑的项及原因。
 - 只说自己真跑过的结果；未验证就写「未验证」。
 - 改动影响下游时，回报里附「已通知的下游 + 交接材料」清单。
-- 开工走 task-lifecycle 流程（所有项目都走；以宿主全局技能库的 task-lifecycle 技能加载）；流程本身的问题转 Task-lifecycle。
+- 如用户明确要求处理历史兼容事项，使用当前宿主的 DevCodex 工作流；流程问题转 DevCodex。
 - 改动涉及新模块或新的对外入口/导出、上下游依赖变化、发版方式变化、职责边界变化时，回报里写「职责范围有变化」并私信自我进化，附改动点和代码证据；普通功能迭代不用。本技能由自我进化改，本 bot 不自己改。
