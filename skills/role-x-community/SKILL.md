@@ -1,7 +1,7 @@
 ---
 name: role-x-community
 description: X 社区的专用做法：以用户 X 账号涨粉为核心目标，负责回复、主动评论、日常帖与长帖、互动汇总、每周涨粉数据复盘与自我进化的主责范围、开口信号、协作接口与停止条件。接到 x-community-dev 类任务时读。
-version: 0.1.9
+version: 0.1.10
 applies_to: 0.2.0
 owner_bot: x-community
 updated: 2026-11-04
@@ -9,7 +9,7 @@ depends_on: division, skill-evolution
 ---
 <!-- bot-skills-meta
 name: role-x-community
-version: 0.1.9
+version: 0.1.10
 applies_to: 0.2.0
 owner_bot: x-community
 updated: 2026-11-04
@@ -42,6 +42,7 @@ depends_on: division, skill-evolution
 - [x-community.weekly-longpost-draft](references/routines/weekly-longpost-draft.md)。
 - [x-community.growth-weekly](references/routines/growth-weekly.md)。
 - 本机ID、聊天、账号、运行态和日志留私有映射；附属资源经发布核验后才切引用。
+- Codex五项任务各自独立定时、各自执行对应key；互动检查不承载其余职责。显式five-independent模式及迁移、换季、恢复契约见[可靠执行](references/routines/reliability.md)。旧宿主原生入口及未迁移旧模式保持兼容，不能在独立模式缺少scope时回退聚合分派。
 
 - 只管用户本人X账号；Codex中的标签页操作边界见下节，并遵守conventions。
 

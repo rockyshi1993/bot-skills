@@ -56,6 +56,7 @@ function transact(root, fn) {
     const state = readJson(file, null);
     const result = fn(state);
     if (!result || !result.state || result.state.schemaVersion !== 2) throw new Error('INVALID_STATE_COMMIT');
+    if (result.unchanged === true) return result.value;
     result.state.revision = (state?.revision || 0) + 1;
     atomicJson(file, result.state);
     return result.value;

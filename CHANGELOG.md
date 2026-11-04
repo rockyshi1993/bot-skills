@@ -1,3 +1,10 @@
+## 0.3.74 — 2026-11-04（北京时间）（共享源及独立资源发布；全局安装保留 0.3.71）
+
+- Add explicit five-independent X carriers with task/physical-ID scopes for planning, claims, lease operations, delivery and alerts; retain legacy Grok/merged invocation compatibility.
+- Project and verify all five seasonal schedules independently; migrate host configuration without resetting runtime history or existing artifacts.
+- Add isolated negative, migration, CLI and DST regression tests to the main test entry point. Keep the actual 0.3.71 installation unchanged; production mapping changes belong to X Community.
+- 依据：用户消息 01a1a469-d402-7103-b9f8-ac9619a69696 要求修复后恢复五任务各自独立定时，不合并至互动检查，直接协作闭环。
+
 ## 0.3.73 — 2026-11-04（北京时间）（职责源码发布；本机保留 0.3.71，生产引用未切换）
 
 - Add draft-only candidate-scoped reply checks using both ledger snapshots, current account identity, complete original-thread reads and account-conversation evidence; keep known conflicts ahead of unknown historical coverage.

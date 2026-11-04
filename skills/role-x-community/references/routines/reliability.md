@@ -11,7 +11,7 @@
 所有命令必须显式传 `--runtime-root <当前bot绝对根>`；本机为 `<runtime-root>`。共享包路径只放脚本，绝不能作为runtime-root。下面记作ROOT，示例执行 `node <installed-role>/references/resources/routines-runtime.cjs --runtime-root "<runtime-root>" plan`。
 
 1. 初次切换：init --file data/host-config.json。幂等初始化，不覆盖已有v2状态，不回补cutoverAt之前的旧宿主时段。旧data/slots、旧回执和历史发送unknown完整保留。
-2. 每次物理唤醒先plan。<physical-id>与<physical-id>都可分派五个逻辑key；<physical-id>/<physical-id>/<physical-id>保留ID但独立触发PAUSED，逻辑任务依然启用，由<physical-id>已有时点承载，不是停掉日常稿、长帖或周报。
+2. Codex每次物理唤醒先plan，仅返回本key的due、待交付及告警。五个原ID分别对应五key，均独立ACTIVE；互动不分派日常稿、长帖、周报。plan/claim/renew/generate/block/delivery-begin/delivery-ack/alert-ack均追加`--key <本key> --physical-id <对应ID>`，不符或缺失拒绝。全局时区告警可由任一合法入口核对，同一通知仍共用回执去重。
 3. 先按本节后文处理排期变化与alerts，再逐项claim <key>；只有acquired=true继续。全bot同时只允许一个有效job租约，busy等待当前任务交回，不并行改游标。plan.deliveries独立处理，不重新生成已登记的稿件。
 4. 到期窗口：动态4小时、日常稿8小时，周报/长帖24小时。周报/长帖最多开启一次延迟执行，同次执行的失败续跑保留attempt；到截止仍无产物记missed并通知一次。互动24小时内多个逾期slot合并到最近一次，仅按已有真实cursor到当前读取；cursor未知首次只建新基线，不能重放旧发送。
 5. 离线超过8天只存一个missed-gap范围，并记录可枚举近8天过期slot；不无界扫描或批量补旧稿。是否执行下一期与旧missed独立。
@@ -44,12 +44,20 @@ alerts独立于普通acquired=false分支。时区异常、missed、首次/变�
 
 跨bot读取优先调用readPeerResult，保存decision及reason到本bot本轮blocked/线索产物；坏JSON、超限、权限或其他读取失败稳定返回unknown，不转空记录。兼容readPeer返回字符串，可传diagnostics数组收集原因；未传时unknown输出PEER_LEDGER_UNVERIFIED工具警告，调用方仍须保存本轮记录。未知覆盖不能生成已完成查重结论。
 
-目前未取得原生IANA调度直接支持的有效证据，使用两项宿主本地RRULE，China Standard Time/Asia/Shanghai前置。<physical-id>每日两次动态，<physical-id>每日12个互动时点兼派日常稿、周二长帖和北京时间周一09点周报。普通周98次物理候选承载114逻辑时段；三项合并独立ID保留PAUSED。没有全天轮询。
+目前未取得原生IANA调度直接支持的有效证据，Codex使用五项宿主本地RRULE，China Standard Time/Asia/Shanghai前置。五key与五原ID逐项对应，全部ACTIVE；普通周114次独立唤醒，无候选并集或全天轮询。schedulePlan按各key下一业务时点分别投影；周报固定北京时间，不随洛杉矶夏令时移动。
 
-每次plan都基于各触发器的下一次实际洛杉矶业务时点算offset，scheduleNeedsUpdate=true时，先读当前两ID，保留目标/其余字段，经automation_update更新两项RRULE并逐项读回；最后用schedule-ack --file <实际读回JSON>登记key、hostZone和两条key/id/rrule/status/targetThreadId/configurationHash。只有读回全部一致才算换季完成；中断时下一plan仍要求修复，可幂等重做，严禁直接写TOML。无需再问同一已批准维护事项。
+每次plan都基于各触发器的下一次实际业务时点算offset，scheduleNeedsUpdate=true时，先读五原ID，保留目标/其余字段，经automation_update更新需要变化的RRULE并逐项读回；最后用schedule-ack --file <实际读回JSON>登记key、hostZone和完整五条key/id/rrule/status/targetThreadId/configurationHash。缺项、重复key、错误ID、PAUSED或旧两项投影均拒绝。只有五项实际读回全部一致才算换季完成；中断时下一plan仍要求修复，可幂等重做，严禁直接写TOML。无需再问同一已批准维护事项。hash与消息回执字段仅检查结构，调用者仍须实际读取来源，不得编造证据。
 
 动态晚间与互动末班分别投影，切换发生在各自最后一个旧偏移时段后、下一个新偏移时段前；不能固定在北京时间零点换季。若切换窗口宿主离线，醒来先重算排期，按受控延迟/missed处理，不能保证休眠时准点。当前实际时区若变化先报错，不按新系统时区静默改动业务语义。
 
 ## 审查和迁源
+
+### 显式迁入五独立模式
+
+先核验完整发布资源清单与SHA，使用不会被插件升级回收的独立版本快照；不要就地改安装cache。由本bot备份自己的五调度和私有状态。保留host-config中的账号、owner、threadId、原automationIds及其余业务字段，增加`schedulingMode: "five-independent"`，physicalCarriers列全部五ID，mergedPhysicalIds为空；去掉旧executionCarrier/dispatcherId聚合字段。先写本方配置候选，运行`node <verified-role>/references/resources/routines-runtime.cjs --runtime-root "<runtime-root>" config-migrate --file <配置候选相对路径>`。只修改配置和排期元数据；保持cutoverAt、scannedThrough、全部slot/attempt/generated/delivery/cursor/snapshot/unknown及当前租约，即使租约已到期也不在迁移中清理。相同配置重复迁移不修改状态文件。init始终只初始化，不用重复init代替迁移。
+
+五入口提示词按本方原ID分别指向同一已核版本并传自身scope。用`plan --key <本key> --physical-id <对应ID>`读取五项排期建议，按宿主工具逐项切五配置、读回并schedule-ack；不要直接写TOML。中断时保持scheduleNeedsUpdate，继续同一版本及原ID完成读回。正常时单bot租约仍互斥，busy不代表完成；对已有sending/unknown交付先核真实聊天回执，不重发。平台证据、送审、实际交付要求不因调度变更而放宽。
+
+兼容：未指定schedulingMode或显式legacy-merged的旧Grok/旧调用继续使用原两入口plan和ack；不强制Grok采用Codex平台接口或新增命令。仅显式five-independent启用新强scope语义，不能自动降级为旧聚合模式。platform-observe、status及schedule-ack是本bot全局只读/适配证据操作，不执行任务；迁移和五项换季读回允许全局适配范围，其余业务命令受scope约束。
 
 长帖/新写法和规则修改依角色送审，记录稿件/规则hash、请求时间、审查档位和回执，修改稿使旧回执失效。尚无具体稿件时不虚构送审或超时。共享源发布核验后由本角色切正式引用；本机本轮只提供无账号/线程/游标的SOP、脚本、schema候选，保留原逻辑key，发布前仍用本机已验收入口。
