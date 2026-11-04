@@ -1,3 +1,10 @@
+## 0.3.78 — 2026-11-04（北京时间）（待发布）
+
+- Export bounded, versioned task projections from existing owner records with source hashes, explicit revision checks and immutable history; append verified recovery data without truncating roles or changing bindings.
+- Add evidence-bound re-review advice for candidate, scope, contract, consumer and grade changes, plus bounded summaries of duplicate tool envelopes with unknown token usage kept explicit.
+- Keep absent projections compatible, reject stale or tampered data, preserve terminal tasks, and cover real CLI/compact loading in isolated tests. Host rollout and real token effects remain separately verified.
+- 依据：用户消息01a1a507-912e-7870-8c70-058f400bb495批准研究后工程落地；01a1a574-c1bb-7eb0-bfad-4f9d403abd21要求继续按既有方案实施并送质量审查，DevCodex仓库不动。
+
 ## 0.3.77 — 2026-11-04（北京时间）（待发布）
 
 - Adopt four daily WeChat articles, relevant-hotspot-first research, evidence-based headline selection and cross-day research reserves.

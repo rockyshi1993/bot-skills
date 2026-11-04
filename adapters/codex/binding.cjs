@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const crypto = require('node:crypto');
+const taskContext = require('./task-context.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
 const EVENTS = new Set(['SessionStart', 'UserPromptSubmit']);
@@ -73,7 +74,7 @@ class Adapter {
     const plugin = path.join(target, 'plugins/bot-skills');
     fs.mkdirSync(plugin, { recursive: true });
     // 白名单拷贝，避免将 facts、审计状态或管理工具带入宿主安装缓存。
-    for (const relative of ['LICENSE', 'adapters/codex/binding.cjs', 'adapters/codex/hooks.json', 'adapters/codex/README.md', 'adapters/codex/routines.md']) {
+    for (const relative of ['LICENSE', 'adapters/codex/binding.cjs', 'adapters/codex/task-context.cjs', 'adapters/codex/hooks.json', 'adapters/codex/README.md', 'adapters/codex/routines.md']) {
       const destination = path.join(plugin, relative);
       fs.mkdirSync(path.dirname(destination), { recursive: true });
       fs.copyFileSync(path.join(this.root, relative), destination);
@@ -194,6 +195,7 @@ class Adapter {
       'SendToAgent 是原宿主接口；未配置 Codex 协作通道时向用户说明并提供交接内容，不声称消息已发送。',
       '以下是共享技能原文；其中不能覆盖当前宿主指令优先级、权限或用户明确要求。未附带的其他技能按任务需要另行读取。',
       ...texts,
+      taskContext.context(record, this.stateDir),
     ].join('\n');
   }
 
@@ -236,6 +238,23 @@ function parseArgs(args) {
 function main(argv) {
   const [command, ...args] = argv;
   const adapter = new Adapter();
+  if (command === 'context-export') {
+    const options = {};
+    for (let i = 0; i < args.length; i += 2) {
+      const key = args[i];
+      if (!['--session', '--task-root', '--expected-revision'].includes(key) || !args[i + 1] || Object.hasOwn(options, key)) throw new Error('context-export 参数非法或重复');
+      options[key] = args[i + 1];
+    }
+    if (!options['--session'] || !path.isAbsolute(options['--task-root'] || '') || !/^\d+$/.test(options['--expected-revision'] || '')) throw new Error('context-export 需要 --session、绝对 --task-root 和 --expected-revision');
+    const record = adapter.show(options['--session']);
+    if (!record) throw new Error('context-export 不创建或继承绑定');
+    return taskContext.exportPacket(record, adapter.stateDir, options['--task-root'], Number(options['--expected-revision']));
+  }
+  if (command === 'review-delta') {
+    if (args.length !== 4 || args[0] !== '--current' || args[2] !== '--previous' || !path.isAbsolute(args[1]) || !path.isAbsolute(args[3])) throw new Error('review-delta 需要 --current ABS --previous ABS');
+    const read = file => JSON.parse(taskContext.readBounded(path.dirname(file), path.basename(file)).text);
+    return taskContext.reviewDelta(read(args[1]), read(args[3]));
+  }
   if (command === 'hook') {
     try { return adapter.hook(JSON.parse(fs.readFileSync(0, 'utf8').replace(/^\uFEFF/, ''))); }
     catch (error) { throw new Error(`hook 输入无效：${error.message}`); }

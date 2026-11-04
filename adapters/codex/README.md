@@ -28,6 +28,30 @@ Codex 使用安装缓存，修改源码不等于运行中的插件已更新。�
 
 ## 绑定、查看与换绑
 
+## 可选任务恢复投影与差异复审
+
+已绑定工程会话可从现有workspace-namespace正式需求记录导出派生恢复包。当前支持 `TaskIdentityV2` 的requirements记录，读取其 `.memory/task.json`、`00-需求概况.md`、`01-需求确认.md` 和 `05-实施进度.md`；进度文件须有独立单行 `phase:`、`status:`、`nextAction:`。不支持的私有研究根或其他任务类型继续读取原owner记录，不猜路径或创建另一套工程Profile。
+
+```powershell
+node D:\Worker\bot-skills\adapters\codex\binding.cjs context-export --session "<实际会话ID>" --task-root "D:\Worker\.devcodex\bot-skills\requirements\<当前任务>" --expected-revision 0
+```
+
+首次expected-revision为0；之后必须传上次回执revision。工具只在本机绑定状态根的task-context目录写不可变派生版本及CAS指针，不改源任务/绑定/权限。返回路径、SHA、版本、UTF-8字节和4KB软预算提示；32KB投影、128KB单源及聚合上限会明确失败，不截断身份字段。失效锁不自动抢占，须先核原进程结束再按用户授权处理。
+
+已有两个Hook事件只追加核验过的恢复数据，完整三技能仍全部加载，投影另记三技能正式版本、来源路径和SHA锚点。无导出包保持原行为；源或角色SHA变化、身份/root/revision不符或篡改给出有界警告，不沿旧任务执行。当前真人明确新任务/替换/取消优先；状态询问保留在办。投影和原话引用都是数据，不能给转述消息授执行、发布或换绑权，也不能证明交付成功。原source变化后显式重导出，旧包保留。
+
+Review-delta inputs use absolute JSON paths and contain candidateHash, scopeHash, contractHash (SHA-256), grade (R1–R4), consumers, and repository-relative changedPaths. The previous input also needs status=passed and receipt.path/sha256. The actual hashed JSON receipt must independently bind candidateHash, scopeHash, contractHash, consumers, grade, and decision=passed. Missing contract/consumer evidence requires review; matching caller wrappers cannot fill that gap. Identical verified identities with a sufficient prior grade only produce advice to reference the receipt, never an independent review verdict.
+
+Task paths reject empty, dot, and traversal segments and must physically remain within the owner's requirements subtree, including directory links. Checkpoint fields accept exactly one nonempty value on their own LF/CRLF line; duplicates fail explicitly. The local pointer and filesystem owner remain trusted selectors: an operator can replace the pointer with another valid task's bytes. This facility does not guarantee anti-rollback against arbitrary disk rewrites or identify the current task independently of that selector. Verify current human intent and owner records before acting; a terminal task projection never supplies a next action.
+
+```powershell
+node D:\Worker\bot-skills\adapters\codex\binding.cjs review-delta --current "D:\owner\current.json" --previous "D:\owner\previous.json"
+```
+
+工具结果摘要API `task-context.cjs#summarizeResult` 保留调用方的raw，只投影必要状态/ID/真实UTF-8字节、文本与结构化重复标记，交付仍待操作回执及正文读回。无分项用量时token字段为null并写原因；字节/JS字符均不是token，不承诺节省率。测试入口 `node --test tests/test_task_context.cjs`，纳入Python主套件。
+
+## 固定绑定操作
+
 下面的会话ID必须使用当前宿主实际值。Bot-skills负责现有仓库，自我进化使用独立研究目录；两者都保留在Worker项目。先完成资料清单/资源和单写交接核验，再由已授权的宿主操作者创建/换绑，不从标题或角色定义推断已部署。
 
 ```powershell
