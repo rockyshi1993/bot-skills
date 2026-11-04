@@ -1,3 +1,10 @@
+## 0.3.75 — 2026-11-04（北京时间）（共享规则及独立资源发布；全局安装保留 0.3.71）
+
+- Define one persistent review intake with isolated per-review contexts, two active executors at most, and released capacity while waiting for author changes.
+- Bind deduplication, re-review, attempts, results and delivery to actual candidate and scope hashes; preserve existing review deadlines and exception rules by reference.
+- Keep private queue state with the reviewer and host scheduling/recovery implementation with DevCodex; require actual capability evidence and administrator review of reviewer rules.
+- 依据：用户消息 01a1a48d-198a-7b92-887e-5f35e7b6d425 明确采纳唯一入口、持久队列、每单独立上下文、最多2执行者及待作者释位，由自我进化纳规、DevCodex核调度恢复后验收。
+
 ## 0.3.74 — 2026-11-04（北京时间）（共享源及独立资源发布；全局安装保留 0.3.71）
 
 - Add explicit five-independent X carriers with task/physical-ID scopes for planning, claims, lease operations, delivery and alerts; retain legacy Grok/merged invocation compatibility.

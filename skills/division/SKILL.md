@@ -1,13 +1,13 @@
 ---
 name: division
 description: 全体 bot 的共享分工表。收到任务、不确定该谁做或要找协作者时读：按路由表定主责（primary）和协作者；只有自我进化能改（Bot 管理员按 skill-evolution 第 7 节备用）。
-version: 0.2.23
+version: 0.2.24
 applies_to: 0.2.0
 updated: 2026-11-04
 ---
 <!-- bot-skills-meta
 name: division
-version: 0.2.23
+version: 0.2.24
 applies_to: 0.2.0
 updated: 2026-11-04
 -->
@@ -22,6 +22,7 @@ updated: 2026-11-04
 - 所有项目开工使用当前宿主的 DevCodex 工作流；流程维护由 DevCodex 承接，历史记录目录不自动迁移。
 - 审查一律归质量审查：本机所有送审（规则、文稿、代码 commit 等）都送质量审查；DevCodex 的独立审查由质量审查负责；按宿主实际可用通道送审，未验证的自动送审不算已支持。档位和时限见 `skill-evolution` 6.5（质量审查自己的技能和建议除外，见 6.5）。
 - 抄送 Bot 管理员只限三种情况：阻塞超过约一天、有人宣称验证通过、跨 bot 交接。
+- 审查接单、排队、隔离执行和复核的业务契约只见[质量审查角色](../role-reviewer/SKILL.md#审查队列与独立执行)；宿主派发和恢复能力由DevCodex核实，不以分工声明代替实际验收。
 
 ## 规则吸纳
 

@@ -1,13 +1,13 @@
 ---
 name: skill-evolution
 description: 用户定下或纠正一条规则、或纠正 bot 的做法时读：怎么判断、交给谁、写到哪、怎么发布和回报。
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 updated: 2026-11-04
 ---
 <!-- bot-skills-meta
 name: skill-evolution
-version: 0.2.7
+version: 0.2.8
 applies_to: 0.2.0
 updated: 2026-11-04
 -->
@@ -74,6 +74,8 @@ updated: 2026-11-04
 
 ## 6.5 送审
 送审和分级只以本节为准，其他技能引用这里，不另写。
+
+接单、排队、隔离执行、复核与恢复证据的业务规则见[质量审查角色](../role-reviewer/SKILL.md#审查队列与独立执行)；不改变本节档位、时限、超时处理和利益回避例外。
 
 | 改动 | 送审 | 谁定 |
 |---|---|---|

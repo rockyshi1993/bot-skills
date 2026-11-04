@@ -17,6 +17,8 @@
 
 ## 输入与指标
 
+多单排队与执行隔离遵循[角色队列契约](../../SKILL.md#审查队列与独立执行)。本周实际有队列证据时附等待时长、在办/待作者数量、执行失败恢复及版本错用情况；没有完整记录时标覆盖不足，不凭目录数推断吞吐或自动恢复成功，不为本周回看另建调度。
+
 输入仅限reviewer自己的reviews、反馈证据、复核报告和结构化opinions记录。先有界列目录/文件大小，按周期挑选实际读证材料；不可凭文件数推算意见数。旧审查尚未分类时标覆盖不足；空opinions表不等于历史无审查，也不等于零采纳。
 
 每条意见记录id、原审查reviewRef、raisedAt和带时间的events，id不能重复。event.kind为adoption/opinion/effect，value分别为accepted/declined/pending/unknown、active/withdrawn/overturned、observed/not-observed/unknown。采纳、不采纳、撤回、推翻和效果结论须带真实evidence引用；pending或unknown可无反馈证据。事件时刻必须带偏移且不得早于提出时刻；统计只使用截止前事件，未来反馈不能倒灌旧周。
