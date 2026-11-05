@@ -31,7 +31,8 @@ def tmpdir(test):
 
 def write(p, text):
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, "w", encoding="utf-8").write(text)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(text)
 
 class FakeGit:
     """不调用 git 的替身；只用于纯逻辑测试。"""

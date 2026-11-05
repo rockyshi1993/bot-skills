@@ -40,11 +40,16 @@ def line_files(root):
     return fs
 
 def sha(p):
-    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+    with open(p, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
 
 def prepare(root, sync_date, outdir):
     ids_path = os.path.join(root, "drive-ids.json")
-    ids = json.load(open(ids_path)) if os.path.exists(ids_path) else {"files": {}, "last_success_sync": {}, "file_sha": {}}
+    if os.path.exists(ids_path):
+        with open(ids_path, encoding="utf-8") as f:
+            ids = json.load(f)
+    else:
+        ids = {"files": {}, "last_success_sync": {}, "file_sha": {}}
     hwm = ids.get("last_success_sync", {}); pending_hw = {}; members = {}; latest = None
     for p in line_files(root):
         rel = os.path.relpath(p, root); key = "ts_end" if rel == U8 else "ts"
@@ -84,7 +89,11 @@ def commit(root, plan, results):
     if any(w not in results for w in want):
         return False
     ids_path = os.path.join(root, "drive-ids.json")
-    ids = json.load(open(ids_path)) if os.path.exists(ids_path) else {"files": {}, "last_success_sync": {}, "file_sha": {}}
+    if os.path.exists(ids_path):
+        with open(ids_path, encoding="utf-8") as f:
+            ids = json.load(f)
+    else:
+        ids = {"files": {}, "last_success_sync": {}, "file_sha": {}}
     ids["files"].update(results); ids["last_success_sync"] = plan["pending_hw"]
     ids.setdefault("file_sha", {}).update({k: v for k, v in plan["pending_sha"].items() if k != "drive-ids.json"})
     atomic_write(ids_path, json.dumps(ids, ensure_ascii=False, indent=1) + "\n")

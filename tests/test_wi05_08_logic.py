@@ -35,7 +35,8 @@ class Step0(unittest.TestCase):
     def test_author_name(self):
         ok, bad = publish.step0([{"sha": "a", "author": "bot", "email": "", "message": MSG}]); self.assertFalse(ok)
     def test_template_passes(self):
-        t = open(os.path.join(ROOT, "ops", "commit-template.txt"), encoding="utf-8").read()
+        with open(os.path.join(ROOT, "ops", "commit-template.txt"), encoding="utf-8") as f:
+            t = f.read()
         self.assertEqual(publish.check_message(t.replace("<", "x").replace(">", "")), [])
     def test_manifest_and_tag(self):
         d = tmpdir(self); write(os.path.join(d, "division", "SKILL.md"), "x")

@@ -33,7 +33,8 @@ def summarize(root, since):
 def pending_proposals(root):
     out = []
     for p in sorted(glob.glob(os.path.join(root, "proposals", "*.md"))):
-        m = audit.PROP_STATE.search(open(p, encoding="utf-8").read())
+        with open(p, encoding="utf-8") as f:
+            m = audit.PROP_STATE.search(f.read())
         if not m or m.group(1) in ("proposed", "deferred"):
             out.append({"file": os.path.basename(p), "state": m.group(1) if m else "未知"})
     return out
@@ -85,7 +86,8 @@ def run(root, steps, trigger="weekly", at=None, transition=True, last_sync="skip
         wk = at.strftime("%G-W%V")
         os.makedirs(os.path.join(root, "weekly"), exist_ok=True)
         rp = os.path.join(root, "weekly", f"{wk}.md")
-        open(rp, "w", encoding="utf-8").write(report)
+        with open(rp, "w", encoding="utf-8") as f:
+            f.write(report)
         row = audit.append_u8(root, {"ts_start": iso(at), "ts_end": iso(at), "trigger": trigger,
                                      "items": items, "success": success})
         summary = f"周报 {wk}：{'成功' if success else '有失败项'}；路径 {rp}" + (f"；{gap_note}" if gap_note else "")

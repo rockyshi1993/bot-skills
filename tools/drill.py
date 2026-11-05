@@ -20,14 +20,18 @@ def run(drill_root, audit_root, allow_formal=None, clock=None):
         V.validate_role(p); steps["load"] = "ok"
     except V.Invalid as e:
         steps["load"] = f"失败: {e}"
-    good = open(p, encoding="utf-8").read()
-    open(p, "w", encoding="utf-8").write(good.replace("version: ", "version: x", 1))
+    with open(p, encoding="utf-8") as f:
+        good = f.read()
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(good.replace("version: ", "version: x", 1))
     try:
         V.validate_role(p); steps["corrupt_caught"] = False
     except V.Invalid:
         steps["corrupt_caught"] = True
-    open(p, "w", encoding="utf-8").write(good)
-    steps["restored"] = open(p, encoding="utf-8").read() == good
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(good)
+    with open(p, encoding="utf-8") as f:
+        steps["restored"] = f.read() == good
     ok = steps["load"] == "ok" and steps["corrupt_caught"] and steps["restored"]
     kw = {"clock": clock} if clock else {}
     audit.append_u3(audit_root, {"task_id": "none", "event": "drill", "reason": "pass" if ok else f"fail {steps}"}, **kw)

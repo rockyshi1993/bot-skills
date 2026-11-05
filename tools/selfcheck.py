@@ -21,7 +21,8 @@ def check(division_path, roles_dir, outcome_rows):
         p = os.path.join(roles_dir, f"role-{b}", "SKILL.md")
         try:
             V.validate_role(p)
-            body = open(p, encoding="utf-8").read()
+            with open(p, encoding="utf-8") as f:
+                body = f.read()
         except V.Invalid as e:
             report["role_mismatch"].append({"bot": b, "error": str(e)}); continue
         for t in own:
@@ -46,7 +47,10 @@ def _display(v):
 
 def _body(roles_dir, b):
     p = os.path.join(roles_dir, f"role-{b}", "SKILL.md")
-    return open(p, encoding="utf-8").read() if os.path.exists(p) else None
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return f.read()
 
 def collab_gaps(rows, bots, roles_dir):
     gaps = []

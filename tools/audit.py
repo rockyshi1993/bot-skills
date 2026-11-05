@@ -100,7 +100,8 @@ PROP_DATE = re.compile(r"^-?\s*状态变更日期[:：]\s*(\d{4}-\d{2}-\d{2})", 
 def closed_proposals(root, at):
     out = []
     for p in sorted(glob.glob(os.path.join(root, "proposals", "*.md"))):
-        t = open(p, encoding="utf-8").read()
+        with open(p, encoding="utf-8") as f:
+            t = f.read()
         s, d = PROP_STATE.search(t), PROP_DATE.search(t)
         if s and s.group(1) in ("accepted", "rejected") and d:  # 第 47 条：deferred 不算关闭
             if (at.date() - dt.date.fromisoformat(d.group(1))).days > RETENTION_DAYS:  # C17
@@ -154,5 +155,6 @@ if __name__ == "__main__":
     elif a.cmd == "set-baseline":
         print(json.dumps(set_baseline(a.root, a.tag, a.sha), ensure_ascii=False))
     else:
-        ids = json.load(open(os.path.join(a.root, "drive-ids.json")))
+        with open(os.path.join(a.root, "drive-ids.json"), encoding="utf-8") as f:
+            ids = json.load(f)
         print(json.dumps(trash_list(ids, now()), ensure_ascii=False, indent=1))

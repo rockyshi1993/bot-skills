@@ -74,7 +74,10 @@ class Pre(unittest.TestCase):
     def test_n9_corrupt(self):
         u8(self.d, run_("2026-10-30T21:10:00-04:00", "weekly", True))
         roles = os.path.join(self.d, "roles"); shutil.copytree(self.roles, roles)
-        p = os.path.join(roles, "role-bot-a", "SKILL.md"); write(p, open(p).read().replace("version: 0.1.0", "version: bad"))
+        p = os.path.join(roles, "role-bot-a", "SKILL.md")
+        with open(p, encoding="utf-8") as f:
+            text = f.read()
+        write(p, text.replace("version: 0.1.0", "version: bad"))
         r = self.go(T(2026, 10, 31, 9), roles=roles)
         self.assertEqual(r["status"], "paused"); self.assertEqual(u3(self.d)[-1]["event"], "skill_invalid")
         self.assertNotIn("load", [e["event"] for e in u3(self.d)])

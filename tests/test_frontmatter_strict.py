@@ -21,7 +21,9 @@ class StrictFrontmatter(unittest.TestCase):
 
     def test_no_duplicate_keys_and_name_matches_dir(self):
         for f in self.files():
-            m = FM.match(open(f, encoding="utf-8").read())
+            with open(f, encoding="utf-8") as source:
+                text = source.read()
+            m = FM.match(text)
             self.assertIsNotNone(m, f)
             keys = _top_keys(m.group(1))
             self.assertEqual(len(keys), len(set(keys)), f"{f} 重复键")
@@ -37,7 +39,7 @@ class StrictFrontmatter(unittest.TestCase):
                 data = yaml.load(m.group(1), Loader=L)
                 self.assertIsInstance(data, dict)
                 self.assertEqual(data["name"], os.path.basename(os.path.dirname(f)))
-            fm, _ = parse_frontmatter(open(f, encoding="utf-8").read())
+            fm, _ = parse_frontmatter(text)
             self.assertEqual(fm["name"], os.path.basename(os.path.dirname(f)))
 
     def test_parser_rejects_duplicates(self):

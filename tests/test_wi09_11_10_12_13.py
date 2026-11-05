@@ -1,4 +1,5 @@
 import json, os, tarfile, threading, unittest, fcntl
+from pathlib import Path
 from helpers import ROOT, tmpdir, write, T
 import audit, syncprep, drill, weekly
 from common import read_jsonl
@@ -54,7 +55,7 @@ class Weekly(unittest.TestCase):
     def test_success_and_drive_sync_excluded(self):
         d = tmpdir(self); r = weekly.run(d, DONE, at=T(2026, 11, 1, 21), last_sync="failed")
         self.assertTrue(r["row"]["success"]); self.assertEqual(r["row"]["items"]["drive_sync"], "failed")
-        self.assertIn("连续同步失败次数：1", open(r["report"], encoding="utf-8").read())
+        self.assertIn("连续同步失败次数：1", Path(r["report"]).read_text(encoding="utf-8"))
         self.assertEqual(r["actions"][-1]["category"], "周报")
     def test_failed_item_continues(self):
         d = tmpdir(self); steps = dict(DONE, self_check=lambda: 1 / 0)
@@ -63,7 +64,7 @@ class Weekly(unittest.TestCase):
     def test_drill_skipped_is_not_success(self):
         d = tmpdir(self); r = weekly.run(d, dict(DONE, drill=lambda: ("skipped", "SI-06")), at=T(2026, 11, 1, 21))
         self.assertFalse(r["row"]["success"])  # 契约 S30：skipped 不是 done（见 SI-13）
-        self.assertIn("演练：skipped", open(r["report"], encoding="utf-8").read())
+        self.assertIn("演练：skipped", Path(r["report"]).read_text(encoding="utf-8"))
     def test_after_transition(self):
         d = tmpdir(self); r = weekly.run(d, dict(DONE, standing_compare=None), at=T(2026, 11, 1, 21), transition=False)
         self.assertTrue(r["row"]["success"]); self.assertEqual(r["row"]["items"]["standing_compare"], "skipped")
@@ -82,15 +83,15 @@ class Weekly(unittest.TestCase):
         r = weekly.run(d, DONE, at=T(2026, 11, 1, 21)); self.assertIn("用量耗尽跳过", r["actions"][-1]["draft"])
     def test_pending_proposals(self):
         d = tmpdir(self); write(os.path.join(d, "proposals", "x.md"), "- 状态：deferred\n")
-        r = weekly.run(d, DONE, at=T(2026, 11, 1, 21)); self.assertIn("x.md", open(r["report"], encoding="utf-8").read())
+        r = weekly.run(d, DONE, at=T(2026, 11, 1, 21)); self.assertIn("x.md", Path(r["report"]).read_text(encoding="utf-8"))
 
 class OpsDocs(unittest.TestCase):
     """WI-12/13 人工对读的机器辅助：关键引用都在。"""
     def test_routine_text(self):
-        t = open(os.path.join(ROOT, "ops", "weekly-routine.md"), encoding="utf-8").read()
+        t = Path(ROOT, "ops", "weekly-routine.md").read_text(encoding="utf-8")
         for k in ("21:00", "tools/weekly.py", "SI-04", "overdue_rerun", "blocked_by_lock", "SI-05", "SI-09"): self.assertIn(k, t)
     def test_runbook_pending_items(self):
-        t = open(os.path.join(ROOT, "ops", "admin-runbook.md"), encoding="utf-8").read()
+        t = Path(ROOT, "ops", "admin-runbook.md").read_text(encoding="utf-8")
         for k in ("SI-01", "SI-02", "SI-03 ①", "SI-03 ②", "SI-03 ③", "SI-05", "SI-09", "SI-10", "SI-12", "恢复失败", "skip_emergency"): self.assertIn(k, t)
 
 if __name__ == "__main__": unittest.main()

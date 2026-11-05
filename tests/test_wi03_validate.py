@@ -1,4 +1,5 @@
 import os, unittest
+from pathlib import Path
 from helpers import ROOT, FIX, tmpdir, write, T
 import validate as V, selfcheck
 
@@ -43,7 +44,7 @@ DIV = os.path.join(FIX, "shared", "division", "SKILL.md")
 
 class Division(unittest.TestCase):
     def rows(self, extra_rows="", bots_extra="", text=None):
-        t = text or open(DIV, encoding="utf-8").read()
+        t = text or Path(DIV).read_text(encoding="utf-8")
         t = t.replace("| drill-load |", extra_rows + "| drill-load |") + bots_extra
         p = os.path.join(tmpdir(self), "division", "SKILL.md"); write(p, t)
         _, rows, bots = V.parse_division(p); return V.check_routing(rows, bots)
@@ -55,11 +56,11 @@ class Division(unittest.TestCase):
         e = self.rows("", "\n### bot-c\n- 状态：active\n")
         self.assertTrue(any("bot-c 未出现" in x for x in e))
     def test_retired_primary(self):
-        t = open(DIV, encoding="utf-8").read().replace("### bot-b\n- 状态：active", "### bot-b\n- 状态：retired")
+        t = Path(DIV).read_text(encoding="utf-8").replace("### bot-b\n- 状态：active", "### bot-b\n- 状态：retired")
         self.assertTrue(any("retired" in e for e in self.rows(text=t)))
     def test_drill_bot_desc(self): self.assertTrue(any("C15" in e for e in self.rows("", "\n### drill\n- 状态：active\n")))
     def test_missing_description(self):
-        t = open(DIV, encoding="utf-8").read().replace("description:", "x_description:")
+        t = Path(DIV).read_text(encoding="utf-8").replace("description:", "x_description:")
         p = os.path.join(tmpdir(self), "division", "SKILL.md"); write(p, t)
         with self.assertRaisesRegex(V.Invalid, "description"): V.parse_division(p)
     def test_match_skips_drill(self):
@@ -77,7 +78,7 @@ class SelfCheck(unittest.TestCase):
         d = tmpdir(self)
         import shutil; shutil.copytree(os.path.join(FIX, "roles"), os.path.join(d, "roles"))
         p = os.path.join(d, "roles", "role-bot-a", "SKILL.md")
-        write(p, open(p, encoding="utf-8").read().replace("example-research", "other"))
+        write(p, Path(p).read_text(encoding="utf-8").replace("example-research", "other"))
         r = selfcheck.check(DIV, os.path.join(d, "roles"), [])
         self.assertFalse(r["ok"]); self.assertEqual(r["role_mismatch"][0]["bot"], "bot-a")
 

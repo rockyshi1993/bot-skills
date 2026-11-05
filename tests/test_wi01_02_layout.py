@@ -5,7 +5,8 @@ class Layout(unittest.TestCase):
     def test_dirs(self):
         for p in ("skills/division/SKILL.md", "tools", "tests", "ops", "ops/commit-template.txt", ".gitignore"):
             self.assertTrue(os.path.exists(os.path.join(ROOT, p)), p)
-        self.assertIn(".scratch/", open(os.path.join(ROOT, ".gitignore")).read())
+        with open(os.path.join(ROOT, ".gitignore"), encoding="utf-8") as f:
+            self.assertIn(".scratch/", f.read())
         self.assertTrue(glob.glob(os.path.join(ROOT, "skills", "role-*", "SKILL.md")))
         self.assertFalse(os.path.exists(os.path.join(ROOT, "skills", "role-drill")))  # C14：演练文件不在技能根
     def test_no_audit_data_in_repo(self):  # 第 48 条
@@ -13,12 +14,14 @@ class Layout(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(ROOT, k)), k)
     def test_no_forbidden_refs(self):
         for p in glob.glob(os.path.join(ROOT, "tools", "*.py")):
-            t = open(p, encoding="utf-8").read()
+            with open(p, encoding="utf-8") as f:
+                t = f.read()
             self.assertNotRegex(t, r"['\"]/tmp", p); self.assertNotIn(".config/gh", t)
             self.assertNotRegex(t, r"subprocess\.(run|Popen|call)", p) if not p.endswith("gitops.py") else None
     def test_descriptions(self):
         for p in [os.path.join(ROOT, "skills", "division", "SKILL.md")] + glob.glob(os.path.join(ROOT, "skills", "role-*", "SKILL.md")):
-            m = re.search(r"^description:\s*(\S.*)$", open(p, encoding="utf-8").read(), re.M)
+            with open(p, encoding="utf-8") as f:
+                m = re.search(r"^description:\s*(\S.*)$", f.read(), re.M)
             self.assertTrue(m and len(m.group(1)) > 5, p)
 
 class Cli(unittest.TestCase):
